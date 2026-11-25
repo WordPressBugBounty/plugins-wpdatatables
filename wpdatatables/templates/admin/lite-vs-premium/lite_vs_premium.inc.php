@@ -1,7 +1,9 @@
 <?php defined('ABSPATH') or die('Access denied.'); ?>
 
+<?php $wdtUtilityPreview = isset($_GET['wdt_ui']) && $_GET['wdt_ui'] === 'preview'; ?>
 <!-- .wdt-datatables-admin-wrap .wrap -->
-<div class="wrap wdt-datatables-admin-wrap">
+<div class="wrap wdt-datatables-admin-wrap<?php echo $wdtUtilityPreview ? ' wdt-browse-refresh wdt-utility-refresh wdt-plans-refresh' : ''; ?>">
+    <?php include WDT_TEMPLATE_PATH . ($wdtUtilityPreview ? 'admin/common/preview_header.inc.php' : 'admin/common/classic_link.inc.php'); ?>
     <!-- Preloader -->
     <?php include WDT_TEMPLATE_PATH . 'admin/common/preloader.inc.php'; ?>
     <!-- /Preloader -->
@@ -143,273 +145,6 @@
                                     <hr>
                                 </td>
                             </tr>
-                            <tr>
-                                <td class=" sticky bg-white" colspan="6">
-                                    <strong class="wdt-lite-premium-features">
-                                        <?php esc_html_e('New Premium features', 'wpdatatables'); ?>
-                                    </strong>
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td data-title="Features">
-                                    <?php esc_html_e('Public REST API', 'wpdatatables'); ?>
-                                    <span style="color: #7f54b3;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
-                                    <hr>
-                                </td>
-                                <td data-title="Lite" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-times-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-times-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-times-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-times-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td data-title="Features">
-                                    <?php esc_html_e('MCP support', 'wpdatatables'); ?>
-                                    <span style="color: #7f54b3;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
-                                    <hr>
-                                </td>
-                                <td data-title="Lite" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-times-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td data-title="Features">
-                                    <?php esc_html_e('Role- and user-based permissions', 'wpdatatables'); ?>
-                                    <span style="color: #7f54b3;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
-                                    <hr>
-                                </td>
-                                <td data-title="Lite" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td data-title="Features">
-                                    <?php esc_html_e('Angie AI integration', 'wpdatatables'); ?>
-                                    <span style="color: #7f54b3;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
-                                    <hr>
-                                </td>
-                                <td data-title="Lite" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td data-title="Features">
-                                    <?php esc_html_e('AI table generator', 'wpdatatables'); ?>
-                                    <span style="color: #7f54b3;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
-                                    <hr>
-                                </td>
-                                <td data-title="Lite" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-times-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td data-title="Features">
-                                    <?php esc_html_e('AI chart suggestions', 'wpdatatables'); ?>
-                                    <span style="color: #7f54b3;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
-                                    <hr>
-                                </td>
-                                <td data-title="Lite" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td data-title="Features">
-                                    <?php esc_html_e('Webhooks', 'wpdatatables'); ?>
-                                    <span style="color: #7f54b3;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
-                                    <hr>
-                                </td>
-                                <td data-title="Lite" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-times-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-times-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-times-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td data-title="Features">
-                                    <?php esc_html_e('WP Post Builder', 'wpdatatables'); ?>
-                                    <span style="color: #7f54b3;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
-                                    <hr>
-                                </td>
-                                <td data-title="Lite" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-times-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-times-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-times-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td data-title="Features">
-                                    <?php esc_html_e('WooCommerce Integration', 'wpdatatables'); ?>
-                                    <span style="color: #7f54b3;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
-                                    <hr>
-                                </td>
-                                <td data-title="Lite" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-times-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-times-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-times-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                                <td data-title="Premium" class="text-center wdt-lite-premium-red-row">
-                                    <i class="wpdt-icon-check-full"></i>
-                                    <hr>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td colspan="2">
-                                <div class="wdt-lite-vs-premium-footer text-center">
-                                    <a target="_blank" href="https://wpdatatables.com/pricing/?utm_source=wpdt-lite&utm_medium=lite-upgrade-btn-woo&utm_content=wpdt&utm_campaign=wpdt"
-                                       class="btn btn-primary m-t-24 p-r-48 p-l-48 f-500 wdt-lite-premium-woo-button">
-                                        <i class="wpdt-icon-star-full m-r-5"></i>
-                                        <?php esc_html_e('Go Premium Now', 'wpdatatables'); ?></a>
-                                </div>
-                                </td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-
                             <tr>
                                 <td class=" sticky bg-white" colspan="6">
                                     <strong>
@@ -1788,6 +1523,114 @@
                             </tr>
                             <tr>
                                 <td data-title="Features">
+                                    <?php esc_html_e('AI table generator', 'wpdatatables'); ?>
+                                    <span class="wdt-lvp-new" style="color: #7f54b3;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
+                                    <hr>
+                                </td>
+                                <td data-title="Lite" class="text-center bg-grey">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-starter">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-standard">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-pro">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-dev">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-title="Features">
+                                    <?php esc_html_e('Role- and user-based permissions', 'wpdatatables'); ?>
+                                    <span class="wdt-lvp-new" style="color: #7f54b3;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
+                                    <hr>
+                                </td>
+                                <td data-title="Lite" class="text-center bg-grey">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-starter">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-standard">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-pro">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-dev">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-title="Features">
+                                    <?php esc_html_e('Public REST API', 'wpdatatables'); ?>
+                                    <span class="wdt-lvp-new" style="color: #7f54b3;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
+                                    <hr>
+                                </td>
+                                <td data-title="Lite" class="text-center bg-grey">
+                                    <i class="wpdt-icon-times-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-starter">
+                                    <i class="wpdt-icon-times-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-standard">
+                                    <i class="wpdt-icon-times-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-pro">
+                                    <i class="wpdt-icon-times-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-dev">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-title="Features">
+                                    <?php esc_html_e('Webhooks', 'wpdatatables'); ?>
+                                    <span class="wdt-lvp-new" style="color: #7f54b3;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
+                                    <hr>
+                                </td>
+                                <td data-title="Lite" class="text-center bg-grey">
+                                    <i class="wpdt-icon-times-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-starter">
+                                    <i class="wpdt-icon-times-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-standard">
+                                    <i class="wpdt-icon-times-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-pro">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-dev">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-title="Features">
                                     <?php esc_html_e('Full WCAG compatibility', 'wpdatatables'); ?>
                                     <hr>
                                 </td>
@@ -2231,7 +2074,6 @@
                             <tr>
                                 <td data-title="Features">
                                     <?php esc_html_e('Folders / Categories for tables', 'wpdatatables'); ?>
-                                    <span style="color: #ea0b0b;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
                                     <hr>
                                 </td>
                                 <td data-title="Lite" class="text-center bg-grey">
@@ -2258,7 +2100,6 @@
                             <tr>
                                 <td data-title="Features">
                                     <?php esc_html_e('WP Post Builder', 'wpdatatables'); ?>
-                                    <span style="color: #ea0b0b;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
                                     <hr>
                                 </td>
                                 <td data-title="Lite" class="text-center bg-grey">
@@ -2285,7 +2126,6 @@
                             <tr>
                                 <td data-title="Features">
                                     <?php esc_html_e('WooCommerce Integration', 'wpdatatables'); ?>
-                                    <span style="color: #ea0b0b;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
                                     <hr>
                                 </td>
                                 <td data-title="Lite" class="text-center bg-grey">
@@ -2312,7 +2152,6 @@
                             <tr>
                                 <td data-title="Features">
                                     <?php esc_html_e('Custom Fields Integration for WP Posts Builder', 'wpdatatables'); ?>
-                                    <span style="color: #ea0b0b;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
                                     <hr>
                                 </td>
                                 <td data-title="Lite" class="text-center bg-grey">
@@ -2339,7 +2178,6 @@
                             <tr>
                                 <td data-title="Features">
                                     <?php esc_html_e('Custom Fields Integration for WooCommerce', 'wpdatatables'); ?>
-                                    <span style="color: #ea0b0b;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
                                     <hr>
                                 </td>
                                 <td data-title="Lite" class="text-center bg-grey">
@@ -2673,7 +2511,6 @@
                             </tr>
                             <tr>
                                 <td data-title="Features"><?php esc_html_e('Hidden (Dynamic) columns', 'wpdatatables'); ?>
-                                    <span style="color: #ea0b0b;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
                                     <hr>
                                 </td>
                                 <td data-title="Lite" class="text-center bg-grey">
@@ -2699,7 +2536,6 @@
                             </tr>
                             <tr>
                                 <td data-title="Features"><?php esc_html_e('Index column', 'wpdatatables'); ?>
-                                    <span style="color: #ea0b0b;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
                                     <hr>
                                 </td>
                                 <td data-title="Lite" class="text-center bg-grey">
@@ -2728,6 +2564,33 @@
                                     <strong>
                                         <?php esc_html_e('Creating dynamic charts', 'wpdatatables'); ?>
                                     </strong>
+                                    <hr>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-title="Features">
+                                    <?php esc_html_e('AI chart suggestions', 'wpdatatables'); ?>
+                                    <span class="wdt-lvp-new" style="color: #7f54b3;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
+                                    <hr>
+                                </td>
+                                <td data-title="Lite" class="text-center bg-grey">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-starter">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-standard">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-pro">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-dev">
+                                    <i class="wpdt-icon-check-full"></i>
                                     <hr>
                                 </td>
                             </tr>
@@ -2959,7 +2822,6 @@
 
                             <tr>
                                 <td data-title="Features"><?php esc_html_e('Creating charts with Highstock', 'wpdatatables'); ?>
-                                    <span style="color: #ea0b0b;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
                                     <hr>
                                 </td>
                                 <td data-title="Lite" class="text-center bg-grey">
@@ -2986,7 +2848,6 @@
                             <tr>
                                 <td data-title="Features">
                                     <?php esc_html_e('Folders / Categories for charts', 'wpdatatables'); ?>
-                                    <span style="color: #ea0b0b;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
                                     <hr>
                                 </td>
                                 <td data-title="Lite" class="text-center bg-grey">
@@ -3015,6 +2876,59 @@
                                     <strong>
                                         <?php esc_html_e('Integrations', 'wpdatatables'); ?>
                                     </strong>
+                                    <hr>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-title="Features">
+                                    <?php esc_html_e('MCP support', 'wpdatatables'); ?>
+                                    <span class="wdt-lvp-new" style="color: #7f54b3;font-weight: bold;float: right;"><?php esc_html_e('NEW!', 'wpdatatables'); ?></span>
+                                    <hr>
+                                </td>
+                                <td data-title="Lite" class="text-center bg-grey">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-starter">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-standard">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-pro">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-dev">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-title="Features">
+                                    <?php esc_html_e('Angie AI integration', 'wpdatatables'); ?>
+                                    <hr>
+                                </td>
+                                <td data-title="Lite" class="text-center bg-grey">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-starter">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-standard">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-pro">
+                                    <i class="wpdt-icon-check-full"></i>
+                                    <hr>
+                                </td>
+                                <td data-title="Premium" class="text-center bg-blue-dev">
+                                    <i class="wpdt-icon-check-full"></i>
                                     <hr>
                                 </td>
                             </tr>
@@ -3217,10 +3131,10 @@
 
         <div class="row">
             <h6 class="text-center wdt-footer-title">
-                <?php esc_html_e('Made by', 'wpdatatables'); ?>
-                <a href="https://tmsproducts.io/?utm_source=full&utm_medium=plugin&utm_campaign=wpdtful"
+                <?php esc_html_e('Made by Melograno Venture Studio', 'wpdatatables'); ?>
+                <a href="https://melograno.io/?utm_source=full&utm_medium=plugin&utm_campaign=wpdtful"
                    target="_blank">
-                    <img src="<?php echo WDT_ASSETS_PATH; ?>img/TMS-Black.svg" alt="" style="width: 66px">
+                    <img src="<?php echo WDT_ASSETS_PATH; ?>img/Melograno-primary.svg" alt="" style="width: 28px">
                 </a>
             </h6>
             <ul class="wpdt-footer-links text-center">

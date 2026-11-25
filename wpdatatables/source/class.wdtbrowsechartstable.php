@@ -292,7 +292,8 @@ class WDTBrowseChartsTable extends WP_List_Table
             case 'chartjs_bubble_chart':
                 return '<span class="wdt-chart-type">' . esc_html__('Bubble Chart', 'wpdatatables') . '</span>';
             default:
-                return $item;
+                // A chart type of an engine this edition does not have (a chart made with Premium).
+                return '<span class="wdt-chart-type">' . esc_html($item['type']) . '</span>';
         }
 
     }
@@ -305,7 +306,7 @@ class WDTBrowseChartsTable extends WP_List_Table
             case 'chartjs':
                 return '<span class="wdt-render-engine">' . esc_html__('Chart.js', 'wpdatatables') . '</span>';
             default:
-                return $item;
+                return '<span class="wdt-render-engine">' . esc_html($item['engine']) . '</span>';
         }
     }
 

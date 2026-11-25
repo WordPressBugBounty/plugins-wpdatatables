@@ -265,6 +265,15 @@ class WDTConfigController {
         $wdtVar3 = isset($table->var3) ?
             sanitize_text_field($table->var3) : '';
 
+        // A public URL source linked through Tabella AI keeps its bounded reader when the editor saves this config again.
+        $tabellaPublicSource = !empty($table->tabella_public_source);
+        if (!empty($table->id)) {
+            $previousSettings = $wpdb->get_var($wpdb->prepare('SELECT advanced_settings FROM ' . $wpdb->prefix . 'wpdatatables WHERE id = %d', (int)$table->id));
+            $previousSettings = $previousSettings ? json_decode($previousSettings, true) : null;
+            $tabellaPublicSource = is_array($previousSettings) && !empty($previousSettings['tabella_public_source']);
+        }
+        $tabellaPublicSource = $tabellaPublicSource && $table->file_location === 'wp_any_url' && in_array($table->table_type, array('csv', 'xls', 'json'), true);
+
         // Preparing the config
         $tableConfig = array(
             'title' => $table->title,
@@ -320,7 +329,7 @@ class WDTConfigController {
                     'table_wcag' =>  $table->table_wcag,
                     'simple_template_id' =>  $table->simple_template_id,
                     'pagination_top' => $table->pagination_top,
-                )
+                ) + ($tabellaPublicSource ? array('tabella_public_source' => true) : array())
             )
         );
 

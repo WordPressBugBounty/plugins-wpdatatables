@@ -1,7 +1,9 @@
 <?php defined('ABSPATH') or die('Access denied.'); ?>
 
 <!-- .wdt-datatables-admin-wrap .wrap -->
-<div class="wrap wdt-datatables-admin-wrap">
+<?php $wdtUtilityPreview = isset($_GET['wdt_ui']) && $_GET['wdt_ui'] === 'preview'; ?>
+<div class="wrap wdt-datatables-admin-wrap<?php echo $wdtUtilityPreview ? ' wdt-browse-refresh wdt-utility-refresh' : ''; ?>">
+    <?php include WDT_TEMPLATE_PATH . ($wdtUtilityPreview ? 'admin/common/preview_header.inc.php' : 'admin/common/classic_link.inc.php'); ?>
     <!-- Preloader -->
     <?php include WDT_TEMPLATE_PATH . 'admin/common/preloader.inc.php'; ?>
     <!-- /Preloader -->
@@ -75,9 +77,9 @@
 
         <div class="row">
             <h6 class="text-center wdt-footer-title">
-                <?php esc_html_e('Made by', 'wpdatatables'); ?>
-                <a href="https://tmsproducts.io/?utm_source=lite&utm_medium=plugin&utm_campaign=wpdtlite" target="_blank">
-                    <img src="<?php echo WDT_ASSETS_PATH; ?>img/TMS-Black.svg" alt="" style="width: 66px">
+                <?php esc_html_e('Made by Melograno Venture Studio', 'wpdatatables'); ?>
+                <a href="https://melograno.io/?utm_source=lite&utm_medium=plugin&utm_campaign=wpdtlite" target="_blank">
+                    <img src="<?php echo WDT_ASSETS_PATH; ?>img/Melograno-primary.svg" alt="" style="width: 28px">
                 </a>
             </h6>
             <ul class="wpdt-footer-links text-center">

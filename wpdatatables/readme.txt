@@ -4,23 +4,29 @@ Author URI: https://melograno.io
 Plugin URI: https://wpdatatables.com/
 Tags: table, table builder, datatable, csv, chart
 Requires at least: 4.0
-Tested up to: 7.1.4
+Tested up to: 7.1.5
 Requires PHP: 7.4
-Stable tag: 6.6.1.2
+Stable tag: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-The best WordPress table plugin. Create responsive, and searchable tables and charts from Excel (.xlsx, .xls or .ods), CSV, XML, JSON, and PHP.
+Fast WordPress table and chart plugin. Connect multiple data sources, build responsive, searchable tables, and create manually or with AI.
 
 == Description ==
 
-wpDataTables is a popular WordPress table plugin used to quickly create, data tables & charts from Excel, CSV, XML, JSON, PHP, and many other data sources. Use our table & charts plugin to represent vast amounts of complicated data in a concise, and user-friendly way everyone understands.
+wpDataTables is a powerful WordPress table and chart plugin for creating fast, responsive, searchable tables and interactive charts from multiple data sources.
 
-Thanks to our new premium integration, you can also create WooCommerce product tables that update automatically and have “Add to Cart” functionality.
+Import Excel, CSV, XML, and JSON files, or build tables from scratch. From pricing tables and product catalogs to reports and dashboards, present your data clearly without coding.
 
-The main benefits wpDataTables provides to its users are more time (as it automates displaying data on a website) and no need to learn to code.
+Built for both simple and complex projects, wpDataTables offers performance-focused features like data caching and automatic cache updates to help manage large datasets efficiently.
 
-We did the heavy lifting of coding, so you can enjoy the beautiful tables and charts in just a few clicks.
+We did the heavy lifting, so you can enjoy the beautiful tables and charts in just a few clicks.
+
+## New: Tabella AI and a Redesigned Admin
+
+Meet Tabella AI, your AI table & chart generator for WordPress. Create, edit and customize tables by simply chatting with AI: describe what you need, review the draft, and approve it before anything is saved. You can also turn your existing tables into charts. Tabella AI is included in Lite, works with all Lite features, and uses any AI provider you connect in WordPress (WordPress 7.0 or newer).
+
+The new admin comes in light and dark mode, and you can switch back to the classic design anytime.
 
 == The Best WordPress Table Builder ==
 
@@ -73,9 +79,9 @@ The wpDataTables plugin is designed for a broad range of users who need to manag
 
 ### 4. E-commerce Sites
 
--   Use Case: Showcase product comparisons, pricing tables, or inventory management. Automatically generate WooCommerce tables for products. Replace a traditional WooCommerce grid with a data table layout to cater to detailed shoppers.
+-   Use Case: Showcase product comparisons, pricing tables, or inventory management.
 
--   Features: Pricing table options and automatic data updates. The data in your product table is synced with your WooCommerce store, ensuring accuracy as you update your inventory or pricing.
+-   Features: Pricing table options and automatic data updates.
 
 
 ### 5. Bloggers and Content Creators
@@ -103,8 +109,6 @@ The wpDataTables plugin is versatile, user-friendly, and powerful, making it an 
 -   Searchable catalogs of car parts, books, etc.
 
 -   Currency and crypto rates
-
--   WooCommerce Product Tables
 
 -   Financial and investment rates
 
@@ -180,6 +184,10 @@ If you are updating your source file frequently, and want to keep the data in th
 ### Develop Dynamic WordPress Table From Serialized PHP Array
 
 For developers who use our table and chart plugin, learn how you can prepare a PHP file and [How to create WordPress tables based on serialized PHP arrays](https://wpdatatables.com/documentation/creating-wpdatatables/creating-wpdatatables-from-serialized-php-array/) in our docs.
+
+### IvyForms Tables
+
+Show [IvyForms](https://wordpress.org/plugins/ivyforms/) entries in a searchable data table.
 
 ## Free Chart Features
 
@@ -392,9 +400,52 @@ Installation of the plugin is really simple.
 
 == Frequently Asked Questions ==
 
-= I added a table but see no sorting, filtering or pagination =
+= Does Tabella AI require an API key or additional costs? =
 
-Usually this happens when PHP version is older than 5.4 is installed. Please first check this, and upgrade to PHP 5.4 or more, if that’s the issue.
+Yes, you need your own API key. Tabella AI uses the AI provider you connect in WordPress under Settings > Connectors with your own account and API key. Tabella AI itself is free in Lite, but your AI provider may charge separately for usage, so check your provider's pricing before you start.
+
+= What happens if I ask Tabella AI for a Premium feature? =
+
+Features that are part of wpDataTables Premium, such as column filters or column totals, are not available through Tabella AI in Lite. If you ask for one, Tabella AI shows a notice and lets you know, and you can continue with what is available in Lite.
+
+= External services: What data does Tabella AI send, and where? =
+
+wpDataTables works without any external service. Tabella AI, Google Fonts and Google Charts contact a third party only when you use them.
+
+wpDataTables does not ship a provider or an API key, and Tabella AI is unavailable until a connector is set up.
+
+Nothing is sent to your AI provider when you open the plugin pages or the setup guide. Data is sent to your configured provider only when you send a message, use "Prepare next step", ask the AI chart suggester in the chart wizard for a suggestion, or press "Send test greeting":
+
+* the messages of the current conversation and the saved draft of that conversation;
+* names, IDs, types, column names and column types of tables and charts you are allowed to see, when the assistant looks them up;
+* a new table you are drafting in the conversation: up to 20 rows and 12 columns;
+* a file, URL or form you chose as a source: its column names and a sample of up to 20 rows;
+* a Simple table open in the editor: the texts, formatting, merged cells and sizes of its cells;
+* a data table open in the editor: its table and column settings, and per-column statistics calculated from up to 50 loaded rows (how many values are empty, unique, images or links, and the lowest and highest number). The rows themselves are not sent;
+* the AI chart suggester: your description, the column names and types of the table you selected, and a sample of up to 5 rows and 8 columns of that table;
+* the test greeting sends one fixed sentence and no site data.
+
+Apart from the data listed above, rows of your tables are not sent. Requests go from your server directly to the provider you chose (for example Anthropic, Google or OpenAI) under that provider's terms and privacy policy, and usage is billed to your provider account. The conversations and the data listed above are not sent to the wpDataTables team or to any other server. Changes are saved only after you review and approve them.
+
+When you add a public file URL as a data source, your server downloads that file from the address you entered.
+
+= External services: Does wpDataTables use Google Fonts or Google Charts? =
+
+The admin pages of wpDataTables load the Inter font, and the redesigned admin loads the Geist and Space Grotesk fonts, from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). Google receives the IP address and browser details of the administrator viewing these pages. Fonts are not loaded on the front end by the table skins. [Google Fonts terms](https://developers.google.com/fonts/terms), [Google privacy policy](https://policies.google.com/privacy).
+
+Charts created with the Google Charts engine load the chart library from Google (www.gstatic.com) in the visitor's browser, unless the stable local version is selected in the plugin settings. Chart.js charts are rendered with a bundled library. [Google Charts terms](https://developers.google.com/chart/terms), [Google privacy policy](https://policies.google.com/privacy).
+
+= Can I connect an external AI assistant, like Claude or Cursor (MCP)? =
+
+Yes. wpDataTables supports MCP (Model Context Protocol), so you can connect compatible external AI assistants such as Claude Desktop, Claude Code or Cursor to create tables, retrieve data and build charts in WordPress. The AI can only do what the connected WordPress account is allowed to do, and you can turn MCP on or off in the settings.
+
+= Can I use wpDataTables without AI? =
+
+Yes. Using AI is optional: you can create and manage tables and charts manually with the visual editors, imports, data connections and customization options. Apart from Tabella AI, wpDataTables works with the minimum WordPress version listed on this page.
+
+= Can I create a data table from IvyForms form entries? =
+
+Yes. In the Create a Table wizard, choose to create a data table linked to an IvyForms form. wpDataTables creates a dynamic table from the form's submissions, with customizable columns for all form fields and entry details, so you can display and manage form entries in a clean, sortable layout.
 
 = How to hide “Showing X of X entries” in pagination? =
 
@@ -427,21 +478,35 @@ This can be changed from the “Number format” drop-down menu in the wpDataTab
 Please report security bugs found in the source code of the wpDataTables plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fb453-4d67-4ae9-8d4b-2ae0b1ec5589). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 == Screenshots ==
-1. New simple editor
-2. Merge cells and customization
-3. Create table from data source
-4. Front-end data table preview.
-5. Back-end data table editor preview.
-6. Column settings
-7. Table browser example
-8. General settings
-9. Simple templates
-10. Plugin settings
-11. Google charts
-12. Chart.js charts
-13. Google chart settings
+1. Meet Tabella AI on the new wpDataTables dashboard, in light and dark mode.
+2. Describe a table and Tabella AI prepares a draft you review before anything is created.
+3. Publish beautiful front-end tables in three new skins: Prism, Aurora and Editorial.
+4. Tabella AI suggests a chart from your table and shows a live preview before you approve it.
+5. Build responsive charts with Chart.js or Google Charts.
+6. Create a table from scratch or a template, or link a CSV, Excel, XML or JSON data source.
+7. Merge cells, format text and colors, and insert images right in the simple table editor.
+8. Edit table data and design with Tabella AI right in the table editor.
+9. Fine-tune any column: header, prefix and suffix, alignment, color, mobile and tablet visibility, and more.
+10. Control who can view, create, edit and delete tables and charts with role- and user-based permissions.
+11. Manage all your tables and charts from the redesigned lists.
+12. The new admin comes in light and dark mode.
+13. Global settings for formats, skins, responsive breakpoints, colors and fonts.
 
 == Changelog ==
+= 7.0 =
+* Feature: Tabella AI, an assistant in the redesigned admin. Create Simple tables, link CSV, Excel and JSON files or IvyForms entries, create and edit Chart.js and Google charts, change table settings and configure a table live in its editor. Every change is shown for review and saved only after you approve it. Requires WordPress 7.0 or newer with an AI connector configured.
+* Feature: Redesigned admin interface on all plugin pages, used by default. The classic design stays available through the Switch to classic link.
+* Feature: New table skins Prism, Aurora and Editorial.
+* Improvement: Prefix and suffix text of a column is escaped in the generated CSS.
+* Improvement: Excel and CSV sources keep a column named 0 and report an empty header row.
+* Security: Fixed a stored Cross-Site Scripting (XSS) vulnerability where IvyForms entry metadata (User agent, Source URL) was rendered in IvyForms tables without output escaping. Updated the bundled Bootstrap JS to 3.4.1 and limited popovers and tooltips to the plugin admin interface.
+* Security: A table shortcode initialises only the table it rendered and ignores data attributes it did not print.
+* Security: Excel and CSV files from a URL are loaded through a private temporary file.
+* BugFix: The edit chart ability for AI assistants no longer fails on every call.
+* BugFix: Chart.js charts no longer change the global Chart.js defaults.
+* Compatibility with WordPress 7.1.5 approved.
+Other small bug fixes and stability improvements.
+
 = 6.6.1.2 =
 * BugFix: Minor CSS fix.
 * Compatibility with WordPress 7.1.4 approved.
@@ -486,3 +551,8 @@ Other small bug fixes and stability improvements.
 = 6.5.1.1 =
 * Added WordPress MCP integration with 17 AI agent abilities for tables, charts, data, media, settings, and system info.
 Other small bug fixes and stability improvements.
+
+== Upgrade Notice ==
+
+= 7.0 =
+Big update: a redesigned admin with light and dark mode, and Tabella AI, a built-in AI assistant that helps you create tables and charts with your own AI provider. Your existing tables and charts keep working as before.

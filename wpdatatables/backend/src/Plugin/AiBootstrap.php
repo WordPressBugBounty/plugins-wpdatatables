@@ -10,6 +10,7 @@ namespace WPDataTables\Plugin;
 
 use WPDataTables\Controllers\Rest\Ai\SuggestChartController;
 use WPDataTables\Services\Ai\AiService;
+use WPDataTables\Services\Ai\AiUsageService;
 use WPDataTables\Services\Ai\OutputValidator;
 use WPDataTables\Services\Ai\PromptBuilder;
 use WPDataTables\Services\Ai\TableMetaService;
@@ -55,7 +56,8 @@ class AiBootstrap
             self::ai(),
             new PromptBuilder(),
             new OutputValidator(),
-            new TableMetaService()
+            new TableMetaService(),
+            new AiUsageService()
         );
 
         register_rest_route(self::ROUTE_NAMESPACE, '/ai/suggest-chart', array(

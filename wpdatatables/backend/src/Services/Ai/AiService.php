@@ -268,19 +268,21 @@ class AiService
             );
         }
 
-        $result = wp_ai_client_prompt($userPrompt)
-            ->using_system_instruction($systemInstruction)
-            ->using_max_tokens($maxTokens)
-            ->using_model_preference(...$this->modelPreference($model))
-            ->as_json_response()
-            ->generate_text();
+        $result = (new ProviderRequestGuard())->run(function () use ($userPrompt, $systemInstruction, $maxTokens, $model) {
+            return wp_ai_client_prompt($userPrompt)
+                ->using_system_instruction($systemInstruction)
+                ->using_max_tokens($maxTokens)
+                ->using_model_preference(...$this->modelPreference($model))
+                ->as_json_response()
+                ->generate_text();
+        });
 
         if (is_wp_error($result)) {
             $status = (int) ($result->get_error_data()['status'] ?? 0);
             if ($status === 503) {
                 throw new ServiceUnavailableException($result->get_error_message());
             }
-            throw new RuntimeException('AI request failed: ' . $result->get_error_message());
+            throw new RuntimeException('AI request failed: ' . $result->get_error_message(), $status);
         }
 
         $decoded = self::decodeJson((string) $result);
@@ -438,6 +440,22 @@ class AiService
             $text = trim((string) $text);
         }
 
-        return json_decode($text, true);
+        $decoded = json_decode($text, true);
+        if (is_array($decoded)) {
+            return $decoded;
+        }
+
+        // Models sometimes put a sentence or a fence around the JSON object.
+        $end = strrpos($text, '}');
+        $start = strpos($text, '{');
+        for ($tries = 0; $start !== false && $end !== false && $start < $end && $tries < 5; $tries++) {
+            $decoded = json_decode(substr($text, $start, $end - $start + 1), true);
+            if (is_array($decoded)) {
+                return $decoded;
+            }
+            $start = strpos($text, '{', $start + 1);
+        }
+
+        return null;
     }
 }

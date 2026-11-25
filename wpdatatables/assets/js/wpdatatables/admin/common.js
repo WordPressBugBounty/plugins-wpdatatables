@@ -21,12 +21,10 @@ var popoverOptions = {
         '<div class="popover-footer"><a id="wdt-premium-compare-link">' + (wdtWpDataTablesPopoverStrings.compare_link ? wdtWpDataTablesPopoverStrings.compare_link : 'Compare and View Pricing') + '</a></div></div' +
         '</div>',
     content: function () {
-        var content = jQuery(this).attr("data-popover-content");
-        return jQuery(content).children(".popover-body").html();
+        return wdtPopoverHintPart(this, '.popover-body');
     },
     title: function () {
-        var title = jQuery(this).attr("data-popover-content");
-        return jQuery(title).children(".popover-heading").html();
+        return wdtPopoverHintPart(this, '.popover-heading');
     }
 }
 /**
@@ -56,7 +54,7 @@ var wdtInteractiveTooltip = function () {
         return;
     }
 
-    var $tooltips = jQuery('.wdt-datatables-admin-wrap .wdt-tooltip-interactive[data-toggle="tooltip"]');
+    var $tooltips = wdtAdminUiElements('.wdt-tooltip-interactive[data-toggle="tooltip"]');
 
     if (!$tooltips.length) {
         return;
@@ -114,6 +112,38 @@ jQuery.fn.wdtBootstrapTooltip = jQuery.fn.tooltip;
  * Extend jQuery to use our custom function for popover
  */
 jQuery.fn.wdtBootstrapPopover = jQuery.fn.popover;
+
+/**
+ * Bootstrap 3.4 sanitizes tooltip and popover HTML. Allow the plugin's own template markup on top of the defaults:
+ * tour navigation buttons and separators (data-role), the premium popover close button and star icon color.
+ */
+if (jQuery.fn.tooltip && jQuery.fn.tooltip.Constructor && jQuery.fn.tooltip.Constructor.DEFAULTS.whiteList) {
+    (function (whiteList) {
+        whiteList.button = (whiteList.button || []).concat(['type', 'data-role']);
+        whiteList.span = (whiteList.span || []).concat(['data-role']);
+        whiteList.i = (whiteList.i || []).concat(['style']);
+    })(jQuery.fn.tooltip.Constructor.DEFAULTS.whiteList);
+}
+
+/**
+ * Plugin UI elements matching the selector: inside the admin wrapper and outside rendered table data.
+ * Table cells hold table data, so their attributes must never configure Bootstrap tooltips or popovers.
+ */
+var wdtAdminUiElements = function (selector) {
+    return jQuery(selector).filter(function () {
+        var $el = jQuery(this);
+        return $el.closest('.wdt-datatables-admin-wrap').length > 0
+            && $el.closest('table.wpDataTable, table.wpdtSimpleTable, .wpExcelTable').length === 0;
+    });
+};
+
+/**
+ * Popover heading or body from the hidden hint block. data-popover-content is an #id, never HTML.
+ */
+var wdtPopoverHintPart = function (element, part) {
+    var hintId = String(jQuery(element).attr('data-popover-content') || '').trim().replace(/^#/, '');
+    return hintId ? jQuery(document.getElementById(hintId)).children(part).html() : '';
+};
 
 /**
  * Extend jQuery to use our custom function for tabs
@@ -246,7 +276,7 @@ jQuery.fn.extend({
         /**
          * Attach tooltips
          */
-        $('.wdt-datatables-admin-wrap [data-toggle="tooltip"]:not(.wdt-tooltip-interactive)').wdtBootstrapTooltip();
+        wdtAdminUiElements('[data-toggle="tooltip"]:not(.wdt-tooltip-interactive)').wdtBootstrapTooltip();
 
         wdtHideTooltip();
         wdtInteractiveTooltip();
@@ -254,15 +284,13 @@ jQuery.fn.extend({
         /**
          * Attach HTML Popovers (Hints with images)
          */
-        $('[data-toggle="html-popover"]').wdtBootstrapPopover({
+        wdtAdminUiElements('[data-toggle="html-popover"]').wdtBootstrapPopover({
             html: true,
             content: function () {
-                var content = $(this).attr("data-popover-content");
-                return $(content).children(".popover-body").html();
+                return wdtPopoverHintPart(this, '.popover-body');
             },
             title: function () {
-                var title = $(this).attr("data-popover-content");
-                return $(title).children(".popover-heading").html();
+                return wdtPopoverHintPart(this, '.popover-heading');
             }
         });
 
@@ -404,7 +432,7 @@ jQuery.fn.extend({
          * Popover for select tables
          */
 
-        $('[data-toggle="html-premium-popover"]').wdtBootstrapPopover(popoverOptions).on('shown.bs.popover', function () {
+        wdtAdminUiElements('[data-toggle="html-premium-popover"]').wdtBootstrapPopover(popoverOptions).on('shown.bs.popover', function () {
             var $popup = $(this);
             $(this).next('.popover').find('button.closePopover').click(function (e) {
                 $popup.wdtBootstrapPopover('hide');
@@ -430,7 +458,7 @@ jQuery.fn.extend({
         /**
          * Popover for checkboxes
          */
-        $('[data-toggle="html-checkbox-premium-popover"]').wdtBootstrapPopover('destroy').wdtBootstrapPopover(popoverOptions).on('shown.bs.popover', function () {
+        wdtAdminUiElements('[data-toggle="html-checkbox-premium-popover"]').wdtBootstrapPopover('destroy').wdtBootstrapPopover(popoverOptions).on('shown.bs.popover', function () {
             var $popup = $(this);
             $popup.next('.popover').find('button.closePopover').click(function (e) {
                 $popup.wdtBootstrapPopover('hide');
@@ -454,8 +482,8 @@ jQuery.fn.extend({
         /**
          * Popover for input fields
          */
-        $('[data-toggle="html-input-premium-popover"]').on('focus', function () {
-            $('[data-toggle="html-input-premium-popover"]').wdtBootstrapPopover(popoverOptions).on('shown.bs.popover', function () {
+        wdtAdminUiElements('[data-toggle="html-input-premium-popover"]').on('focus', function () {
+            wdtAdminUiElements('[data-toggle="html-input-premium-popover"]').wdtBootstrapPopover(popoverOptions).on('shown.bs.popover', function () {
                 var $popup = $(this);
                 $(this).next('.popover').find('button.closePopover').click(function (e) {
                     $popup.wdtBootstrapPopover('hide');
@@ -497,7 +525,7 @@ jQuery.fn.extend({
         /**
          * Popover for buttons
          */
-        $('[data-toggle="html-button-premium-popover"]').on("click", function (e) {
+        wdtAdminUiElements('[data-toggle="html-button-premium-popover"]').on("click", function (e) {
             e.stopImmediatePropagation()
             e.preventDefault()
             popoverOnClick()
@@ -592,7 +620,7 @@ function popoverOnChange(selector) {
  * Popover for button click
  */
 function popoverOnClick() {
-    jQuery('[data-toggle="html-button-premium-popover"]').wdtBootstrapPopover(popoverOptions).on('shown.bs.popover', function () {
+    wdtAdminUiElements('[data-toggle="html-button-premium-popover"]').wdtBootstrapPopover(popoverOptions).on('shown.bs.popover', function () {
         var $popup = jQuery(this);
         jQuery(this).next('.popover').find('button.closePopover').click(function (e) {
             $popup.wdtBootstrapPopover('hide');

@@ -331,8 +331,7 @@ class WPDataTableCache
 							$table_id
 						);
 					}
-					$format = substr(strrchr($source, "."), 1);
-					$objReader = WPDataTable::createObjectReader($source);
+					$format = WPDataTable::detectSpreadsheetFormat($source);
                 if (isset($tableData) && $tableData->file_location == 'wp_any_url'){
                     // Security Fix: Validate URL before file_get_contents to prevent SSRF/LFI
                     if (!filter_var($source, FILTER_VALIDATE_URL)) {
@@ -353,11 +352,10 @@ class WPDataTableCache
                     if ($file === false || $file === null){
                         throw new Exception('There is an error opening the file!');
                     }
-                    $tempFileName = 'tempfile.' . $format;
-                    file_put_contents($tempFileName, $file);
-                    $source = $tempFileName;
+                    $objPHPExcel = WPDataTable::loadSpreadsheetFromData($file, $format);
+                } else {
+                    $objPHPExcel = WPDataTable::createObjectReader($source)->load($source);
                 }
-					$objPHPExcel = $objReader->load($source);
 					$objWorksheet = $objPHPExcel->getActiveSheet();
 					$highestRow = $objWorksheet->getHighestRow();
 					$highestColumn = $objWorksheet->getHighestDataColumn();

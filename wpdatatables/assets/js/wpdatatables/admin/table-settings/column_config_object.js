@@ -1567,7 +1567,7 @@ WDTColumn.prototype.populateUserIdColumn = function () {
 
 WDTColumn.prototype.getPremiumPopover = function (e) {
     e.preventDefault();
-    jQuery('[data-toggle="html-input-premium-popover"]').wdtBootstrapPopover('destroy').wdtBootstrapPopover({
+    wdtAdminUiElements('[data-toggle="html-input-premium-popover"]').wdtBootstrapPopover('destroy').wdtBootstrapPopover({
         html: true,
         template: '<div class="popover wdt-premium-popover" role="tooltip">' +
             '<div class="arrow"></div>' +
@@ -1580,12 +1580,10 @@ WDTColumn.prototype.getPremiumPopover = function (e) {
             '<div class="popover-footer"><a id="wdt-premium-compare-link">' + (wdtWpDataTablesPopoverStrings.compare_link ? wdtWpDataTablesPopoverStrings.compare_link : 'Compare and View Pricing') + '</a></div></div' +
             '</div>',
         content: function () {
-            var content = jQuery(this).attr("data-popover-content");
-            return jQuery(content).children(".popover-body").html();
+            return wdtPopoverHintPart(this, '.popover-body');
         },
         title: function () {
-            var title = jQuery(this).attr("data-popover-content");
-            return jQuery(title).children(".popover-heading").html();
+            return wdtPopoverHintPart(this, '.popover-heading');
         }
     }).on('shown.bs.popover', function () {
         var $popup = jQuery(this);

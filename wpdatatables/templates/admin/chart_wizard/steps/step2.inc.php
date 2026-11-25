@@ -23,7 +23,11 @@
                                 }
                             ));
                         }
-                        foreach ($wdtChartSourceTables as $table) { ?>
+                        foreach ($wdtChartSourceTables as $table) {
+                            // Charts cannot be built from Simple tables.
+                            if ($table['table_type'] === 'simple') {
+                                continue;
+                            } ?>
                             <option value="<?php echo esc_attr($table['id']) ?>"
                                     data-table-type="<?php echo esc_attr($table['table_type']) ?>">
                             <?php echo esc_html("{$table['title']} (id: {$table['id']})");?>

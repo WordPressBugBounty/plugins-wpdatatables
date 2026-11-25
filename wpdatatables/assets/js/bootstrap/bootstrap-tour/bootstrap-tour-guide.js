@@ -1,6 +1,8 @@
 (function ($) {
     $(function () {
         var $demo0, $demo1, $demo2, tour0, tour1, tour2, invalidStep = -1;
+        // Tour pages must match the current URL exactly, so keep the opt-in admin preview flag.
+        var previewQuery = new URLSearchParams(window.location.search).get('wdt_ui') === 'preview' ? '&wdt_ui=preview' : '';
 
         $demo0 = $("#wdt-tutorial-simple-table");
         $demo1 = $("#wdt-tutorial-data-source");
@@ -106,7 +108,7 @@
                     }
                 }, {
                     // step 2
-                    path: document.location.pathname + "?page=wpdatatables-constructor",
+                    path: document.location.pathname + "?page=wpdatatables-constructor" + previewQuery,
                     element: ".wdt-first-row .wdt-constructor-type-selecter-block:nth-child(1) .card",
                     placement: "right",
                     title: wpdtTutorialStrings.tour0.step2.title,
@@ -377,7 +379,7 @@
                     }
                 }, {
                     // step 2
-                    path: document.location.pathname + "?page=wpdatatables-constructor",
+                    path: document.location.pathname + "?page=wpdatatables-constructor" + previewQuery,
                     element: ".wdt-first-row .wdt-constructor-type-selecter-block:nth-child(2) .card",
                     placement: "left",
                     title: wpdtTutorialStrings.tour1.step2.title,
@@ -628,7 +630,7 @@
                     }
                 }, {
                     // step 2
-                    path: document.location.pathname + "?page=wpdatatables-chart-wizard",
+                    path: document.location.pathname + "?page=wpdatatables-chart-wizard" + previewQuery,
                     element: "#wdt-chart-wizard-body",
                     placement: "bottom",
                     title: wpdtTutorialStrings.tour2.step2.title,

@@ -16,6 +16,7 @@ class IvyFormsFeatureTelemetryTest extends TestCase
         Monkey\setUp();
         unset($GLOBALS['melograno_usage_tracker_options']['ivyforms_settings']);
         unset($GLOBALS['melograno_usage_tracker_options']['ivyforms_access_rules']);
+        unset($GLOBALS['melograno_usage_tracker_options']['amelia_settings']);
         unset($GLOBALS['wpdb']);
     }
 
@@ -23,6 +24,7 @@ class IvyFormsFeatureTelemetryTest extends TestCase
     {
         unset($GLOBALS['melograno_usage_tracker_options']['ivyforms_settings']);
         unset($GLOBALS['melograno_usage_tracker_options']['ivyforms_access_rules']);
+        unset($GLOBALS['melograno_usage_tracker_options']['amelia_settings']);
         unset($GLOBALS['wpdb']);
         Monkey\tearDown();
         parent::tearDown();
@@ -127,13 +129,14 @@ class IvyFormsFeatureTelemetryTest extends TestCase
         $this->assertTrue($result['features']['wpdatatables']);
     }
 
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     */
     public function testCollectReportsAmeliaFromIvyEntryId(): void
     {
-        $GLOBALS['melograno_usage_tracker_options']['ivyforms_settings'] = json_encode([
-            'integrations' => [
-                'ameliabooking' => ['enabled' => true],
-            ],
-        ]);
+        define('AMELIA_PATH', '/tmp/wordpress/wp-content/plugins/ameliabooking');
+        $this->enableAmeliaIvyIntegration(true);
         $this->mockWpdb([
             'get_col' => [[], [], []],
             'get_var' => [
@@ -151,6 +154,68 @@ class IvyFormsFeatureTelemetryTest extends TestCase
         $result = IvyFormsFeatureTelemetry::collect();
 
         $this->assertTrue($result['features']['ameliabooking']);
+    }
+
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     */
+    public function testCollectReportsAmeliaEnabledWithoutIvySideFlag(): void
+    {
+        define('AMELIA_PATH', '/tmp/wordpress/wp-content/plugins/ameliabooking');
+        $this->enableAmeliaIvyIntegration(true);
+        $this->mockWpdb([
+            'get_col' => [[], [], []],
+            'get_var' => array_fill(0, 10, 0),
+            'get_results' => [[]],
+        ]);
+
+        $result = IvyFormsFeatureTelemetry::collect();
+
+        $this->assertFalse($result['features']['ameliabooking']);
+    }
+
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     */
+    public function testCollectOmitsAmeliaWhenDisabledInAmeliaDespiteIvySideFlag(): void
+    {
+        define('AMELIA_PATH', '/tmp/wordpress/wp-content/plugins/ameliabooking');
+        $this->enableAmeliaIvyIntegration(false);
+        $GLOBALS['melograno_usage_tracker_options']['ivyforms_settings'] = json_encode([
+            'integrations' => [
+                'ameliabooking' => ['enabled' => true],
+            ],
+        ]);
+        $this->mockWpdb([
+            'get_col' => [[], [], []],
+            'get_var' => [0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+            'get_results' => [[]],
+        ]);
+
+        $result = IvyFormsFeatureTelemetry::collect();
+
+        $this->assertArrayNotHasKey('ameliabooking', $result['features']);
+    }
+
+    public function testCollectOmitsAmeliaWhenAmeliaIsInactive(): void
+    {
+        $this->enableAmeliaIvyIntegration(true);
+        $GLOBALS['melograno_usage_tracker_options']['ivyforms_settings'] = json_encode([
+            'integrations' => [
+                'ameliabooking' => ['enabled' => true],
+            ],
+        ]);
+        $this->mockWpdb([
+            'get_col' => [[], [], []],
+            'get_var' => [0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+            'get_results' => [[]],
+        ]);
+
+        $result = IvyFormsFeatureTelemetry::collect();
+
+        $this->assertArrayNotHasKey('ameliabooking', $result['features']);
     }
 
     public function testCollectReportsPublicApiFromDeveloperKeys(): void
@@ -276,6 +341,7 @@ class IvyFormsFeatureTelemetryTest extends TestCase
                 [], // integrationSettings
                 [], // styleSettings
                 [], // settings multipage
+                [], // settings templates
                 ['signature', 'likert', 'text'], // field types
             ],
             'get_var' => [
@@ -311,6 +377,7 @@ class IvyFormsFeatureTelemetryTest extends TestCase
                 [], // integrationSettings
                 [], // styleSettings
                 [], // settings multipage
+                [], // settings templates
                 ['date', 'time', 'date_time', 'html', 'rich_text', 'multi-select', 'file-upload', 'unknown-type'],
             ],
             'get_var' => array_fill(0, 11, 0),
@@ -624,6 +691,7 @@ class IvyFormsFeatureTelemetryTest extends TestCase
                     json_encode(['selectedTheme' => 'midnight', 'styleMode' => 'advanced', 'customCssClass' => 'my-class', 'additionalCssClasses' => '']),
                 ],
                 [], // settings multipage
+                [], // settings templates
                 [], // field types
             ],
             'get_var' => array_fill(0, 11, 0),
@@ -646,6 +714,7 @@ class IvyFormsFeatureTelemetryTest extends TestCase
                 [json_encode(['selectedTheme' => 'ivy-default', 'styleMode' => 'quick', 'customCssClass' => '', 'additionalCssClasses' => ''])],
                 [],
                 [],
+                [],
             ],
             'get_var' => array_fill(0, 11, 0),
             'get_results' => [[]],
@@ -662,19 +731,32 @@ class IvyFormsFeatureTelemetryTest extends TestCase
     public function testCollectReportsTemplates(): void
     {
         $this->mockWpdb([
-            'get_col' => [[], [], []],
+            'get_col' => [
+                [],
+                [],
+                [],
+                [
+                    json_encode(['templateCategory' => 'contact-forms']),
+                    json_encode(['templateCategory' => 'contact-forms']),
+                    json_encode(['templateCategory' => 'basic']),
+                    json_encode(['templateCategory' => 'basic']),
+                    json_encode(['templateCategory' => 'basic']),
+                    json_encode(['templateCategory' => 'basic']),
+                    json_encode(['showTitle' => 1]),
+                    json_encode(['templateCategory' => '']),
+                    json_encode(['templateCategory' => null]),
+                    'not-json',
+                ],
+                [],
+            ],
             'get_var' => array_fill(0, 10, 0),
-            'get_results' => [[
-                ['templateId' => 'contact_form', 'cnt' => '2'],
-                ['templateId' => 'blank_form', 'cnt' => '4'],
-            ]],
         ]);
 
         $result = IvyFormsFeatureTelemetry::collect();
 
         $this->assertSame([
-            'contact_form' => 2,
-            'blank_form' => 4,
+            'contact-forms' => 2,
+            'basic' => 4,
         ], $result['templates']);
     }
 
@@ -685,7 +767,6 @@ class IvyFormsFeatureTelemetryTest extends TestCase
                 'google_sheets' => ['enabled' => true],
                 'webhooks' => ['enabled' => true],
                 'wpdatatables' => ['enabled' => true],
-                'ameliabooking' => ['enabled' => true],
                 'zapier' => ['enabled' => true],
             ],
         ]);
@@ -714,7 +795,6 @@ class IvyFormsFeatureTelemetryTest extends TestCase
         $this->assertSame(
             [
                 'wpdatatables' => false,
-                'ameliabooking' => false,
                 'google_sheets' => false,
                 'webhooks' => false,
                 'zapier' => false,
@@ -765,6 +845,15 @@ class IvyFormsFeatureTelemetryTest extends TestCase
         $this->assertArrayHasKey('public_api', $result['features']);
         $this->assertArrayNotHasKey('public-api', $result['features']);
         $this->assertFalse($result['features']['public_api']);
+    }
+
+    private function enableAmeliaIvyIntegration(bool $enabled): void
+    {
+        $GLOBALS['melograno_usage_tracker_options']['amelia_settings'] = json_encode([
+            'featuresIntegrations' => [
+                'ivy' => ['enabled' => $enabled],
+            ],
+        ]);
     }
 
     /**

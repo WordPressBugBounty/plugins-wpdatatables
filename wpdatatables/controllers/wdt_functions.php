@@ -529,9 +529,9 @@ function wpdtTempHideRatingDiv()
 
 add_action('wp_ajax_wdtTempHideRating', 'wpdtTempHideRatingDiv');
 
-function wdtDeactivation()
+function wdtDeactivation($networkWide = false)
 {
-
+    \WPDataTables\Plugin\TabellaHooks::deactivate($networkWide);
 }
 
 /**
@@ -540,6 +540,10 @@ function wdtDeactivation()
 function wdtUninstallDelete()
 {
     global $wpdb;
+    \WPDataTables\Plugin\TabellaHooks::uninstall();
+    \WPDataTables\Plugin\DesignMode::uninstall();
+    \WPDataTables\Plugin\DashboardChat::uninstall();
+    \WPDataTables\Plugin\WhatsNew::uninstall();
     if (get_option('wdtPreventDeletingTables') == false) {
         delete_option('wdtUseSeparateCon');
         delete_option('wdtTimepickerRange');
@@ -597,8 +601,23 @@ function wdtUninstallDelete()
         delete_option('wdtActivationSimpleTableTemplates');
         delete_option('wdtSiteLink');
 
-        UsageTracker::deleteStoredOptions(new WpDataTablesCollector());
+        // The tracker boots on plugins_loaded, which has already run when WordPress loads the plugin for uninstall.
+        $collector = new WpDataTablesCollector();
+        delete_option($collector->getConsentOptionName());
+        delete_option($collector->getNoticeOptionName());
+        \Melograno\UsageTracker\Collectors\Plugin\WpDataTablesFeatureTelemetry::deleteStoredCounters();
+        delete_option(\WPDataTables\Services\Ai\AiUsageService::OPTION);
         delete_option('wpdatatables_usage_tracking_settings_optout_notice_handled');
+        foreach (array('wpdt_access_rules', 'wpdt_access_rules_migrated', 'wpdt_legacy_access_meta_cleaned', 'wpdt_access_plugin_cap_synced', 'wpdt_managed_role_caps', 'wdtMcpEnabled', 'wdtmcp_css_uses_global', 'wdtUsageTrackingEnabled') as $option) {
+            delete_option($option);
+        }
+        // Capabilities the plugin added to roles.
+        $capabilities = array_merge(\WPDataTables\Services\Permissions\PermissionCatalog::wpCapabilities(), array(\WPDataTables\Services\Permissions\WpdtAccess::CAP_ACCESS_PLUGIN));
+        foreach (wp_roles()->role_objects as $role) {
+            foreach ($capabilities as $capability) {
+                $role->remove_cap($capability);
+            }
+        }
 
         $wpdb->query("DROP TABLE IF EXISTS {$wpdb->prefix}wpdatatables");
         $wpdb->query("DROP TABLE IF EXISTS {$wpdb->prefix}wpdatatables_columns");
@@ -793,9 +812,13 @@ function wdtUninstall()
  * Create tables on every new site (multisite)
  * @param $blogId
  */
-function wdtOnCreateSiteOnMultisiteNetwork($blogId)
+function wdtOnCreateSiteOnMultisiteNetwork($site)
 {
     global $wpdb;
+    $blogId = is_object($site) ? (int) $site->blog_id : (int) $site;
+    if (!function_exists('is_plugin_active_for_network')) {
+        include_once(ABSPATH . 'wp-admin/includes/plugin.php');
+    }
     if (is_plugin_active_for_network('wpdatatables/wpdatatables.php')) {
         switch_to_blog($blogId);
         wdtActivationCreateTables();
@@ -807,7 +830,8 @@ function wdtOnCreateSiteOnMultisiteNetwork($blogId)
     }
 }
 
-add_action('wpmu_new_blog', 'wdtOnCreateSiteOnMultisiteNetwork');
+// wp_initialize_site (WordPress 5.1+) replaces the deprecated wpmu_new_blog; run after core has created the site's own tables.
+add_action(function_exists('wp_initialize_site') ? 'wp_initialize_site' : 'wpmu_new_blog', 'wdtOnCreateSiteOnMultisiteNetwork', 900);
 
 /**
  * Delete table on site delete (multisite)
@@ -828,6 +852,11 @@ function wdtOnDeleteSiteOnMultisiteNetwork($tables)
 }
 
 add_filter('wpmu_drop_tables', 'wdtOnDeleteSiteOnMultisiteNetwork');
+
+function wdtTabellaEnabled()
+{
+    return class_exists('\\WPDataTables\\Plugin\\TabellaHooks') && \WPDataTables\Services\Tabella\Access::canUse();
+}
 
 function wdtAddBodyClass($classes)
 {

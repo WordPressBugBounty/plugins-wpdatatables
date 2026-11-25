@@ -1011,7 +1011,7 @@
                         // Add url to "Switch View" buttons for MySQL tables
                         if (data.table.table_type == 'mysql') {
                             $('.wdt-edit-buttons a')
-                                .attr('href', window.location.pathname + '?page=wpdatatables-constructor&source&table_id=' +  data.table.id + '&table_view=excel')
+                                .attr('href', window.location.pathname + '?page=wpdatatables-constructor&source&table_id=' + data.table.id + '&table_view=excel' + (document.querySelector('.wdt-editor-refresh') ? '&wdt_ui=preview' : ''))
                         }
                         // Show success message
                         wdtNotify(
@@ -1021,7 +1021,7 @@
                         );
                     }
                     if(window.location.href.indexOf("table_id=") === -1){
-                        window.history.replaceState(null, null, window.location.pathname + "?page=wpdatatables-constructor&source&table_id=" + data.table.id);
+                        window.history.replaceState(null, null, window.location.pathname + "?page=wpdatatables-constructor&source&table_id=" + data.table.id + (document.querySelector('.wdt-editor-refresh') ? '&wdt_ui=preview' : ''));
                     }
                 },
                 error: function( data ){

@@ -117,6 +117,34 @@ function wdtmcp_normalize_changelog_entries( $entries ) {
 }
 
 /**
+ * Read the current version's entries from the Changelog section of readme.txt.
+ *
+ * @return array|null
+ */
+function wdtmcp_changelog_from_readme() {
+    $file    = WDT_ROOT_PATH . 'readme.txt';
+    $version = defined( 'WDT_CURRENT_VERSION' ) ? (string) WDT_CURRENT_VERSION : '';
+    $text    = is_readable( $file ) ? (string) file_get_contents( $file ) : '';
+
+    if ( $version === '' || ! preg_match( '/^= ' . preg_quote( $version, '/' ) . ' =\s*$(.*?)(?=^= [^=\r\n]+ =\s*$|\z)/ms', $text, $section ) ) {
+        return null;
+    }
+
+    $info = array( 'version' => $version, 'release_date' => '', 'features' => array(), 'improvements' => array(), 'bugfixes' => array() );
+    $keys = array( 'feature' => 'features', 'improvement' => 'improvements', 'bugfix' => 'bugfixes' );
+
+    foreach ( preg_split( '/\R/', $section[1] ) as $line ) {
+        if ( ! preg_match( '/^\*\s*(?:(Feature|Improvement|BugFix)\s*:\s*)?(.+)$/i', trim( $line ), $entry ) ) {
+            continue;
+        }
+        $key            = $entry[1] === '' ? 'improvements' : $keys[ strtolower( $entry[1] ) ];
+        $info[ $key ][] = array( 'text' => trim( $entry[2] ), 'link' => '' );
+    }
+
+    return $info;
+}
+
+/**
  * Execute callback for wpdatatables/get-changelog.
  *
  * @return array|WP_Error
@@ -129,7 +157,10 @@ function wdtmcp_execute_get_changelog() {
         );
     }
 
-    $update_info = \WDTTools::getUpdateInfo();
+    // Lite has no WDTTools::getUpdateInfo(); its release notes live in readme.txt.
+    $update_info = method_exists( 'WDTTools', 'getUpdateInfo' )
+        ? \WDTTools::getUpdateInfo()
+        : wdtmcp_changelog_from_readme();
 
     if ( ! is_array( $update_info ) ) {
         return new \WP_Error(

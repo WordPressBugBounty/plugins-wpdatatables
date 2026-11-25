@@ -1,6 +1,7 @@
 <?php defined('ABSPATH') or die("Cannot access pages directly."); ?>
 
 <div class="row wdt-constructor-step" data-step="1">
+    <?php if (!empty($wdtEditorPreview) && wdtTabellaEnabled()) { $wdtWizardChart = false; include WDT_TEMPLATE_PATH.'admin/tabella/wizard-entry.inc.php'; } ?>
     <h4 class="m-b-20 p-l-15 f-15">
         <?php esc_html_e('Choose what kind of table would you like to construct', 'wpdatatables'); ?>
     </h4>
@@ -11,8 +12,8 @@
             <div class="wdt-constructor-type-selecter-block col-sm-6">
                 <div class="card" data-value="simple">
                     <div class="card-header">
-                        <img class="img-responsive"
-                             src="<?php echo WDT_ASSETS_PATH ?>img/constructor/create-simple-table.svg">
+                        <?php if (isset($_GET['wdt_ui']) && $_GET['wdt_ui'] === 'preview') { $wdtWizardArtType = 'simple'; include WDT_TEMPLATE_PATH.'admin/tabella/wizard-art.inc.php'; unset($wdtWizardArtType); } else { ?><img class="img-responsive"
+                             src="<?php echo WDT_ASSETS_PATH ?>img/constructor/create-simple-table.svg"><?php } ?>
                     </div>
                     <div class="card-body p-b-20 p-r-20 p-t-20">
                         <h4 class="m-t-0 m-b-8 f-14"><?php esc_html_e('Create a simple table from scratch', 'wpdatatables'); ?>.</h4>
@@ -25,8 +26,8 @@
             <div class="wdt-constructor-type-selecter-block col-sm-6">
                 <div class="card" data-value="source">
                     <div class="card-header">
-                        <img class="img-responsive"
-                             src="<?php echo WDT_ASSETS_PATH ?>img/constructor/add-from-data-source.png">
+                        <?php if (isset($_GET['wdt_ui']) && $_GET['wdt_ui'] === 'preview') { $wdtWizardArtType = 'source'; include WDT_TEMPLATE_PATH.'admin/tabella/wizard-art.inc.php'; unset($wdtWizardArtType); } else { ?><img class="img-responsive"
+                             src="<?php echo WDT_ASSETS_PATH ?>img/constructor/add-from-data-source.png"><?php } ?>
                     </div>
                     <div class="card-body p-b-20 p-r-20 p-t-20">
                         <h4 class="m-t-0 m-b-8 f-14"><?php esc_html_e('Create a data table linked to an existing data source', 'wpdatatables'); ?>.</h4>
@@ -41,8 +42,8 @@
                 <div class="card" data-value="ivyforms">
                     <div class="ribbon"><span>NEW</span></div>
                     <div class="card-header">
-                        <img class="img-responsive"
-                             src="<?php echo WDT_ASSETS_PATH ?>img/constructor/ivyforms.svg">
+                        <?php if (isset($_GET['wdt_ui']) && $_GET['wdt_ui'] === 'preview') { $wdtWizardArtType = 'ivy'; include WDT_TEMPLATE_PATH.'admin/tabella/wizard-art.inc.php'; unset($wdtWizardArtType); } else { ?><img class="img-responsive"
+                             src="<?php echo WDT_ASSETS_PATH ?>img/constructor/ivyforms.svg"><?php } ?>
                     </div>
                     <div class="card-body p-b-20 p-r-20 p-t-20">
                         <h4 class="m-t-0 m-b-8 f-14"><?php esc_html_e('Create a data table linked to an IvyForms Form', 'wpdatatables'); ?>.</h4>
@@ -53,7 +54,7 @@
             <div class="wdt-constructor-type-selecter-block col-sm-6" >
                 <div class="card wdt-premium-feature" data-value="manual" data-toggle="html-premium-popover"  data-placement="top" title="title" data-content="content">
                     <div class="card-header opacity-6">
-                        <img class="img-responsive" src="<?php echo WDT_ASSETS_PATH ?>img/constructor/manual.png">
+                        <?php if (isset($_GET['wdt_ui']) && $_GET['wdt_ui'] === 'preview') { $wdtWizardArtType = 'manual'; include WDT_TEMPLATE_PATH.'admin/tabella/wizard-art.inc.php'; unset($wdtWizardArtType); } else { ?><img class="img-responsive" src="<?php echo WDT_ASSETS_PATH ?>img/constructor/manual.png"><?php } ?>
                     </div>
                     <div class="card-body p-b-20 p-r-20 p-t-20">
                         <h4 class="m-t-0 m-b-8 f-14"><i class="wpdt-icon-star-full m-r-5" style="color: #FFC078;"></i> <span class="opacity-6 f-14"><?php esc_html_e('Create a data table manually', 'wpdatatables'); ?>.</span></h4>
@@ -67,8 +68,8 @@
             <div class="wdt-constructor-type-selecter-block col-sm-6">
                 <div class="card wdt-premium-feature" data-value="file" data-toggle="html-premium-popover"  data-placement="top" title="title" data-content="content">
                     <div class="card-header opacity-6">
-                        <img class="img-responsive"
-                             src="<?php echo WDT_ASSETS_PATH ?>img/constructor/import-data-from-data-source.png">
+                        <?php if (isset($_GET['wdt_ui']) && $_GET['wdt_ui'] === 'preview') { $wdtWizardArtType = 'file'; include WDT_TEMPLATE_PATH.'admin/tabella/wizard-art.inc.php'; unset($wdtWizardArtType); } else { ?><img class="img-responsive"
+                             src="<?php echo WDT_ASSETS_PATH ?>img/constructor/import-data-from-data-source.png"><?php } ?>
                     </div>
                     <div class="card-body p-b-20 p-r-20 p-t-20">
                         <h4 class="m-t-0 m-b-8 f-14"><i class="wpdt-icon-star-full m-r-5" style="color: #FFC078;"></i> <span class="opacity-6 f-14"><?php esc_html_e('Create a data table by importing data from a data source', 'wpdatatables'); ?>.</span></h4>
@@ -79,8 +80,8 @@
             <div class="wdt-constructor-type-selecter-block col-sm-6">
                 <div class="card wdt-premium-feature" data-value="mysql" data-toggle="html-premium-popover"  data-placement="top" title="title" data-content="content">
                     <div class="card-header opacity-6">
-                        <img class="img-responsive"
-                             src="<?php echo WDT_ASSETS_PATH ?>img/constructor/generate-query-to-mysql-database.png">
+                        <?php if (isset($_GET['wdt_ui']) && $_GET['wdt_ui'] === 'preview') { $wdtWizardArtType = 'mysql'; include WDT_TEMPLATE_PATH.'admin/tabella/wizard-art.inc.php'; unset($wdtWizardArtType); } else { ?><img class="img-responsive"
+                             src="<?php echo WDT_ASSETS_PATH ?>img/constructor/generate-query-to-mysql-database.png"><?php } ?>
                     </div>
                     <div class="card-body p-b-20 p-r-20 p-t-20">
                         <h4 class="m-t-0 m-b-8 f-14"><i class="wpdt-icon-star-full m-r-5" style="color: #FFC078;"></i><span class="opacity-6 f-14"><?php esc_html_e('Generate a query to the MySQL database', 'wpdatatables'); ?>.</span></h4>
@@ -93,8 +94,8 @@
             <div class="wdt-constructor-type-selecter-block col-sm-6">
                 <div class="card wdt-premium-feature" data-value="wp" data-toggle="html-premium-popover"  data-placement="top" title="title" data-content="content">
                     <div class="card-header opacity-6">
-                        <img class="img-responsive"
-                             src="<?php echo WDT_ASSETS_PATH ?>img/constructor/generate-query-to-wordpress-database.png">
+                        <?php if (isset($_GET['wdt_ui']) && $_GET['wdt_ui'] === 'preview') { $wdtWizardArtType = 'wp'; include WDT_TEMPLATE_PATH.'admin/tabella/wizard-art.inc.php'; unset($wdtWizardArtType); } else { ?><img class="img-responsive"
+                             src="<?php echo WDT_ASSETS_PATH ?>img/constructor/generate-query-to-wordpress-database.png"><?php } ?>
                     </div>
                     <div class="card-body p-b-20 p-r-20 p-t-20">
                         <h4 class="m-t-0 m-b-8 f-14"><i class="wpdt-icon-star-full m-r-5" style="color: #FFC078;"></i><span class="opacity-6 f-14"><?php esc_html_e('Generate a query to the WordPress database', 'wpdatatables'); ?>.</span></h4>
@@ -103,11 +104,11 @@
                 </div>
             </div>
             <div class="wdt-constructor-type-selecter-block col-sm-6">
-                <div class="card wdt-premium-feature" data-value="woo_commerce" data-toggle="html-premium-popover"  data-placement="top" title="title" data-content="content">
+                <div class="card wdt-premium-feature" data-value="wp_posts_query" data-toggle="html-premium-popover"  data-placement="top" title="title" data-content="content">
                     <div class="ribbon"><span>NEW</span></div>
                     <div class="card-header opacity-6">
-                        <img class="img-responsive"
-                             src="<?php echo WDT_ASSETS_PATH ?>img/constructor/wp-query-builder-table.png">
+                        <?php if (isset($_GET['wdt_ui']) && $_GET['wdt_ui'] === 'preview') { $wdtWizardArtType = 'posts'; include WDT_TEMPLATE_PATH.'admin/tabella/wizard-art.inc.php'; unset($wdtWizardArtType); } else { ?><img class="img-responsive"
+                             src="<?php echo WDT_ASSETS_PATH ?>img/constructor/wp-query-builder-table.png"><?php } ?>
                     </div>
                     <div class="card-body p-b-20 p-r-20 p-t-20">
                         <h4 class="m-t-0 m-b-8 f-14"><i class="wpdt-icon-star-full m-r-5" style="color: #FFC078;"></i><span class="opacity-6 f-14"><?php esc_html_e('Build a WP Post Query', 'wpdatatables'); ?>.</span></h4>
@@ -118,11 +119,11 @@
         </div>
         <div class="row wpdt-flex wdt-fourth-row">
             <div class="wdt-constructor-type-selecter-block col-sm-6">
-                <div class="card wdt-premium-feature" data-value="wp_posts_query" data-toggle="html-premium-popover"  data-placement="top" title="title" data-content="content">
+                <div class="card wdt-premium-feature" data-value="woo_commerce" data-toggle="html-premium-popover"  data-placement="top" title="title" data-content="content">
                     <div class="ribbon"><span>NEW</span></div>
                     <div class="card-header opacity-6">
-                        <img class="img-responsive"
-                             src="<?php echo WDT_ASSETS_PATH ?>img/constructor/woo-commerce-table.png">
+                        <?php if (isset($_GET['wdt_ui']) && $_GET['wdt_ui'] === 'preview') { $wdtWizardArtType = 'woo'; include WDT_TEMPLATE_PATH.'admin/tabella/wizard-art.inc.php'; unset($wdtWizardArtType); } else { ?><img class="img-responsive"
+                             src="<?php echo WDT_ASSETS_PATH ?>img/constructor/woo-commerce-table.png"><?php } ?>
                     </div>
                     <div class="card-body p-b-20 p-r-20 p-t-20">
                         <h4 class="m-t-0 m-b-8 f-14"><i class="wpdt-icon-star-full m-r-5" style="color: #FFC078;"></i><span class="opacity-6 f-14"><?php esc_html_e('Build a WooCommerce Table', 'wpdatatables'); ?>.</span></h4>

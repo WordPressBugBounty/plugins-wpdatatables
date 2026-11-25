@@ -547,12 +547,12 @@ class WPDataChart
     {
         // Format axes
         $this->_render_data['axes']['major'] = array(
-            'type' => $this->_render_data['columns'][0]['type'],
+            'type' => $this->_render_data['columns'][0]['type'] ?? null,
             'label' => !empty($this->_render_data['hAxis']['title']) ?
-                $this->_render_data['hAxis']['title'] : $this->_render_data['columns'][0]['label']
+                $this->_render_data['hAxis']['title'] : ($this->_render_data['columns'][0]['label'] ?? null)
         );
         $this->_render_data['axes']['minor'] = array(
-            'type' => $this->_render_data['columns'][1]['type'],
+            'type' => $this->_render_data['columns'][1]['type'] ?? null,
             'label' => !empty($this->_render_data['vAxis']['title']) ?
                 $this->_render_data['vAxis']['title'] : ''
         );
@@ -908,7 +908,10 @@ class WPDataChart
                             $output[] = $row;
                         } else {
                             for ($n = 1; $n <= count($row) - 1; $n++) {
-                                $output[$value_key][$n] += $row[$n];
+                                if (!is_numeric($row[$n])) {
+                                    continue;
+                                }
+                                $output[$value_key][$n] = (is_numeric($output[$value_key][$n]) ? $output[$value_key][$n] : 0) + $row[$n];
                             }
                         }
                     } else {

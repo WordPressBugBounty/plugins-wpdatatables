@@ -403,6 +403,13 @@ class WPDataTable
         $this->_columnsThousandsSeparator[$columnKey] = $thousandsSeparator;
     }
 
+    private static function escapeCssContent($value)
+    {
+        return preg_replace_callback('/[\x00-\x1f\x7f\\\\\'"<>]/', static function ($match) {
+            return '\\' . dechex(ord($match[0])) . ' ';
+        }, (string)$value);
+    }
+
     public function getColumnsCSS()
     {
         return $this->_columnsCSS;
@@ -1711,7 +1718,14 @@ class WPDataTable
 	public function jsonBasedConstruct($json, $wdtParameters = array()) {
 		$cache = WPDataTableCache::maybeCache($this->getCacheSourceData(), (int)$this->getWpId());
 		if (!$cache){
-			$jsonArray = self::sourceRenderData($this, 'json', $json);
+			// A public URL linked through Tabella AI is re-read by its bounded, public-address-only reader.
+			$managed = \WPDataTables\Services\Tabella\SourceService::managedSnapshot((int)$this->getWpId(), (string)$json);
+			if ($managed) {
+				$jsonArray = json_decode(file_get_contents($managed['path']), true, 32);
+				WPDataTableCache::maybeSaveData((int)$this->getWpId(), 'json', $json, $this->getAutoUpdateCache(), $jsonArray, $this->getCacheSourceData());
+			} else {
+				$jsonArray = self::sourceRenderData($this, 'json', $json);
+			}
 		} else {
 			$jsonArray = $cache;
 		}
@@ -1793,28 +1807,28 @@ class WPDataTable
                     $xls_url = WDTTools::resolveUploadSourcePath($xls_url);
                 }
             }
+            // A public URL linked through Tabella AI is re-read by its bounded, public-address-only reader.
+            $managed = $fileLocation == 'wp_any_url'
+                ? \WPDataTables\Services\Tabella\SourceService::managedSnapshot((int)$this->getWpId(), (string)$xls_url)
+                : null;
+            if ($managed) {
+                $xls_url = $managed['path'];
+                $fileLocation = 'wp_media_lib';
+            }
             if ($fileLocation == 'wp_media_lib' && !file_exists($xls_url)) {
                 throw new WDTException('Provided file ' . stripcslashes($xls_url) . ' does not exist!');
             }
 
-            $format = substr(strrchr($xls_url, "."), 1);
-            $objReader = self::createObjectReader($xls_url);
+            $format = self::detectSpreadsheetFormat($xls_url);
+            $objReader = $fileLocation == 'wp_any_url' ? null : self::createObjectReader($xls_url);
             $xls_url = apply_filters('wpdatatables_filter_excel_based_data_url', $xls_url, $this->getWpId());
             if ($fileLocation == 'wp_any_url') {
-                $xls_url_original = $xls_url;
                 $data = WDTTools::curlGetData($xls_url);
                 if ($data == null)
                     throw new WDTException(esc_html__("File from provided URL is empty."));
-                $tempFileName = 'tempfile' . $this->getWpId() . '.' . $format;
-                $fillFileWithData = file_put_contents($tempFileName, $data);
-                if ($fillFileWithData === false)
-                    throw new WDTException(esc_html__("File from provided URL is empty."));
-                $xls_url = $tempFileName;
-            }
-            $objPHPExcel = $objReader->load($xls_url);
-            if ($fileLocation == 'wp_any_url') {
-                $xls_url = $xls_url_original;
-                unlink($tempFileName);
+                $objPHPExcel = self::loadSpreadsheetFromData($data, $format);
+            } else {
+                $objPHPExcel = $objReader->load($xls_url);
             }
             $objWorksheet = $objPHPExcel->getActiveSheet();
             $objWorksheet = apply_filters('wpdatatables_before_get_excel_headers', $objWorksheet, $this->getWpId(), $xls_url);
@@ -1822,9 +1836,13 @@ class WPDataTable
             $highestColumn = $objWorksheet->getHighestDataColumn();
 
             $headingsArray = $objWorksheet->rangeToArray('A1:' . $highestColumn . '1', null, true, true, true);
-            while (!end($headingsArray[1])) {
+            // Zero is a valid header: trim only empty trailing cells.
+            while ($headingsArray[1] && in_array(end($headingsArray[1]), ['', null], true)) {
                 array_pop($headingsArray[1]);
-            };
+            }
+            if (!$headingsArray[1]) {
+                throw new WDTException(esc_html__('One or more columns doesn\'t have a header. Please enter headers for all columns in order to proceed.'));
+            }
             foreach ($headingsArray[1] as $heading) {
                 if ($heading === '' || $heading === null)
                     throw new WDTException(esc_html__('One or more columns doesn\'t have a header. Please enter headers for all columns in order to proceed.'));
@@ -1992,19 +2010,86 @@ class WPDataTable
 	}
 
 	/**
+	 * Spreadsheet format of a file path or URL, matched the same way as the reader
+	 * @param $file
+	 * @return string xlsx, xls, ods or csv
+	 * @throws WDTException
+	 */
+	public static function detectSpreadsheetFormat($file) {
+		foreach (array('xlsx', 'xls', 'ods', 'csv') as $format) {
+			if (strpos(strtolower($file), '.' . $format)) {
+				return $format;
+			}
+		}
+
+		throw new WDTException('File format not supported!');
+	}
+
+	/**
 	 * Creates a reader depending on the file extension
 	 * @param $file
 	 * @return Csv|Ods|Xls|Xlsx
 	 * @throws WDTException
 	 */
 	public static function createObjectReader($file) {
-		if (strpos(strtolower($file), '.xlsx')) {
+		return self::createObjectReaderForFormat(self::detectSpreadsheetFormat($file), $file);
+	}
+
+	/**
+	 * Loads a spreadsheet from a file body downloaded from a URL.
+	 * The body is written to a randomly named file in the WordPress temp directory
+	 * with the extension of $format, never one taken from the URL, and the file is
+	 * deleted whether or not the reader can load it.
+	 * @param string $data Downloaded file body
+	 * @param string $format xlsx, xls, ods or csv, see detectSpreadsheetFormat()
+	 * @return \PhpOffice\PhpSpreadsheet\Spreadsheet
+	 * @throws WDTException
+	 * @throws \PhpOffice\PhpSpreadsheet\Reader\Exception
+	 */
+	public static function loadSpreadsheetFromData($data, $format) {
+		// Leading bytes of the binary formats: ZIP for xlsx/ods, OLE compound file for xls
+		$signatures = array(
+			'xlsx' => "PK\x03\x04",
+			'ods' => "PK\x03\x04",
+			'xls' => "\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1",
+		);
+		if (!in_array($format, array('xlsx', 'xls', 'ods', 'csv'), true)) {
+			throw new WDTException('File format not supported!');
+		}
+		if (isset($signatures[$format]) && strncmp($data, $signatures[$format], strlen($signatures[$format])) !== 0) {
+			/* translators: %s: spreadsheet format, e.g. XLSX */
+			throw new WDTException(sprintf(esc_html__('File from provided URL is not a valid %s file.', 'wpdatatables'), strtoupper($format)));
+		}
+
+		$tempFileName = trailingslashit(get_temp_dir()) . 'wdt-' . wp_generate_password(24, false) . '.' . $format;
+		try {
+			if (file_put_contents($tempFileName, $data) === false) {
+				throw new WDTException(esc_html__("File from provided URL is empty."));
+			}
+
+			return self::createObjectReaderForFormat($format, $tempFileName)->load($tempFileName);
+		} finally {
+			// Also removes a partial file left by a failed write
+			if (file_exists($tempFileName)) {
+				unlink($tempFileName);
+			}
+		}
+	}
+
+	/**
+	 * @param string $format xlsx, xls, ods or csv
+	 * @param string $file Used to detect the CSV delimiter when none is set
+	 * @return Csv|Ods|Xls|Xlsx
+	 * @throws WDTException
+	 */
+	private static function createObjectReaderForFormat($format, $file) {
+		if ($format === 'xlsx') {
 			$objReader = new Xlsx();
-		} elseif (strpos(strtolower($file), '.xls')) {
+		} elseif ($format === 'xls') {
 			$objReader = new Xls();
-		} elseif (strpos(strtolower($file), '.ods')) {
+		} elseif ($format === 'ods') {
 			$objReader = new Ods();
-		} elseif (strpos(strtolower($file), '.csv')) {
+		} elseif ($format === 'csv') {
 			$objReader = new Csv();
             $objReader->setTestAutoDetect(false);
 			$csvDelimiter = stripcslashes(get_option('wdtCSVDelimiter')) ? stripcslashes(get_option('wdtCSVDelimiter')) : WDTTools::detectCSVDelimiter($file);
@@ -2179,11 +2264,24 @@ class WPDataTable
             case "dark-mojito":
                 $renderSkin = WDT_ASSETS_PATH . 'css/wdt-skins/darkmojito.css';
                 break;
+            case "prism":
+            case "aurora":
+            case "editorial":
+                $renderSkin = WDT_ASSETS_PATH . 'css/wdt-skins/' . $skin . '.css';
+                break;
             default:
                 $renderSkin = WDT_ASSETS_PATH . 'css/wdt-skins/material.css';
                 break;
         }
-        wp_enqueue_style('wdt-skin', $renderSkin, array(), WDT_CURRENT_VERSION);
+        $skinDependencies = array();
+        if (in_array($skin, array('aurora', 'editorial'), true)) {
+            wp_enqueue_style('wdt-skin-prism', WDT_ASSETS_PATH . 'css/wdt-skins/prism.css', array(), WDT_CURRENT_VERSION);
+            $skinDependencies[] = 'wdt-skin-prism';
+        }
+        wp_enqueue_style('wdt-skin', $renderSkin, $skinDependencies, WDT_CURRENT_VERSION);
+        if (in_array($skin, array('prism', 'aurora', 'editorial'), true)) {
+            wp_enqueue_script('wdt-prism', WDT_JS_PATH . 'wpdatatables/prism.js', array('jquery'), WDT_CURRENT_VERSION, true);
+        }
         wp_enqueue_style('dashicons');
 
         wp_enqueue_script('underscore');
@@ -2630,12 +2728,12 @@ class WPDataTable
             if ($column->text_before != '') {
                 $this->_columnsCSS .= "\n#{$this->getId()} > tbody > tr > td.{$cssColumnHeader}:not(:empty):before,
                                        \n#{$this->getId()} > tbody > tr.row-detail ul li.{$cssColumnHeader} span.columnValue:before
-                                            { content: '{$column->text_before}' }";
+                                            { content: '" . self::escapeCssContent($column->text_before) . "' }";
             }
             if ($column->text_after != '') {
                 $this->_columnsCSS .= "\n#{$this->getId()} > tbody > tr > td.{$cssColumnHeader}:not(:empty):after,
                                        \n#{$this->getId()} > tbody > tr.row-detail ul li.{$cssColumnHeader} span.columnValue:after
-                                            { content: '{$column->text_after}' }";
+                                            { content: '" . self::escapeCssContent($column->text_after) . "' }";
             }
             if ($column->color != '') {
                 $this->_columnsCSS .= "\n#{$this->getId()} > tbody > tr > td.{$cssColumnHeader}, "
@@ -2765,7 +2863,7 @@ class WPDataTable
             }
         }
 
-        $skinsWithNewTableToolsButtons = ['aqua','purple','dark','raspberry-cream', 'mojito', 'dark-mojito'];
+        $skinsWithNewTableToolsButtons = ['aqua','purple','dark','raspberry-cream', 'mojito', 'dark-mojito', 'prism', 'aurora', 'editorial'];
         $tableToolsIncludeHTML = !$this->getTableToolsIncludeHTML();
         $printBttnText = in_array($currentSkin, ['mojito','raspberry-cream', 'dark-mojito']) ? '' : __('Print', 'wpdatatables');
         $tableToolsExportTitle = $this->getTableToolsIncludeTitle() ? $this->getName() : null;

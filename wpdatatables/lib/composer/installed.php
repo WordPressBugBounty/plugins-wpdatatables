@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'tmsplugins/wpdatatables',
-        'pretty_version' => 'dev-master',
-        'version' => 'dev-master',
-        'reference' => 'c1d25bf0f5260a7393cb045f7e8bbf7f2eee68d7',
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => '6c2be712167d4d6cfabc118d0975e074f9e6dd02',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -83,9 +83,9 @@
             'dev_requirement' => true,
         ),
         'melograno/usage-tracker' => array(
-            'pretty_version' => '1.3.20',
-            'version' => '1.3.20.0',
-            'reference' => '0656a97a7309277eb2838dc84eea2f61e706ec0d',
+            'pretty_version' => '1.5.0',
+            'version' => '1.5.0.0',
+            'reference' => '726f0561e38043fbf5cd71d9f782e7ffd90f3e28',
             'type' => 'library',
             'install_path' => __DIR__ . '/../melograno/usage-tracker',
             'aliases' => array(),
@@ -155,9 +155,9 @@
             'dev_requirement' => false,
         ),
         'tmsplugins/wpdatatables' => array(
-            'pretty_version' => 'dev-master',
-            'version' => 'dev-master',
-            'reference' => 'c1d25bf0f5260a7393cb045f7e8bbf7f2eee68d7',
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => '6c2be712167d4d6cfabc118d0975e074f9e6dd02',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

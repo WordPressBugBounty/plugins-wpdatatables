@@ -688,6 +688,10 @@ class WDTTools
             'browse_file' => __('Browse', 'wpdatatables'),
             'cancel' => __('Cancel', 'wpdatatables'),
             'cannot_be_empty' => __(' field cannot be empty!', 'wpdatatables'),
+            'firstPageWCAG_wpdatatables' => __('Navigate to First page', 'wpdatatables'),
+            'lastPageWCAG_wpdatatables' => __('Navigate to Last page', 'wpdatatables'),
+            'nextPageWCAG_wpdatatables' => __('Navigate to Next page', 'wpdatatables'),
+            'previousPageWCAG_wpdatatables' => __('Navigate to Previous page', 'wpdatatables'),
             'choose_file' => __('Use selected file', 'wpdatatables'),
             'chooseFile' => __('Choose file', 'wpdatatables'),
             'close' => __('Close', 'wpdatatables'),
@@ -907,6 +911,32 @@ class WDTTools
         );
     }
 
+
+    /**
+     * Helper function that returns all update info
+     * TODO (Update before new versions)
+     * @return array
+     */
+    public static function getUpdateInfo()
+    {
+        return array(
+            'version' => get_option('wdtVersion'),
+            'features' => [
+                ['text' => 'New table skins Prism, Aurora and Editorial.', 'link' => ''],
+            ],
+            'improvements' => [
+                ['text' => 'Prefix and suffix text of a column is escaped in the generated CSS.', 'link' => ''],
+                ['text' => 'Excel and CSV sources keep a column named 0 and report an empty header row.', 'link' => ''],
+            ],
+            'bugfixes' => [
+                ['text' => 'Hardened the output of IvyForms entry metadata and the initialisation of popovers and tooltips.', 'link' => ''],
+                ['text' => 'A table shortcode initialises only the table it rendered.', 'link' => ''],
+                ['text' => 'Excel and CSV files from a URL are loaded through a private temporary file.', 'link' => ''],
+                ['text' => 'The edit chart ability for AI assistants no longer fails on every call.', 'link' => ''],
+                ['text' => 'Chart.js charts no longer change the global Chart.js defaults.', 'link' => ''],
+            ],
+        );
+    }
 
     /**
      * Helper function that returns an array of strings for tutorials

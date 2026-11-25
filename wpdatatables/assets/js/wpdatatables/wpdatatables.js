@@ -13,6 +13,101 @@ var wdtCustomUploader = null;
 
 var wdtRenderDataTable = null;
 
+// Excel's generic number detector treats commas as grouping separators. Normalize only
+// wpDataTables numeric columns, using this table's locale, before that detector runs.
+function wdtConfigureExcelNumbers($, tableDescription, dataTableOptions) {
+    if (!$.fn.dataTable.Buttons) return;
+    function configure(buttons) {
+        (buttons || []).forEach(function (button) {
+            if (!button || typeof button !== 'object') return;
+            if (Array.isArray(button.buttons)) configure(button.buttons);
+            if (button.extend !== 'excelHtml5') return;
+            var options = button.exportOptions || (button.exportOptions = {});
+            // Custom export pipelines remain extension-owned.
+            if ((options.format && options.format.body) || options.customizeData ||
+                (options.orthogonal && options.orthogonal !== 'display')) return;
+            options.format = options.format || {};
+            options.format.body = function (value, row, column, node) {
+                var clean = $.fn.dataTable.Buttons.stripData(value, $.extend({
+                    stripHtml: true, stripNewlines: true, decodeEntities: true, trim: true
+                }, options));
+                if (typeof clean !== 'string' || !clean) return clean;
+                var api = $(tableDescription.selector).DataTable();
+                var index = node && node._DT_CellIndex ? node._DT_CellIndex.column :
+                    api.columns(options.columns === undefined ? '' : options.columns).indexes().toArray()[column];
+                var definition = api.settings()[0].aoColumns[index];
+                // Server-side AJAX invalidates sType; use the explicit declared type,
+                // not DataTables' temporary autodetection cache.
+                if (!definition || definition._sManualType !== 'formatted-num') return clean;
+                var commaDecimal = Number(tableDescription.number_format) === 1;
+                var pattern = commaDecimal ? /^-?(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d+)?$/ :
+                    /^-?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/;
+                if (!pattern.test(clean)) return clean;
+                return commaDecimal ? clean.replace(/\./g, '').replace(',', '.') : clean.replace(/,/g, '');
+            };
+        });
+    }
+    configure(dataTableOptions.buttons);
+}
+
+// The shortcode prints a hidden <input id="table_N_desc"> right before its table.
+// Post content may hold a lookalike table.wpDataTable or a textarea with those ids
+// (kses keeps id, class and data-*), but never an <input>. So the rendered table is
+// the first element with its id after that input; copies after it (page builder
+// clones) are skipped, and lookalikes before the table or the input lose their id so
+// that '#table_N' and '#table_N_desc' resolve to ours. Returns the description, or null.
+function wdtGetRenderedTableDescription(table) {
+    if (!table.id) {
+        return null;
+    }
+    var descInput = document.querySelector('input[type="hidden"][id="' + CSS.escape(table.id + '_desc') + '"]');
+    if (!descInput) {
+        return null;
+    }
+    var sameId = document.querySelectorAll('[id="' + CSS.escape(table.id) + '"]');
+    var rendered = null;
+    for (var i = 0; i < sameId.length && !rendered; i++) {
+        if (descInput.compareDocumentPosition(sameId[i]) & Node.DOCUMENT_POSITION_FOLLOWING) {
+            rendered = sameId[i];
+        }
+    }
+    if (rendered !== table) {
+        return null;
+    }
+    var tableDescription;
+    try {
+        tableDescription = JSON.parse(descInput.value);
+    } catch (e) {
+        return null;
+    }
+    if (!tableDescription || tableDescription.tableId !== table.id) {
+        return null;
+    }
+    for (var j = 0; sameId[j] !== table; j++) {
+        sameId[j].removeAttribute('id');
+    }
+    var sameDescId = document.querySelectorAll('[id="' + CSS.escape(descInput.id) + '"]');
+    for (var k = 0; sameDescId[k] !== descInput; k++) {
+        sameDescId[k].removeAttribute('id');
+    }
+    return tableDescription;
+}
+
+// DataTables copies every data-* attribute of the table over its init options
+// (data-language would replace our strings), so keep only the ones we print.
+function wdtRemoveDataTablesDataOptions($table) {
+    $table.each(function () {
+        var table = this;
+        Array.prototype.slice.call(table.attributes).forEach(function (attribute) {
+            var name = attribute.name;
+            if (name.indexOf('data-') === 0 && name !== 'data-described-by' && name !== 'data-wpdatatable_id') {
+                table.removeAttribute(name);
+                jQuery(table).removeData(name.substring(5));
+            }
+        });
+    });
+}
+
 (function ($) {
     $(function () {
 
@@ -26,6 +121,7 @@ var wdtRenderDataTable = null;
 
             // Parse the DataTable init options
             var dataTableOptions = tableDescription.dataTableParams;
+            wdtConfigureExcelNumbers($, tableDescription, dataTableOptions);
 
             /**
              * Responsive-mode related stuff
@@ -151,6 +247,7 @@ var wdtRenderDataTable = null;
             /**
              * Init the DataTable itself
              */
+            wdtRemoveDataTablesDataOptions($(tableDescription.selector));
             wpDataTables[tableDescription.tableId] = $(tableDescription.selector).dataTable(dataTableOptions);
 
             /**
@@ -341,8 +438,10 @@ var wdtRenderDataTable = null;
          * Loop through all tables on the page and render the wpDataTables elements
          */
         $('table.wpDataTable:not(.wpdtSimpleTable)').each(function () {
-            var tableDescription = JSON.parse($('#' + $(this).data('described-by')).val());
-            wdtRenderDataTable($(this), tableDescription);
+            var tableDescription = wdtGetRenderedTableDescription(this);
+            if (tableDescription) {
+                wdtRenderDataTable($(this), tableDescription);
+            }
         });
 
     });

@@ -3,7 +3,7 @@
 Plugin Name: wpDataTables - Tables & Table Charts
 Plugin URI: https://wpdatatables.com
 Description: Create responsive, sortable tables & charts from Excel, CSV or PHP. Add tables & charts to any post in minutes with DataTables.
-Version: 6.6.1.2
+Version: 7.0
 Author: Melograno Ventures
 Author URI: https://melograno.io
 Text Domain: wpdatatables
@@ -171,6 +171,10 @@ add_shortcode('wpdatatable_cell', 'wdtWpDataTableCellShortcodeHandler');
 wpdatatables_load();
 
 \WPDataTables\Plugin\AiBootstrap::register();
+\WPDataTables\Plugin\DesignMode::register();
+\WPDataTables\Plugin\DashboardChat::register();
+\WPDataTables\Plugin\WhatsNew::register();
+\WPDataTables\Plugin\TabellaHooks::register();
 
 require_once WDT_ROOT_PATH . 'Infrastructure/WP/MCP/WdtmcpAdapterCompatibility.php';
 require_once WDT_ROOT_PATH . 'Infrastructure/WP/MCP/WdtmcpBootstrap.php';

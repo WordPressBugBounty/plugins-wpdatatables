@@ -178,7 +178,8 @@ function wdtmcp_chart_construct_array_from_instance( \WPDataChart $chart ) {
         'type'                  => (string) $chart->getType(),
         'selected_columns'      => $chart->getSelectedColumns(),
         'range_type'            => (string) $chart->getRangeType(),
-        'follow_filtering'      => (bool) $chart->getFollowFiltering(),
+        // Following table filters and the per-chart loader are not part of the Lite chart class.
+        'follow_filtering'      => method_exists( $chart, 'getFollowFiltering' ) ? (bool) $chart->getFollowFiltering() : false,
         'width'                 => (int) $chart->getWidth(),
         'height'                => (int) $chart->getHeight(),
         'responsive_width'      => (bool) $chart->isResponsiveWidth(),
@@ -192,7 +193,7 @@ function wdtmcp_chart_construct_array_from_instance( \WPDataChart $chart ) {
         'vertical_axis_min'     => null !== $chart->getVerticalAxisMin() ? (string) $chart->getVerticalAxisMin() : '',
         'vertical_axis_max'     => null !== $chart->getVerticalAxisMax() ? (string) $chart->getVerticalAxisMax() : '',
         'series_type'           => (string) $chart->getSeriesType(),
-        'loader'                => (bool) $chart->isLoaderVisible(),
+        'loader'                => method_exists( $chart, 'isLoaderVisible' ) ? (bool) $chart->isLoaderVisible() : (bool) get_option( 'wdtGlobalChartLoader' ),
     );
 
     $rr = $chart->getRowRange();
@@ -205,12 +206,12 @@ function wdtmcp_chart_construct_array_from_instance( \WPDataChart $chart ) {
         $out['series_data'] = $series_data;
     }
 
-    $loader_cs = $chart->getChartLoaderColorSettings();
+    $loader_cs = method_exists( $chart, 'getChartLoaderColorSettings' ) ? $chart->getChartLoaderColorSettings() : '';
     if ( '' !== (string) $loader_cs ) {
         $out['chartLoaderColorSettings'] = $loader_cs;
     }
 
-    $loader_anim = $chart->getChartLoaderAnimationColorSettings();
+    $loader_anim = method_exists( $chart, 'getChartLoaderAnimationColorSettings' ) ? $chart->getChartLoaderAnimationColorSettings() : '';
     if ( '' !== (string) $loader_anim ) {
         $out['chartLoaderAnimationColorSettings'] = $loader_anim;
     }
@@ -341,7 +342,7 @@ function wdtmcp_execute_edit_chart( $input ) {
         $chart->setResponsiveWidth( (bool) $input['responsive_width'] );
         $updated[] = 'responsive_width';
     }
-    if ( isset( $input['follow_filtering'] ) ) {
+    if ( isset( $input['follow_filtering'] ) && method_exists( $chart, 'setFollowFiltering' ) ) {
         $chart->setFollowFiltering( (bool) $input['follow_filtering'] );
         $updated[] = 'follow_filtering';
     }

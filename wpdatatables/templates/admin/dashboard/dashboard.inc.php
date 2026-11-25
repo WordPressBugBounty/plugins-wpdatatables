@@ -2,14 +2,88 @@
 <?php
 $tableCount = (int)WDTTools::getTablesCount('table');
 $tableChartsCount = (int)WDTTools::getTablesCount('chart');
+$wdtDashboardRefresh = isset($_GET['wdt_ui']) && is_string($_GET['wdt_ui']) && $_GET['wdt_ui'] === 'preview';
+$wdtTabellaAvailable = $wdtDashboardRefresh && wdtTabellaEnabled();
+$wdtDashboardTabella = $wdtTabellaAvailable && !\WPDataTables\Plugin\DashboardChat::hidden();
+$wdtHomeAi = $wdtDashboardTabella ? new \WPDataTables\Services\Ai\AiService() : null;
+$wdtHomeAiReady = $wdtHomeAi && $wdtHomeAi->isAvailable();
+$wdtTabellaDashboard = true;
+$wdtTabellaStatus = $wdtDashboardTabella ? (new \WPDataTables\Services\Tabella\ConnectionService())->status() : ['available' => false];
+$wdtGreetingUser = wp_get_current_user();
+$wdtGreetingName = trim((string) $wdtGreetingUser->first_name);
+if ($wdtGreetingName === '') $wdtGreetingName = $wdtGreetingUser->display_name;
+$wdtGreetings = array_map(static function ($message) use ($wdtGreetingName) {
+    return sprintf($message, $wdtGreetingName);
+}, [
+    __('Hi, %s. I’m Tabella AI, your WordPress data guide.', 'wpdatatables'),
+    __('Hi, %s. Let’s dig into your data!', 'wpdatatables'),
+    __('Welcome back, %s. What will your data reveal today?', 'wpdatatables'),
+    __('%s, let’s turn your data into something useful.', 'wpdatatables'),
+    __('Hi, %s. Ready to bring your data to life?', 'wpdatatables'),
+    __('Good to see you, %s. What are we creating today?', 'wpdatatables'),
+    __('%s, your next great table starts with an idea.', 'wpdatatables'),
+    __('Hi, %s. Let’s make your data easier to understand.', 'wpdatatables'),
+    __('Welcome back, %s. Let’s find the story in your data.', 'wpdatatables'),
+    __('Hi, %s. Ready for a fresh look at your data?', 'wpdatatables'),
+]);
+
+// Render the chosen greeting on the server; JS only advances the next-visit counter.
+$wdtGreetingCookie = 'wdt_tabella_greeting_' . get_current_blog_id() . '_' . (int) $wdtGreetingUser->ID . '_' . substr(md5(home_url()), 0, 8);
+$wdtGreetingVisit = isset($_COOKIE[$wdtGreetingCookie]) && is_string($_COOKIE[$wdtGreetingCookie]) && preg_match('/^[0-9]{1,2}$/', $_COOKIE[$wdtGreetingCookie])
+    ? ((int) $_COOKIE[$wdtGreetingCookie] % count($wdtGreetings)) : 0;
+
+// Original code-native pixel illustration; decorative, with no network or canvas runtime.
+$wdtRoleCharacter = static function ($role) {
+    $wdtHand = in_array($role, ['healthy', 'attention'], true) ? 'M18 10h2V6h2v4h2v5h-6z' : 'M18 11h3V7h2v7h-5z';
+    echo '<span class="wdt-role-character wdt-role-' . esc_attr($role) . '" aria-hidden="true"><svg viewBox="0 0 24 22" shape-rendering="crispEdges" focusable="false"><g class="wdt-pixel-body"><path fill="#8059ef" d="M6 3h10v2h2v11h-2v3H6v-3H4V5h2zM5 19h4v2H5zM13 19h4v2h-4z"/><path fill="#ec7ccc" d="M6 3h7v3H6zM4 6h7v4H4z"/><path fill="#52d9e2" d="M14 6h4v8h-4zM11 14h7v2h-7z"/><path fill="#bba5ff" d="M6 10h8v6H6z"/><g class="wdt-pixel-eyes"><path fill="white" d="M7 8h3v4H7zM13 8h3v4h-3z"/><path fill="#152133" d="M9 9h1v3H9zM13 9h1v3h-1z"/></g><path class="wdt-pixel-smile" fill="#152133" d="M9 14h5v1H9zM10 15h3v1h-3z"/><path class="wdt-pixel-hand" fill="#52d9e2" d="' . $wdtHand . '"/><path class="wdt-pixel-headset" fill="#283b65" d="M5 7V5h12v2H5zM3 7h3v6H3zM16 7h3v6h-3zM17 13v3h-5v-2h4v-1z"/><path class="wdt-pixel-spark" fill="#edbd70" d="M20 1h1v2h2v1h-2v2h-1V4h-2V3h2zM1 3h1v2h2v1H2v2H1V6H0V5h1z"/></g></svg></span>';
+};
 ?>
 <!-- .wdt-datatables-admin-wrap .wrap -->
-<div class="wrap wdt-datatables-admin-wrap">
+<div class="wrap wdt-datatables-admin-wrap<?php echo $wdtDashboardRefresh ? ' wdt-browse-refresh wdt-dashboard-refresh' : ''; ?>" data-draft-scope="<?php echo esc_attr(get_current_blog_id() . '-' . get_current_user_id()); ?>" data-prompt-required="<?php esc_attr_e('Describe the table you would like to create.', 'wpdatatables'); ?>" data-storage-error="<?php esc_attr_e('Your browser could not keep this idea. Copy it, then open Create a table below.', 'wpdatatables'); ?>">
     <?php do_action('wpdatatables_admin_before_dashboard'); ?>
 
-    <!-- .container -->
-    <div class="container wdt-dashbord">
+    <?php if ($wdtDashboardRefresh) : ?>
+        <?php wp_nonce_field('wdtDashboardNonce', 'wdtNonce'); ?>
+        <header class="wdt-browse-heading">
+            <div class="wdt-browse-brand"><img src="<?php echo esc_url(WDT_ROOT_URL . 'assets/img/logo.svg'); ?>" alt="wpDataTables" /></div>
+            <div class="wdt-header-tools"><button type="button" class="wdt-documentation" data-doc-page="dashboard_page"><?php esc_html_e('Documentation', 'wpdatatables'); ?></button><button type="button" class="wdt-theme-toggle" data-light-label="<?php esc_attr_e('Light mode', 'wpdatatables'); ?>" data-dark-label="<?php esc_attr_e('Dark mode', 'wpdatatables'); ?>" aria-label="<?php esc_attr_e('Dark mode', 'wpdatatables'); ?>"><span aria-hidden="true">◐</span> <span class="wdt-theme-label"><?php esc_html_e('Dark mode', 'wpdatatables'); ?></span></button><?php if ($wdtTabellaAvailable) : ?><a class="wdt-classic-link wdt-chat-visibility" href="<?php echo esc_url(\WPDataTables\Plugin\DashboardChat::url(!$wdtDashboardTabella)); ?>"><?php echo $wdtDashboardTabella ? esc_html__('Hide Tabella AI', 'wpdatatables') : esc_html__('Show Tabella AI', 'wpdatatables'); ?></a><?php endif; ?><a class="wdt-classic-link" href="<?php echo esc_url(admin_url('admin.php?page=wpdatatables-dashboard&wdt_ui=classic')); ?>"><?php esc_html_e('Switch to classic', 'wpdatatables'); ?> ↗</a></div>
+        </header>
+        <?php if ($wdtDashboardTabella) : ?>
+        <section class="wdt-ai-home" aria-labelledby="wdt-home-title">
+            <div class="wdt-ai-home-brand"><span class="wdt-tabella-character" aria-hidden="true"></span><span><?php esc_html_e('Tabella AI', 'wpdatatables'); ?></span></div>
+            <h1 id="wdt-home-title" data-greeting-cookie="<?php echo esc_attr($wdtGreetingCookie); ?>" data-next-greeting="<?php echo (int) (($wdtGreetingVisit + 1) % count($wdtGreetings)); ?>" data-cookie-path="<?php echo esc_attr(wp_parse_url(admin_url(), PHP_URL_PATH)); ?>"><?php echo esc_html($wdtGreetings[$wdtGreetingVisit]); ?></h1>
+            <p class="wdt-ai-home-subtitle"><?php esc_html_e('Create perfect data views for your website.', 'wpdatatables'); ?></p>
+            <div class="wdt-main-chat">
+                <?php include WDT_TEMPLATE_PATH . 'admin/tabella/conversation.inc.php'; ?>
+            <form class="wdt-ai-start" action="<?php echo esc_url(admin_url('admin.php?page=wpdatatables-constructor')); ?>" data-connected="<?php echo $wdtHomeAiReady ? 'true' : 'false'; ?>">
+                <label class="screen-reader-text" for="wdt-home-prompt"><?php esc_html_e('Message Tabella AI', 'wpdatatables'); ?></label>
+                <p class="wdt-setup-invitation" <?php echo $wdtHomeAiReady ? 'hidden' : ''; ?>><?php esc_html_e('Click “Set up Tabella AI” below to get me started.', 'wpdatatables'); ?></p>
+                <textarea <?php echo $wdtHomeAiReady ? '' : 'hidden disabled'; ?> id="wdt-home-prompt" maxlength="4000" rows="2" placeholder="<?php esc_attr_e('Reply to Tabella AI…', 'wpdatatables'); ?>"></textarea>
+                <div class="wdt-ai-composer-actions"><a class="wdt-data-start" href="<?php echo esc_url(admin_url('admin.php?page=wpdatatables-constructor')); ?>"><?php esc_html_e('+ Use a file or link', 'wpdatatables'); ?></a><label class="wdt-chat-model-label" <?php echo $wdtHomeAiReady ? '' : 'hidden'; ?>><span class="screen-reader-text"><?php esc_html_e('Text model', 'wpdatatables'); ?></span><select class="wdt-chat-model" aria-label="<?php esc_attr_e('Text model', 'wpdatatables'); ?>"></select></label><button type="submit" class="btn btn-primary"><?php echo $wdtHomeAiReady ? esc_html__('Send message', 'wpdatatables') : esc_html__('Set up Tabella AI', 'wpdatatables'); ?> →</button></div>
+                <p class="wdt-ai-draft-status" role="status" aria-live="polite"></p>
+            </form></div>
+            <div class="wdt-ai-connection-line"><span class="wdt-connection-dot<?php echo $wdtHomeAiReady ? ' is-ready' : ''; ?>" aria-hidden="true"></span><span class="wdt-connection-status-text"><?php echo !empty($wdtTabellaStatus['verified']) ? esc_html__('Provider verified', 'wpdatatables') : ($wdtHomeAiReady ? esc_html__('Provider connected', 'wpdatatables') : esc_html__('Provider not enabled', 'wpdatatables')); ?></span><button type="button" class="wdt-setup-toggle" aria-controls="wdt-ai-setup" aria-expanded="false"><?php esc_html_e('Connection settings', 'wpdatatables'); ?></button></div>
+            <div id="wdt-ai-setup" class="wdt-ai-setup" hidden tabindex="-1">
+                <?php include WDT_TEMPLATE_PATH . 'admin/tabella/setup.inc.php'; ?>
+            </div>
+            <nav class="wdt-home-manual" aria-label="<?php esc_attr_e('Create without AI', 'wpdatatables'); ?>"><span><?php esc_html_e('Prefer to start yourself?', 'wpdatatables'); ?></span><a href="<?php echo esc_url(admin_url('admin.php?page=wpdatatables-constructor')); ?>"><?php esc_html_e('Create a table', 'wpdatatables'); ?> →</a><a href="<?php echo esc_url(admin_url('admin.php?page=wpdatatables-chart-wizard')); ?>"><?php esc_html_e('Create a chart', 'wpdatatables'); ?> →</a></nav>
+        </section>
+        <?php else : ?>
+        <section class="wdt-ai-home wdt-ai-home--manual" aria-labelledby="wdt-home-title">
+            <h1 id="wdt-home-title"><?php echo esc_html(sprintf(__('Welcome back, %s.', 'wpdatatables'), $wdtGreetingName)); ?></h1>
+            <p class="wdt-ai-home-subtitle"><?php esc_html_e('Create tables and charts for your website.', 'wpdatatables'); ?></p>
+            <nav class="wdt-home-manual" aria-label="<?php esc_attr_e('Create', 'wpdatatables'); ?>"><a href="<?php echo esc_url(admin_url('admin.php?page=wpdatatables-constructor')); ?>"><?php esc_html_e('Create a table', 'wpdatatables'); ?> →</a><a href="<?php echo esc_url(admin_url('admin.php?page=wpdatatables-chart-wizard')); ?>"><?php esc_html_e('Create a chart', 'wpdatatables'); ?> →</a></nav>
+        </section>
+        <?php endif; ?>
+        <div class="wdt-browse-notices"></div>
+    <?php else : ?>
+        <a class="wdt-try-refresh" href="<?php echo esc_url(admin_url('admin.php?page=wpdatatables-dashboard&wdt_ui=preview')); ?>"><?php esc_html_e('Try the new design', 'wpdatatables'); ?> →</a>
+    <?php endif; ?>
 
+    <!-- .container -->
+    <div class="container wdt-dashbord wdt-dashboard">
+
+        <?php if (!$wdtDashboardRefresh) : ?>
         <!-- .row -->
         <div class="row">
 
@@ -88,14 +162,15 @@ $tableChartsCount = (int)WDTTools::getTablesCount('chart');
                 </div>
             </div>
         </div>
+        <?php endif; ?>
         <div class="row">
             <div class="col-sm-6 card-columns p-r-12 p-l-0">
                 <div class="card wdt-table-card">
                     <div class="card-header">
-                        <div class="wdt-card-header-title">
+                        <<?php echo $wdtDashboardRefresh ? 'h2' : 'div'; ?> class="wdt-card-header-title">
                             <i class="wpdt-icon-table"></i>
                             <?php esc_html_e('Tables', 'wpdatatables'); ?>
-                        </div>
+                        </<?php echo $wdtDashboardRefresh ? 'h2' : 'div'; ?>>
                         <ul class="actions">
                             <li>
                                 <button class="wdt-card-header-button">
@@ -165,10 +240,10 @@ $tableChartsCount = (int)WDTTools::getTablesCount('chart');
                 </div>
                 <div class="card wdt-chart-card">
                     <div class="card-header">
-                        <div class="wdt-card-header-title">
+                        <<?php echo $wdtDashboardRefresh ? 'h2' : 'div'; ?> class="wdt-card-header-title">
                             <i class="wpdt-icon-chart-line"></i>
                             <?php esc_html_e('Charts', 'wpdatatables'); ?>
-                        </div>
+                        </<?php echo $wdtDashboardRefresh ? 'h2' : 'div'; ?>>
                         <ul class="actions">
                             <li>
                                 <button class="wdt-card-header-button">
@@ -233,6 +308,7 @@ $tableChartsCount = (int)WDTTools::getTablesCount('chart');
 
                 </div>
                 <div class="card wdt-support-card">
+                    <?php if ($wdtDashboardRefresh) $wdtRoleCharacter('support'); ?>
                     <div class="card-body card-padding">
                         <div class="col-sm-12 p-l-0 p-r-0">
                             <div class="col-sm-6 p-l-12 p-b-12 p-t-12 p-r-0 pull-left">
@@ -251,10 +327,10 @@ $tableChartsCount = (int)WDTTools::getTablesCount('chart');
                 </div>
                 <div class="card wdt-settings-card">
                     <div class="card-header">
-                        <div class="wdt-card-header-title">
+                        <<?php echo $wdtDashboardRefresh ? 'h2' : 'div'; ?> class="wdt-card-header-title">
                             <i class="wpdt-icon-wrench"></i>
                             <?php esc_html_e('Settings', 'wpdatatables'); ?>
-                        </div>
+                        </<?php echo $wdtDashboardRefresh ? 'h2' : 'div'; ?>>
                         <ul class="actions">
                             <li>
                                 <button class="wdt-card-header-button">
@@ -268,6 +344,11 @@ $tableChartsCount = (int)WDTTools::getTablesCount('chart');
                     <div class="card-body card-padding">
                         <p class="wpdt-text wpdt-font">
                             <?php esc_html_e('Basic system info:', 'wpdatatables'); ?>
+                            <?php if ($wdtDashboardRefresh) {
+                                global $wpdb;
+                                $wdtSystemHealthy = version_compare(WDT_PHP_SERVER_VERSION, WDT_REQUIRED_PHP_VERSION, '>=') && version_compare($wpdb->db_version(), '5.0.0', '>') && class_exists('ZipArchive') && extension_loaded('curl');
+                                $wdtRoleCharacter($wdtSystemHealthy ? 'healthy' : 'attention');
+                            } ?>
                         </p>
                         <ul>
                             <li><span><?php esc_html_e('PHP', 'wpdatatables'); ?></span>
@@ -330,10 +411,10 @@ $tableChartsCount = (int)WDTTools::getTablesCount('chart');
                 </div>
                 <div class="card wdt-changelog-card">
                     <div class="card-header">
-                        <div class="wdt-card-header-title">
+                        <<?php echo $wdtDashboardRefresh ? 'h2' : 'div'; ?> class="wdt-card-header-title">
                             <i class="wpdt-icon-file"></i>
                             <?php esc_html_e('Changelog', 'wpdatatables'); ?>
-                        </div>
+                        </<?php echo $wdtDashboardRefresh ? 'h2' : 'div'; ?>>
                         <ul class="actions">
                             <li>
                                 <button class="wdt-card-header-button">
@@ -352,13 +433,16 @@ $tableChartsCount = (int)WDTTools::getTablesCount('chart');
                                  </span>
                         </p>
                         <p class="wpdt-text wpdt-font m-b-18">
-                            New update with bug fixes:
+                            New update with features and bug fixes:
                         </p>
                         <div class="alert alert-info m-b-0" role="alert">
                             <i class="wpdt-icon-info-circle-full"></i>
                             <ul>
-                                <li><strong>BugFix:</strong> Minor CSS fix.</li>
-                                <li>Compatibility with WordPress 7.1.4 approved.</li>
+                                <li><strong>Feature:</strong> Tabella AI, an assistant in the redesigned admin: Simple tables, linked CSV, Excel and JSON files, IvyForms entries, Chart.js and Google charts, table settings and live table configuration, always saved only after your approval.</li>
+                                <li><strong>Feature:</strong> Redesigned admin interface on all plugin pages, used by default. The classic design stays available through the Switch to classic link.</li>
+                                <li><strong>Feature:</strong> New table skins Prism, Aurora and Editorial.</li>
+                                <li><strong>Security:</strong> Hardened IvyForms entry metadata output, popovers and tooltips, table initialisation from shortcodes and loading of Excel and CSV files from a URL.</li>
+                                <li><strong>BugFix:</strong> The edit chart ability for AI assistants no longer fails on every call.</li>
                                 <li>Other small bug fixes and stability improvements.</li>
                             </ul>
                         </div>
@@ -369,10 +453,10 @@ $tableChartsCount = (int)WDTTools::getTablesCount('chart');
             <div class="col-sm-6 card-columns p-l-12 p-r-0">
                 <div class="card wdt-premium-features-card">
                     <div class="card-header ">
-                        <div class="wdt-card-header-title">
+                        <<?php echo $wdtDashboardRefresh ? 'h2' : 'div'; ?> class="wdt-card-header-title">
                             <i class="wpdt-icon-star-full" style="color: #008CFF;"></i>
                             <?php esc_html_e('Go Premium!', 'wpdatatables'); ?>
-                        </div>
+                        </<?php echo $wdtDashboardRefresh ? 'h2' : 'div'; ?>>
                         <ul class="actions">
                             <li class="m-b-0">
                                 <button class="wdt-card-header-link">
@@ -384,48 +468,54 @@ $tableChartsCount = (int)WDTTools::getTablesCount('chart');
                         </ul>
                     </div>
                     <div class="card-body card-padding">
-                        <p class="wpdt-text f-400 wpdt-font" style="color:#304463 !important;">
+                        <p class="wpdt-text f-400 wpdt-font">
                             <?php esc_html_e('Get the most out of wpDataTables by upgrading to Premium and unlocking all of the powerful features.', 'wpdatatables'); ?>
                         </p>
                         <div class="wdt-premium-features">
                             <p class="wpdt-font">
-                                <i class="wpdt-icon-check m-r-8"></i><span style="color: red;font-weight: bold;">NEW! </span><?php esc_html_e('Custom Fields Integration for WP Posts Builder', 'wpdatatables'); ?>
+                                <i class="wpdt-icon-check m-r-8"></i><span style="color: #f43e3e;font-weight: bold;"><?php esc_html_e('NEW!', 'wpdatatables'); ?> </span><?php esc_html_e('Public REST API', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
-                                <i class="wpdt-icon-check m-r-8"></i><span style="color: red;font-weight: bold;">NEW! </span><?php esc_html_e('Custom Fields Integration for WooCommerce', 'wpdatatables'); ?>
+                                <i class="wpdt-icon-check m-r-8"></i><span style="color: #f43e3e;font-weight: bold;"><?php esc_html_e('NEW!', 'wpdatatables'); ?> </span><?php esc_html_e('Webhooks', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
-                                <i class="wpdt-icon-check m-r-8"></i><span style="color: red;font-weight: bold;">NEW! </span><?php esc_html_e('WooCommerce Integration', 'wpdatatables'); ?>
+                                <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Custom Fields Integration for WP Posts Builder', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
-                                <i class="wpdt-icon-check m-r-8"></i><span style="color: red;font-weight: bold;">NEW! </span><?php esc_html_e('WP Post Builder', 'wpdatatables'); ?>
+                                <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Custom Fields Integration for WooCommerce', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
-                                <i class="wpdt-icon-check m-r-8"></i><span style="color: #f43e3e;font-weight: bold;">NEW! </span><?php esc_html_e('Fixed headers', 'wpdatatables'); ?>
+                                <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('WooCommerce Integration', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
-                                <i class="wpdt-icon-check m-r-8"></i><span style="color: #f43e3e;font-weight: bold;">NEW! </span><?php esc_html_e('Fixed columns', 'wpdatatables'); ?>
+                                <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('WP Post Builder', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
-                                <i class="wpdt-icon-check m-r-8"></i><span style="color: #f43e3e;font-weight: bold;">NEW! </span><?php esc_html_e('Transform value', 'wpdatatables'); ?>
+                                <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Fixed headers', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
-                                <i class="wpdt-icon-check m-r-8"></i><span style="color: #f43e3e;font-weight: bold;">NEW! </span><?php esc_html_e('Highcharts Stock', 'wpdatatables'); ?>
+                                <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Fixed columns', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
-                                <i class="wpdt-icon-check m-r-8"></i><span style="color: #f43e3e;font-weight: bold;">NEW! </span><?php esc_html_e('Folders/Categories for tables', 'wpdatatables'); ?>
+                                <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Transform value', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
-                                <i class="wpdt-icon-check m-r-8"></i><span style="color: #f43e3e;font-weight: bold;">NEW! </span><?php esc_html_e('Folders/Categories for charts', 'wpdatatables'); ?>
+                                <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Highcharts Stock', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
-                                <i class="wpdt-icon-check m-r-8"></i><span style="color: #f43e3e;font-weight: bold;">NEW! </span><?php esc_html_e('GeoCharts', 'wpdatatables'); ?>
+                                <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Folders/Categories for tables', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
-                                <i class="wpdt-icon-check m-r-8"></i><span style="color: #f43e3e;font-weight: bold;">NEW! </span><?php esc_html_e('Hidden (dynamic) columns', 'wpdatatables'); ?>
+                                <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Folders/Categories for charts', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
-                                <i class="wpdt-icon-check m-r-8"></i><span style="color: #f43e3e;font-weight: bold;">NEW! </span><?php esc_html_e('Index column', 'wpdatatables'); ?>
+                                <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('GeoCharts', 'wpdatatables'); ?>
+                            </p>
+                            <p class="wpdt-font">
+                                <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Hidden (dynamic) columns', 'wpdatatables'); ?>
+                            </p>
+                            <p class="wpdt-font">
+                                <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Index column', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
                                 <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Create a table manually', 'wpdatatables'); ?>
@@ -476,7 +566,7 @@ $tableChartsCount = (int)WDTTools::getTablesCount('chart');
                                 <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Excel-like editing', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
-                                <i class="wpdt-icon-check m-r-8"></i><span style="color: #f43e3e;font-weight: bold;">NEW! </span><?php esc_html_e('Creating charts with ApexCharts', 'wpdatatables'); ?>
+                                <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Creating charts with ApexCharts', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
                                 <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Creating charts with Highcharts', 'wpdatatables'); ?>
@@ -497,7 +587,7 @@ $tableChartsCount = (int)WDTTools::getTablesCount('chart');
                                 <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Formula columns', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
-                                <i class="wpdt-icon-check m-r-8"></i><span style="color: #f43e3e;font-weight: bold;">NEW! </span><?php esc_html_e('Rotate column headers', 'wpdatatables'); ?>
+                                <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Rotate column headers', 'wpdatatables'); ?>
                             </p>
                             <p class="wpdt-font">
                                 <i class="wpdt-icon-check m-r-8"></i><?php esc_html_e('Placeholders', 'wpdatatables'); ?>
@@ -512,10 +602,10 @@ $tableChartsCount = (int)WDTTools::getTablesCount('chart');
                 </div>
                 <div class="card wdt-blog-card">
                     <div class="card-header">
-                        <div class="wdt-card-header-title">
+                        <<?php echo $wdtDashboardRefresh ? 'h2' : 'div'; ?> class="wdt-card-header-title">
                             <i class="wpdt-icon-bullhorn-full"></i>
                             <?php esc_html_e('News Blog', 'wpdatatables'); ?>
-                        </div>
+                        </<?php echo $wdtDashboardRefresh ? 'h2' : 'div'; ?>>
                     </div>
                     <div class="card-body card-padding">
                         <p class="wpdt-text">
@@ -765,16 +855,22 @@ $tableChartsCount = (int)WDTTools::getTablesCount('chart');
                 </div>
             </div>
         </div>
+        <?php if (!$wdtDashboardRefresh) : ?>
         <div class="row">
             <h4 class="wdt-row-title m-b-20 text-center">
                 <?php esc_html_e('Need a free booking plugin?', 'wpdatatables'); ?></h4>
         </div>
-        <div class="row">
+        <?php endif; ?>
+        <div class="row wdt-amelia-section">
             <div class="col-sm-12 p-l-0 p-r-0">
                 <div class="card wdt-amelia-card m-b-0">
+                    <?php if ($wdtDashboardRefresh) : ?>
+                    <div class="card-header"><h4 class="wdt-card-header-title"><?php esc_html_e('Need a free booking plugin?', 'wpdatatables'); ?></h4></div>
+                    <?php endif; ?>
                     <div class="card-body card-padding">
+                        <?php if ($wdtDashboardRefresh) : ?><div class="wdt-amelia-art" aria-hidden="true"><span class="wdt-booking-calendar"><b>Amelia</b><span>✓ &nbsp; ✓ &nbsp; ✓<br>✓ &nbsp; ◇ &nbsp; ✓<br>◇ &nbsp; ✓ &nbsp; ◇</span></span><span class="wdt-tabella-character"></span></div><?php endif; ?>
                         <div class="col-sm-6 pull-left amelia-desc">
-                            <img src="<?php echo WDT_ASSETS_PATH; ?>img/amelia-logo.png" style="width: 122px;">
+                            <img src="<?php echo WDT_ASSETS_PATH; ?>img/amelia-logo.png" alt="Amelia" style="width: 122px;">
                             <div class="amelia-title m-b-4">
                                 <?php esc_html_e('Appointments and Events WordPress Booking Plugin', 'wpdatatables'); ?>
                             </div>
@@ -798,11 +894,11 @@ $tableChartsCount = (int)WDTTools::getTablesCount('chart');
                 </div>
             </div>
         </div>
-        <div class="row">
+        <div class="row wdt-dashboard-footer">
             <h6 class="text-center wdt-footer-title">
-                <?php esc_html_e('Made by', 'wpdatatables'); ?>
-                <a href="https://tmsproducts.io/?utm_source=lite&utm_medium=plugin&utm_campaign=wpdtlite" target="_blank">
-                    <img src="<?php echo WDT_ASSETS_PATH; ?>img/TMS-Black.svg" alt="" style="width: 66px">
+                <?php esc_html_e('Made by Melograno Venture Studio', 'wpdatatables'); ?>
+                <a href="https://melograno.io/?utm_source=lite&utm_medium=plugin&utm_campaign=wpdtlite" target="_blank">
+                    <img src="<?php echo WDT_ASSETS_PATH; ?>img/Melograno-primary.svg" alt="" style="width: 28px">
                 </a>
             </h6>
             <ul class="wpdt-footer-links text-center">

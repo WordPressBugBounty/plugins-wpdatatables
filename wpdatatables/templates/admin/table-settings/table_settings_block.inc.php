@@ -90,13 +90,12 @@ $globalAutoUpdateOption = get_option('wdtAutoUpdateOption');
                 </li>
                 <li class="customize-table-settings-tab hidden">
                     <a href="#customize-table-settings" aria-controls="customize-table-settings" role="tab" data-toggle="tab">
-                        <strong style="color: #ef8137"><?php esc_html_e('NEW!', 'wpdatatables'); ?></strong> <?php esc_html_e(' Customize', 'wpdatatables'); ?>
+                        <?php esc_html_e(' Customize', 'wpdatatables'); ?>
                     </a>
                 </li>
                 <li class="advanced-table-settings-tab hidden">
                     <a href="#advanced-table-settings" aria-controls="advanced-table-settings" role="tab"
-                       data-toggle="tab"><strong
-                                style="color: #ef8137"><?php esc_html_e( 'NEW!', 'wpdatatables' ); ?></strong> <?php esc_html_e(' Advanced ', 'wpdatatables'); ?>
+                       data-toggle="tab"><?php esc_html_e(' Advanced ', 'wpdatatables'); ?>
                     </a>
                 </li>
 
@@ -185,6 +184,9 @@ $globalAutoUpdateOption = get_option('wdtAutoUpdateOption');
                                 </div>
                             </div>
                             <!-- /input URL or path -->
+                            <?php if (isset($_GET['wdt_ui']) && $_GET['wdt_ui'] === 'preview') : ?>
+                                <p class="wdt-source-next"><?php esc_html_e('Choose a file or paste its URL, then select Save Changes to read the source and open the table preview.', 'wpdatatables'); ?></p>
+                            <?php endif; ?>
                         </div>
 
                         <div class="col-sm-6 input-nested-json-url-block hidden">
