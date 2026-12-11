@@ -35,7 +35,9 @@ function wdtmcp_chartjs_strip_cartesian_scales_for_radial( \WPDataChart $chart )
     }
 
     $prop = $ref->getProperty( '_chartjs_render_data' );
-    $prop->setAccessible( true );
+    if ( PHP_VERSION_ID < 80100 ) {
+        $prop->setAccessible( true );
+    }
     $data = $prop->getValue( $chart );
 
     if ( ! is_array( $data ) || empty( $data['options']['options']['scales'] ) ) {

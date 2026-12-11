@@ -92,17 +92,23 @@ class WDTTools
 			}
 			if (curl_error($ch)) {
 				$error = curl_error($ch);
-				curl_close($ch);
+				if (PHP_VERSION_ID < 80000) {
+					curl_close($ch);
+				}
 
 				throw new Exception($error);
 			}
 			if (strpos($data, '<TITLE>Moved Temporarily</TITLE>') ||
 			    strpos($data, 'Error 400 (Bad Request)')) {
-				curl_close($ch);
+				if (PHP_VERSION_ID < 80000) {
+					curl_close($ch);
+				}
 				throw new Exception(__('wpDataTables was unable to read your Google Spreadsheet, as it\'s not been published correctly. <br/> You can publish it by going to <b>File ->Share -> Publish to the web</b> ', 'wpdatatables'));
 			}
 			$info = curl_getinfo($ch);
-			curl_close($ch);
+			if (PHP_VERSION_ID < 80000) {
+				curl_close($ch);
+			}
 
 			if ($info['http_code'] === 404) {
 				return NULL;
@@ -112,7 +118,7 @@ class WDTTools
 			}
 
 			$data = apply_filters('wpdatatables_curl_get_data_complete', $data, $url);
-		} else {
+		} elseif (PHP_VERSION_ID < 80000) {
 			curl_close($ch);
 		}
 
@@ -423,14 +429,18 @@ class WDTTools
 			$location = self::headerLocation($headers);
 			if ($status >= 300 && $status < 400 && $location !== '') {
 				if ($hop === 5) {
-					curl_close($ch);
+					if (PHP_VERSION_ID < 80000) {
+						curl_close($ch);
+					}
 					throw new Exception(__('Remote source redirected too many times.', 'wpdatatables'));
 				}
 				$current = self::resolveRedirectUrl($current, $location);
 				try {
 					$checked = self::assertPublicHttpUrl($current);
 				} catch (Exception $e) {
-					curl_close($ch);
+					if (PHP_VERSION_ID < 80000) {
+						curl_close($ch);
+					}
 					throw $e;
 				}
 				$current = $checked['url'];
@@ -632,6 +642,98 @@ class WDTTools
         return $finalDelimiter;
     }
 
+    /**
+     * Turn an imported number into a plain numeric string.
+     *
+     * Number format 1 is 1.234,56 (dot = thousands, comma = decimal).
+     * Any other format is 1,234.56 (comma = thousands, dot = decimal).
+     * Native ints and floats (JSON and serialized sources) and scientific
+     * notation skip separator stripping, so 1234.5 and "1.5e3" keep their
+     * decimal point under format 1 instead of becoming 12345 and 15.
+     *
+     * @param mixed      $value
+     * @param int|string $numberFormat
+     * @param bool       $isFloat
+     *
+     * @return string
+     */
+    public static function normalizeImportedNumber($value, $numberFormat, $isFloat = true)
+    {
+        if ($value === null) {
+            return '';
+        }
+
+        if (is_int($value) || is_float($value)) {
+            return self::formatNumber($value, $isFloat);
+        }
+
+        $value = trim((string) $value);
+        if ($value === '') {
+            return '';
+        }
+
+        if (preg_match('/^[+-]?(?:\d+\.?\d*|\d*\.?\d+)[eE][+-]?\d+$/', $value)) {
+            return self::formatNumber((float) $value, $isFloat);
+        }
+
+        if ((int) $numberFormat === 1) {
+            $value = str_replace('.', '', $value);
+            if ($isFloat) {
+                $value = str_replace(',', '.', $value);
+            }
+        } else {
+            $value = str_replace(',', '', $value);
+        }
+
+        return $value;
+    }
+
+    /**
+     * Plain numeric string for an int or float: whole for an int column, never in exponent form.
+     *
+     * @param int|float $number
+     * @param bool      $isFloat
+     *
+     * @return string Empty for an infinite or NaN value.
+     */
+    private static function formatNumber($number, $isFloat)
+    {
+        if (is_int($number)) {
+            return (string) $number;
+        }
+
+        if (!is_finite($number)) {
+            return '';
+        }
+
+        // round(), not (int): (int) is undefined for a float outside the integer range.
+        if (!$isFloat) {
+            $number = round($number);
+        }
+
+        // json_encode() writes the shortest form that reads back as the same float (serialize_precision);
+        // (string) keeps only `precision` (14) digits. Large or tiny floats come out in exponent form
+        // (1.0e+25), so shift that decimal point instead of number_format(), which rounds 1e-15 to 0.
+        $fixed = json_encode($number);
+        if (preg_match('/^(-?)(\d+)(?:\.(\d+))?E([+-]\d+)$/i', $fixed, $parts)) {
+            $digits = $parts[2] . $parts[3];
+            $point = strlen($parts[2]) + (int) $parts[4];
+            if ($point <= 0) {
+                $fixed = '0.' . str_repeat('0', -$point) . $digits;
+            } elseif ($point >= strlen($digits)) {
+                $fixed = $digits . str_repeat('0', $point - strlen($digits));
+            } else {
+                $fixed = substr($digits, 0, $point) . '.' . substr($digits, $point);
+            }
+            if (strpos($fixed, '.') !== false) {
+                $fixed = rtrim(rtrim($fixed, '0'), '.');
+            }
+            $fixed = $parts[1] . $fixed;
+        }
+
+        return $fixed === '-0' ? '0' : $fixed;
+    }
+
 
     /**
      * Helper function that convert CSV file to Array
@@ -643,7 +745,7 @@ class WDTTools
         $arr = array();
         $lines = explode("\n", $csv);
         foreach ($lines as $row) {
-            $arr[] = str_getcsv($row, ",");
+            $arr[] = str_getcsv($row, ",", '"', "\\");
         }
         $count = count($arr) - 1;
         $labels = array_shift($arr);

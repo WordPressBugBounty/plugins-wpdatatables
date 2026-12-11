@@ -4,9 +4,9 @@ Author URI: https://melograno.io
 Plugin URI: https://wpdatatables.com/
 Tags: table, table builder, datatable, csv, chart
 Requires at least: 4.0
-Tested up to: 7.1.5
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 7.0
+Stable tag: 7.0.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,7 +51,7 @@ Here is the list of features in those simple tables:
 * Shortcode in cells
 * Border options
 
-[youtube https://www.youtube.com/watch?v=aldEn2DGuEw]
+[youtube https://www.youtube.com/watch?v=Ez7_SfIKKoY]
 ## Who is the wpDataTables Plugin For?
 
 The wpDataTables plugin is designed for a broad range of users who need to manage, display, and analyze data efficiently within their WordPress sites.
@@ -493,6 +493,16 @@ Please report security bugs found in the source code of the wpDataTables plugin 
 13. Global settings for formats, skins, responsive breakpoints, colors and fonts.
 
 == Changelog ==
+= 7.0.0.1 =
+* BugFix: CSV import keeps thousands separators, so a value such as 5.000 is no longer stored as 5 when the number format uses a dot as the thousands separator.
+* BugFix: Expanding numbers written in exponent form keeps all significant digits.
+* BugFix: Removed PHP 8.4 and 8.5 deprecation notices in exceptions, cURL and CSV reading.
+* BugFix: Fixed alignment in the redesigned admin for the chart wizard, table data source, column selection, browse pages and the table editor heading.
+* BugFix: Tabella AI table preview shows icons and keeps the length, search and pagination controls aligned.
+* BugFix: Tabella AI names the column and row when a sample cell is invalid, opens the chat on the latest message, and clears the verified state when the provider is unavailable.
+* Compatibility with WordPress 7.2 approved.
+Other small bug fixes and stability improvements.
+
 = 7.0 =
 * Feature: Tabella AI, an assistant in the redesigned admin. Create Simple tables, link CSV, Excel and JSON files or IvyForms entries, create and edit Chart.js and Google charts, change table settings and configure a table live in its editor. Every change is shown for review and saved only after you approve it. Requires WordPress 7.0 or newer with an AI connector configured.
 * Feature: Redesigned admin interface on all plugin pages, used by default. The classic design stays available through the Switch to classic link.

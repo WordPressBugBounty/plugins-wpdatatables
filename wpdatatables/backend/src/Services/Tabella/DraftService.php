@@ -124,20 +124,28 @@ final class DraftService
         foreach ($data['columns'] as $column) {
             if (!is_array($column) || !isset($column['name'], $column['type']) || !is_string($column['name']) || !in_array($column['type'], ['string','int','float'], true)) return self::invalid();
             $name = sanitize_text_field($column['name']);
-            if (!$name || strlen($name) > 100 || in_array($name, array_column($clean['columns'], 'name'), true)) return self::invalid();
+            /* translators: %d: column number */
+            if (!$name || strlen($name) > 100 || in_array($name, array_column($clean['columns'], 'name'), true)) return self::invalidAt(sprintf(__('Column %d needs its own name of up to 100 characters.', 'wpdatatables'), count($clean['columns']) + 1));
             $clean['columns'][] = ['name'=>$name, 'type'=>$column['type']];
         }
-        foreach ($data['rows'] as $row) {
+        foreach (array_values($data['rows']) as $r => $row) {
             if (!is_array($row) || count($row) !== count($clean['columns'])) return self::invalid();
             $values = [];
             foreach (array_values($row) as $i=>$cell) {
-                if (!is_scalar($cell) || is_bool($cell) || strlen((string)$cell) > 250) return self::invalid();
+                if (!is_scalar($cell) || is_bool($cell)) return self::invalid();
+                // Names the cell, so a direct edit of the sample shows which value to correct.
+                $where = [$clean['columns'][$i]['name'], $r + 1];
+                /* translators: 1: column name, 2: row number */
+                if (strlen((string)$cell) > 250) return self::invalidAt(vsprintf(__('"%1$s" in row %2$d is longer than 250 characters.', 'wpdatatables'), $where));
                 $value = sanitize_text_field((string)$cell);
                 $type = $clean['columns'][$i]['type'];
-                if ($type === 'int' && (!preg_match('/^-?\d+$/D', $value) || abs((float)$value) > 2147483647)) return self::invalid();
-                if ($type === 'float' && (!preg_match('/^-?\d+(\.\d{1,2})?$/D', $value) || abs((float)$value) > 99999999.99)) return self::invalid();
+                /* translators: 1: column name, 2: row number */
+                if ($type === 'int' && (!preg_match('/^-?\d+$/D', $value) || abs((float)$value) > 2147483647)) return self::invalidAt(vsprintf(__('"%1$s" in row %2$d must be a whole number.', 'wpdatatables'), $where));
+                /* translators: 1: column name, 2: row number */
+                if ($type === 'float' && (!preg_match('/^-?\d+(\.\d{1,2})?$/D', $value) || abs((float)$value) > 99999999.99)) return self::invalidAt(vsprintf(__('"%1$s" in row %2$d must be a number with up to 2 decimal places, written with a decimal point.', 'wpdatatables'), $where));
                 // The existing CSV importer interprets formulas: reject formula-like text, but keep plain negative numbers.
-                if ($type === 'string' && preg_match('/^[=+@\-]/', ltrim($value)) && !preg_match('/^-\d+(\.\d+)?$/D', $value)) return self::invalid();
+                /* translators: 1: column name, 2: row number */
+                if ($type === 'string' && preg_match('/^[=+@\-]/', ltrim($value)) && !preg_match('/^-\d+(\.\d+)?$/D', $value)) return self::invalidAt(vsprintf(__('"%1$s" in row %2$d cannot start with =, +, - or @.', 'wpdatatables'), $where));
                 $values[] = $value;
             }
             $clean['rows'][] = $values;
@@ -227,6 +235,7 @@ final class DraftService
     public static function conflict() { return new WP_Error('tabella_revision', __('Your draft changed in another window. Reload to review the latest version.', 'wpdatatables'), ['status'=>409]); }
     private static function unavailable() { return new WP_Error('tabella_edition', __('This kind of table cannot be created with Tabella AI in this edition. Nothing was changed.', 'wpdatatables'), ['status'=>400]); }
     private static function invalid() { return new WP_Error('tabella_draft', __('Use a title, 1–12 text or numeric columns and up to 20 short rows. Please revise the sample.', 'wpdatatables'), ['status'=>400]); }
+    private static function invalidAt(string $message) { return new WP_Error('tabella_draft', $message, ['status'=>400]); }
     public static function reset($revision) {
         $old = self::get();
         if (!self::lock()) return self::conflict();

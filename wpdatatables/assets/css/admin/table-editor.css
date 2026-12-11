@@ -39,7 +39,7 @@ dialog.wdt-tabella-chat:has(.wdt-has-editor) { width:min(1440px,96vw)!important;
 .wdt-table-editor > header { justify-content:space-between!important; }
 .wdt-editor-plan { margin:14px 0; color:var(--wdt-color-muted); font-size:13px; }
 .wdt-editor-plan summary { cursor:pointer; }
-.wdt-ai-home:has(.wdt-has-editor) > h1 { font-size:28px!important; margin:12px 0!important; }
+.wdt-ai-home:has(.wdt-has-editor) > h1 { font-size:28px!important; margin:12px auto!important; }
 .wdt-ai-home:has(.wdt-has-editor) .wdt-ai-home-brand { margin-bottom:10px; }
 body.wpdt-c .wdt-browse-refresh .wdt-table-editor .wdt-editor-primary { background:var(--wdt-color-action,#0765b5)!important; color:var(--wdt-color-surface,#fff)!important; }
 body.wpdt-c .wdt-browse-refresh .wdt-table-editor button { font-size:13px; }

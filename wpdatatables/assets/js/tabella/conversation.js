@@ -481,8 +481,15 @@
                     else message(entry.role, entry.content);
                 });
                 suggestions.hidden = true;
+                // A restored conversation opens on its latest message; again after layout, once the draft panel has its size.
+                log.scrollTop = log.scrollHeight;
+                window.requestAnimationFrame(function () { log.scrollTop = log.scrollHeight; });
+                // A closed chat has no layout to scroll, so the scroll is repeated when it opens.
+                restoredHidden = !log.clientHeight;
             }
         }
+        var restoredHidden = false;
+        if (window.ResizeObserver) new ResizeObserver(function () { if (restoredHidden && log.clientHeight) { restoredHidden = false; log.scrollTop = log.scrollHeight; } }).observe(log);
         request('draft').then(function (result) {
             showDraft(result.draft);
             restoreHistory();

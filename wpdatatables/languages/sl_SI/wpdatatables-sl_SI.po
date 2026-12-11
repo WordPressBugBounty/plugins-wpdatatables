@@ -72,7 +72,7 @@ msgstr "Ustvari grafikon"
 
 #: controllers/wdt_admin.php:65
 #: controllers/wdt_admin.php:66
-#: controllers/wdt_functions.php:1433
+#: controllers/wdt_functions.php:1434
 #: templates/admin/dashboard/dashboard.inc.php:332
 #: templates/admin/settings/settings.inc.php:25
 #: templates/admin/table-settings/simple_table_settings_block.inc.php:44
@@ -125,13 +125,13 @@ msgstr "Naslovna stran"
 
 #: controllers/wdt_admin.php:121
 #: controllers/wdt_admin.php:122
-#: controllers/wdt_functions.php:1438
+#: controllers/wdt_functions.php:1439
 msgid "Go Premium"
 msgstr ""
 
 #: backend/src/Plugin/Admin/PermissionsPageController.php:30
-#: controllers/wdt_functions.php:761
-#: controllers/wdt_functions.php:774
+#: controllers/wdt_functions.php:762
+#: controllers/wdt_functions.php:775
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Nimate dovolj pravic za dostop do te strani."
 
@@ -151,93 +151,93 @@ msgstr ""
 msgid "Unauthorized"
 msgstr ""
 
-#: controllers/wdt_functions.php:910
+#: controllers/wdt_functions.php:911
 #, fuzzy
 msgid "You do not have permission to view this chart."
 msgstr "Nimate dovoljenja za spreminjanje te tabele."
 
-#: controllers/wdt_functions.php:916
-#: controllers/wdt_functions.php:925
+#: controllers/wdt_functions.php:917
+#: controllers/wdt_functions.php:926
 msgid "wpDataChart with provided ID not found!"
 msgstr "wpDataChart z vnesenim ID-jem ni mogoče najti!"
 
-#: controllers/wdt_functions.php:960
-#: controllers/wdt_functions.php:993
-#: controllers/wdt_functions.php:1164
+#: controllers/wdt_functions.php:961
+#: controllers/wdt_functions.php:994
+#: controllers/wdt_functions.php:1165
 msgid "wpDataTable with provided ID not found!"
 msgstr "wpDataTable z navedenim ID-jem ni mogoče najti!"
 
-#: controllers/wdt_functions.php:964
+#: controllers/wdt_functions.php:965
 #, fuzzy
 msgid "You do not have permission to view this content."
 msgstr "Nimate dovoljenja za spreminjanje te tabele."
 
-#: controllers/wdt_functions.php:988
-#: controllers/wdt_functions.php:1020
-#: controllers/wdt_functions.php:1030
+#: controllers/wdt_functions.php:989
+#: controllers/wdt_functions.php:1021
+#: controllers/wdt_functions.php:1031
 #, fuzzy
 msgid "Column key for provided table ID not found!"
 msgstr "wpDataTable z navedenim ID-jem ni mogoče najti!"
 
-#: controllers/wdt_functions.php:998
+#: controllers/wdt_functions.php:999
 msgid "For getting cell value from simple table, column_id and column_id_value are not supported. Please use row_id."
 msgstr ""
 
-#: controllers/wdt_functions.php:1001
-#: controllers/wdt_functions.php:1017
+#: controllers/wdt_functions.php:1002
+#: controllers/wdt_functions.php:1018
 #, fuzzy
 msgid "Row ID for provided table ID not found!"
 msgstr "wpDataTable z navedenim ID-jem ni mogoče najti!"
 
-#: controllers/wdt_functions.php:1034
-#: controllers/wdt_functions.php:1040
+#: controllers/wdt_functions.php:1035
+#: controllers/wdt_functions.php:1041
 #, fuzzy
 msgid "Column ID for provided table ID not found!"
 msgstr "wpDataTable z navedenim ID-jem ni mogoče najti!"
 
-#: controllers/wdt_functions.php:1037
-#: controllers/wdt_functions.php:1085
+#: controllers/wdt_functions.php:1038
+#: controllers/wdt_functions.php:1086
 #, fuzzy
 msgid "Column ID value for provided table ID not found!"
 msgstr "wpDataTable z navedenim ID-jem ni mogoče najti!"
 
-#: controllers/wdt_functions.php:1043
+#: controllers/wdt_functions.php:1044
 msgid "At the moment float, date, datetime and time columns can not be used as column_id. Please use other column that contains unique identifiers."
 msgstr ""
 
-#: controllers/wdt_functions.php:1046
+#: controllers/wdt_functions.php:1047
 #, fuzzy
 msgid "Column Key an Column ID can not be the same!"
 msgstr "Glava stolpca ne more biti prazna!"
 
-#: controllers/wdt_functions.php:1063
+#: controllers/wdt_functions.php:1064
 msgid "Table do not have data for provided table ID!"
 msgstr ""
 
-#: controllers/wdt_functions.php:1093
+#: controllers/wdt_functions.php:1094
 msgid "Entry ID not found! Please provide existing entry id from form."
 msgstr ""
 
-#: controllers/wdt_functions.php:1102
+#: controllers/wdt_functions.php:1103
 #, fuzzy
 msgid "Entry ID value for provided table ID not found!"
 msgstr "wpDataTable z navedenim ID-jem ni mogoče najti!"
 
-#: controllers/wdt_functions.php:1157
+#: controllers/wdt_functions.php:1158
 #, fuzzy
 msgid "You do not have permission to view this table."
 msgstr "Nimate dovoljenja za spreminjanje te tabele."
 
-#: controllers/wdt_functions.php:1433
+#: controllers/wdt_functions.php:1434
 msgid "Go to Settings"
 msgstr ""
 
-#: controllers/wdt_functions.php:1468
+#: controllers/wdt_functions.php:1469
 msgid "Docs"
 msgstr ""
 
-#: controllers/wdt_functions.php:1471
-#: templates/admin/dashboard/dashboard.inc.php:911
+#: controllers/wdt_functions.php:1472
+#: templates/admin/dashboard/dashboard.inc.php:912
 #: templates/admin/getting-started/getting_started.inc.php:198
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:3150
 #: templates/admin/support/support.inc.php:26
@@ -813,7 +813,7 @@ msgid "Only csv, xls, xlsx, ods, json, and xml files are allowed."
 msgstr ""
 
 #: Infrastructure/WP/MCP/Helpers/McpHelpers/WdtmcpAbilitiesHelper.php:431
-#: Infrastructure/WP/MCP/Helpers/McpHelpers/WdtmcpAbilitiesHelper.php:517
+#: Infrastructure/WP/MCP/Helpers/McpHelpers/WdtmcpAbilitiesHelper.php:526
 #, fuzzy
 msgid "Could not create temporary file."
 msgstr "Vhodne datoteke ni bilo mogoče prebrati!"
@@ -880,7 +880,7 @@ msgstr ""
 
 #: integrations/ivyforms/ivyforms-integration.php:171
 #: integrations/ivyforms/ivyforms-integration.php:181
-#: integrations/ivyforms/ivyforms-integration.php:601
+#: integrations/ivyforms/ivyforms-integration.php:603
 msgid "Permission denied."
 msgstr ""
 
@@ -900,23 +900,23 @@ msgstr ""
 msgid "wpDataTables integration is not enabled for this form. Please enable it in the form settings."
 msgstr ""
 
-#: integrations/ivyforms/ivyforms-integration.php:619
-#: integrations/ivyforms/ivyforms-integration.php:643
+#: integrations/ivyforms/ivyforms-integration.php:621
+#: integrations/ivyforms/ivyforms-integration.php:645
 #, fuzzy
 msgid "Activation failed: "
 msgstr "Aktiviranje"
 
-#: integrations/ivyforms/ivyforms-integration.php:630
+#: integrations/ivyforms/ivyforms-integration.php:632
 #, fuzzy
 msgid "Could not fetch plugin info"
 msgstr "Vhodne datoteke ni bilo mogoče prebrati!"
 
-#: integrations/ivyforms/ivyforms-integration.php:637
+#: integrations/ivyforms/ivyforms-integration.php:639
 #, fuzzy
 msgid "Install failed: "
 msgstr "Nameščeno"
 
-#: integrations/ivyforms/ivyforms-integration.php:646
+#: integrations/ivyforms/ivyforms-integration.php:648
 #, fuzzy
 msgid "Plugin installed and activated successfully"
 msgstr "Nastavitve vtičnika so uspešno shranjene"
@@ -997,7 +997,7 @@ msgid "From Date"
 msgstr "Datum"
 
 #: integrations/ivyforms/templates/ivyforms_tab_panel.inc.php:17
-#: source/class.wdttools.php:711
+#: source/class.wdttools.php:813
 msgid "From"
 msgstr "Od"
 
@@ -1007,7 +1007,7 @@ msgid "To Date"
 msgstr "Datum"
 
 #: integrations/ivyforms/templates/ivyforms_tab_panel.inc.php:22
-#: source/class.wdttools.php:754
+#: source/class.wdttools.php:856
 msgid "To"
 msgstr "Do"
 
@@ -1182,9 +1182,9 @@ msgstr ""
 msgid "Choose one of wpDataCharts from the list"
 msgstr "Izberite enega od wpDataCharts s seznama"
 
-#: backend/src/Services/Permissions/PermissionsAdminService.php:631
-#: source/class.wpdatatable.php:2758
-#: source/class.wpdatatable.php:2761
+#: backend/src/Services/Permissions/PermissionsAdminService.php:633
+#: source/class.wpdatatable.php:2845
+#: source/class.wpdatatable.php:2848
 #: templates/admin/chart_wizard/steps/step3.inc.php:86
 #: templates/admin/table-settings/column_settings_panel.inc.php:656
 #: templates/admin/table-settings/table_settings_block.inc.php:622
@@ -1201,7 +1201,7 @@ msgstr "Uredi"
 #: backend/src/Services/Permissions/PermissionsAdminService.php:594
 #: source/class.wdtbrowsechartstable.php:184
 #: source/class.wdtbrowsetable.php:205
-#: source/class.wdttools.php:707
+#: source/class.wdttools.php:809
 #: templates/admin/browse/bulk_actions.inc.php:14
 #: templates/admin/permissions/modals.inc.php:185
 #: templates/common/delete_modal.inc.php:42
@@ -1235,7 +1235,7 @@ msgstr ""
 
 #: source/class.wdtbrowsechartstable.php:33
 #: source/class.wdtbrowsetable.php:33
-#: source/class.wdttools.php:757
+#: source/class.wdttools.php:859
 msgid "Shortcode"
 msgstr ""
 
@@ -1384,16 +1384,16 @@ msgstr "Ročno"
 
 #: backend/src/Plugin/TabellaHooks.php:172
 #: source/class.wdtbrowsetable.php:250
-#: source/class.wpdatatable.php:2853
-#: source/class.wpdatatable.php:2938
+#: source/class.wpdatatable.php:2940
+#: source/class.wpdatatable.php:3025
 #: templates/admin/table-settings/table_settings_block.inc.php:1416
 msgid "Excel"
 msgstr "Excel"
 
 #: backend/src/Plugin/TabellaHooks.php:171
 #: source/class.wdtbrowsetable.php:252
-#: source/class.wpdatatable.php:2865
-#: source/class.wpdatatable.php:2951
+#: source/class.wpdatatable.php:2952
+#: source/class.wpdatatable.php:3038
 #: templates/admin/table-settings/table_settings_block.inc.php:1417
 msgid "CSV"
 msgstr "CSV"
@@ -1531,36 +1531,36 @@ msgstr "Slika"
 msgid "Attachment"
 msgstr "Priponka"
 
-#: source/class.wdttools.php:102
+#: source/class.wdttools.php:106
 #, fuzzy
 msgid "wpDataTables was unable to read your Google Spreadsheet, as it's not been published correctly. <br/> You can publish it by going to <b>File ->Share -> Publish to the web</b> "
 msgstr "wpDataTables ni mogel prebrati Google Spreadsheet-a, verjetno ni pravilno objavljen. <br/> Lahko ga objavite tako, da <b>odprete datoteko -> objava v spletu</b>"
 
-#: source/class.wdttools.php:111
+#: source/class.wdttools.php:117
 msgid "wpDataTables was unable to access data. Unauthorized access. Please make file accessible."
 msgstr ""
 
-#: source/class.wdttools.php:676
-#: source/class.wdttools.php:750
+#: source/class.wdttools.php:778
+#: source/class.wdttools.php:852
 msgid "Success!"
 msgstr "Uspeh!"
 
-#: source/class.wdttools.php:677
-#: source/class.wdttools.php:709
+#: source/class.wdttools.php:779
+#: source/class.wdttools.php:811
 msgid "Error!"
 msgstr "Napaka!"
 
-#: source/class.wdttools.php:687
+#: source/class.wdttools.php:789
 msgid "Back to date"
 msgstr "Nazaj na datum"
 
-#: source/class.wdttools.php:688
+#: source/class.wdttools.php:790
 msgid "Browse"
 msgstr "Prebrskaj"
 
 #: controllers/wdt_admin.php:329
-#: source/class.wdttools.php:689
-#: source/class.wdttools.php:959
+#: source/class.wdttools.php:791
+#: source/class.wdttools.php:1061
 #: templates/admin/browse/chart/duplicate_chart_modal.inc.php:43
 #: templates/admin/browse/table/duplicate_modal.inc.php:61
 #: templates/admin/chart_wizard/chart_wizard.inc.php:44
@@ -1585,20 +1585,20 @@ msgstr "Prebrskaj"
 msgid "Cancel"
 msgstr "Prekliči"
 
-#: source/class.wdttools.php:690
+#: source/class.wdttools.php:792
 msgid " field cannot be empty!"
 msgstr "polje ne more biti prazno!"
 
-#: source/class.wdttools.php:695
+#: source/class.wdttools.php:797
 msgid "Use selected file"
 msgstr "Uporabi izbrano datoteko"
 
-#: source/class.wdttools.php:696
+#: source/class.wdttools.php:798
 msgid "Choose file"
 msgstr "Izberite datoteko"
 
 #: controllers/wdt_admin.php:329
-#: source/class.wdttools.php:697
+#: source/class.wdttools.php:799
 #: templates/admin/common/error_modal.inc.php:23
 #: templates/admin/common/whats_new.inc.php:19
 #: templates/admin/table-settings/columns_list_modal.inc.php:33
@@ -1606,428 +1606,428 @@ msgstr "Izberite datoteko"
 msgid "Close"
 msgstr "Zapri"
 
-#: source/class.wdttools.php:698
+#: source/class.wdttools.php:800
 msgid "Column has been added!"
 msgstr "Stolpec je dodan!"
 
-#: source/class.wdttools.php:699
+#: source/class.wdttools.php:801
 msgid "Column header cannot be empty!"
 msgstr "Glava stolpca ne more biti prazna!"
 
-#: source/class.wdttools.php:700
+#: source/class.wdttools.php:802
 msgid "Please confirm column deletion!"
 msgstr "Potrdite brisanje stolpca!"
 
-#: source/class.wdttools.php:701
+#: source/class.wdttools.php:803
 msgid "Column has been removed!"
 msgstr "Stolpec je bil odstranjen!"
 
-#: source/class.wdttools.php:702
+#: source/class.wdttools.php:804
 msgid "Please select columns that you want to use in table"
 msgstr "Izberite stolpce, ki jih želite uporabiti v tabeli"
 
 #: backend/src/Plugin/TabellaHooks.php:118
 #: backend/src/Services/Tabella/AppliedChangeSummary.php:297
-#: source/class.wdttools.php:703
-#: source/class.wpdatatable.php:2878
+#: source/class.wdttools.php:805
 #: source/class.wpdatatable.php:2965
+#: source/class.wpdatatable.php:3052
 #: templates/admin/table-settings/table_settings_block.inc.php:1418
 msgid "Copy"
 msgstr "Kopiraj"
 
-#: source/class.wdttools.php:704
+#: source/class.wdttools.php:806
 msgid "There was an error trying to insert a new row!"
 msgstr "Pri poskusu vstavitve nove vrstice je prišlo do napake!"
 
-#: source/class.wdttools.php:705
+#: source/class.wdttools.php:807
 msgid "Data has been saved!"
 msgstr "Podatki so shranjeni!"
 
-#: source/class.wdttools.php:706
+#: source/class.wdttools.php:808
 msgid "detach"
 msgstr "loči"
 
-#: source/class.wdttools.php:708
+#: source/class.wdttools.php:810
 msgid "Delete selected"
 msgstr "Izbriši izbrano"
 
-#: source/class.wdttools.php:710
+#: source/class.wdttools.php:812
 msgid "Please upload or choose a file from Media Library!"
 msgstr "Prenesite ali izberite datoteko iz Knjižnice medijev!"
 
-#: source/class.wdttools.php:712
+#: source/class.wdttools.php:814
 msgid "Please provide a valid e-mail address for field"
 msgstr "V polje vnesite veljaven e-poštni naslov"
 
-#: source/class.wdttools.php:713
+#: source/class.wdttools.php:815
 msgid "Please provide a valid URL link for field"
 msgstr "Navedite veljavno povezavo URL za polje"
 
-#: source/class.wdttools.php:714
+#: source/class.wdttools.php:816
 msgid "You have entered invalid value. Press ESC to cancel."
 msgstr "Vnesli ste neveljavno vrednost. Za preklic pritisnite ESC."
 
-#: backend/src/Services/Tabella/EditorService.php:69
-#: source/class.wdttools.php:715
-#: source/class.wdttools.php:745
+#: backend/src/Services/Tabella/EditorService.php:78
+#: source/class.wdttools.php:817
+#: source/class.wdttools.php:847
 msgid "Show _MENU_ entries"
 msgstr "Prikaži _MENU_ postavke"
 
-#: source/class.wdttools.php:716
+#: source/class.wdttools.php:818
 #: templates/admin/table-settings/possible_values_merge_list_modal.inc.php:23
 msgid "Merge"
 msgstr "Združi"
 
-#: source/class.wdttools.php:717
+#: source/class.wdttools.php:819
 msgid "New column"
 msgstr "Nov stolpec"
 
-#: source/class.wdttools.php:718
+#: source/class.wdttools.php:820
 msgid "Number of columns can not be empty or 0"
 msgstr ""
 
-#: source/class.wdttools.php:719
+#: source/class.wdttools.php:821
 msgid "Number of rows can not be empty or 0"
 msgstr ""
 
-#: source/class.wdttools.php:721
+#: source/class.wdttools.php:823
 msgid ": activate to sort column ascending"
 msgstr ": aktivirate, da razvrstite stolpec po naraščajočem stolpcu"
 
-#: source/class.wdttools.php:722
+#: source/class.wdttools.php:824
 msgid ": activate to sort column descending"
 msgstr ": aktiviranje za razvrščanje stolpca po padajočem"
 
-#: source/class.wdttools.php:724
+#: source/class.wdttools.php:826
 msgid "Ok"
 msgstr "V redu"
 
-#: source/class.wdttools.php:726
+#: source/class.wdttools.php:828
 msgid "First"
 msgstr "Prvi"
 
-#: source/class.wdttools.php:727
+#: source/class.wdttools.php:829
 msgid "Last"
 msgstr "Zadnji"
 
-#: backend/src/Services/Tabella/EditorService.php:69
-#: source/class.wdttools.php:728
+#: backend/src/Services/Tabella/EditorService.php:78
+#: source/class.wdttools.php:830
 msgid "Next"
 msgstr "Naprej"
 
-#: backend/src/Services/Tabella/EditorService.php:69
-#: source/class.wdttools.php:729
+#: backend/src/Services/Tabella/EditorService.php:78
+#: source/class.wdttools.php:831
 msgid "Previous"
 msgstr "Prejšnje"
 
-#: source/class.wdttools.php:731
+#: source/class.wdttools.php:833
 #: templates/admin/table-settings/possible_values_merge_list_modal.inc.php:27
 msgid "Replace"
 msgstr "Zamenjaj"
 
-#: source/class.wdttools.php:732
+#: source/class.wdttools.php:834
 msgid "Row has been deleted!"
 msgstr "Vrstica je bila izbrisana!"
 
-#: source/class.wdttools.php:733
+#: source/class.wdttools.php:835
 msgid "Save chart"
 msgstr ""
 
-#: source/class.wdttools.php:734
+#: source/class.wdttools.php:836
 msgid "Select a file to use in table"
 msgstr "Izberite datoteko, ki jo želite uporabiti v tabeli"
 
-#: source/class.wdttools.php:735
+#: source/class.wdttools.php:837
 msgid "Select an Excel or CSV file"
 msgstr "Izberite datoteko Excel ali CSV"
 
-#: source/class.wdttools.php:736
+#: source/class.wdttools.php:838
 msgid "No data available in table"
 msgstr "V tabeli ni na voljo podatkov"
 
-#: source/class.wdttools.php:737
+#: source/class.wdttools.php:839
 msgid "Plugin settings saved successfully"
 msgstr "Nastavitve vtičnika so uspešno shranjene"
 
-#: source/class.wdttools.php:738
+#: source/class.wdttools.php:840
 msgid "Unable to save settings of plugin. Please try again or contact us over Support page."
 msgstr ""
 
-#: source/class.wdttools.php:739
+#: source/class.wdttools.php:841
 msgid "Shortcode has been copied to the clipboard."
 msgstr "Kratka koda je bila kopirana v odložišče."
 
-#: backend/src/Services/Tabella/EditorService.php:69
-#: source/class.wdttools.php:740
+#: backend/src/Services/Tabella/EditorService.php:78
+#: source/class.wdttools.php:842
 msgid "Showing _START_ to _END_ of _TOTAL_ entries"
 msgstr "Prikazuje _START_ do _END_ od _TOTAL_ navedb"
 
-#: source/class.wdttools.php:741
+#: source/class.wdttools.php:843
 msgid "Showing 0 to 0 of 0 entries"
 msgstr "Prikazuje 0 do 0 od 0 postavk"
 
-#: source/class.wdttools.php:742
+#: source/class.wdttools.php:844
 msgid "(filtered from _MAX_ total entries)"
 msgstr "(filtrirano od _MAX_ vseh izpisov)"
 
-#: source/class.wdttools.php:744
+#: source/class.wdttools.php:846
 msgid ","
 msgstr ","
 
-#: source/class.wdttools.php:746
+#: source/class.wdttools.php:848
 msgid "Loading..."
 msgstr "Nalaganje..."
 
-#: source/class.wdttools.php:747
+#: source/class.wdttools.php:849
 msgid "Processing..."
 msgstr "Obdelujem..."
 
-#: source/class.wdttools.php:748
+#: source/class.wdttools.php:850
 msgid "SQL error"
 msgstr "Napaka SQL"
 
-#: source/class.wdttools.php:749
+#: source/class.wdttools.php:851
 msgid "Search: "
 msgstr "Iskanje:"
 
-#: source/class.wdttools.php:751
+#: source/class.wdttools.php:853
 msgid "No matching records found"
 msgstr "Ujemljivih zapisov ni mogoče najti"
 
-#: source/class.wdttools.php:752
+#: source/class.wdttools.php:854
 msgid "System info data has been copied to the clipboard. You can now paste it in file or in support topic."
 msgstr ""
 
-#: source/class.wdttools.php:753
+#: source/class.wdttools.php:855
 msgid "Table saved successfully!"
 msgstr "Tabela je uspešno shranjena!"
 
-#: source/class.wdttools.php:755
+#: source/class.wdttools.php:857
 #, fuzzy
 msgid "Clear table data"
 msgstr "Tabela iskanja"
 
-#: source/class.wdttools.php:756
+#: source/class.wdttools.php:858
 #, fuzzy
 msgid "Star rating"
 msgstr "Začnite ustvarjati"
 
-#: source/class.wdttools.php:758
+#: source/class.wdttools.php:860
 #, fuzzy
 msgid "HTML code"
 msgstr "HTML urejevalnik"
 
-#: source/class.wdttools.php:759
+#: source/class.wdttools.php:861
 msgid "Media"
 msgstr ""
 
-#: source/class.wdttools.php:760
+#: source/class.wdttools.php:862
 #: templates/admin/table-settings/simple_table_settings_block.inc.php:296
 msgid "Link"
 msgstr ""
 
-#: source/class.wdttools.php:761
+#: source/class.wdttools.php:863
 #: templates/admin/table-settings/simple_table_settings_block.inc.php:271
 msgid "Clip"
 msgstr ""
 
-#: source/class.wdttools.php:762
+#: source/class.wdttools.php:864
 #: templates/admin/table-settings/simple_table_settings_block.inc.php:266
 msgid "Overflow"
 msgstr ""
 
-#: source/class.wdttools.php:763
+#: source/class.wdttools.php:865
 #: templates/admin/table-settings/simple_table_settings_block.inc.php:261
 msgid "Wrap"
 msgstr ""
 
-#: source/class.wdttools.php:764
+#: source/class.wdttools.php:866
 #: templates/admin/table-settings/column_settings_panel.inc.php:273
 #: templates/admin/table-settings/column_settings_panel.inc.php:292
 #: templates/admin/table-settings/table_settings_block.inc.php:889
 msgid "Left"
 msgstr ""
 
-#: source/class.wdttools.php:765
+#: source/class.wdttools.php:867
 #: templates/admin/table-settings/column_settings_panel.inc.php:274
 #: templates/admin/table-settings/column_settings_panel.inc.php:293
 #: templates/admin/table-settings/table_settings_block.inc.php:888
 msgid "Center"
 msgstr ""
 
-#: source/class.wdttools.php:766
+#: source/class.wdttools.php:868
 #: templates/admin/table-settings/column_settings_panel.inc.php:275
 #: templates/admin/table-settings/column_settings_panel.inc.php:294
 #: templates/admin/table-settings/table_settings_block.inc.php:887
 msgid "Right"
 msgstr ""
 
-#: source/class.wdttools.php:767
+#: source/class.wdttools.php:869
 msgid "Justify"
 msgstr ""
 
-#: source/class.wdttools.php:768
+#: source/class.wdttools.php:870
 #, fuzzy
 msgid "Top"
 msgstr "Do"
 
-#: source/class.wdttools.php:769
+#: source/class.wdttools.php:871
 msgid "Middle"
 msgstr ""
 
-#: source/class.wdttools.php:770
+#: source/class.wdttools.php:872
 msgid "Bottom"
 msgstr ""
 
-#: source/class.wdttools.php:771
+#: source/class.wdttools.php:873
 #, fuzzy
 msgid "Insert row above"
 msgstr "Vstavi po"
 
-#: source/class.wdttools.php:772
+#: source/class.wdttools.php:874
 #, fuzzy
 msgid "Insert row below"
 msgstr "Nastavite barvo vrstice"
 
-#: source/class.wdttools.php:773
+#: source/class.wdttools.php:875
 #: templates/admin/table-settings/custom_headers_row_block.inc.php:25
 #, fuzzy
 msgid "Remove row"
 msgstr "Odstrani pravilo"
 
-#: source/class.wdttools.php:774
+#: source/class.wdttools.php:876
 #, fuzzy
 msgid "Insert column left"
 msgstr "Nastavite barvo stolpca"
 
-#: source/class.wdttools.php:775
+#: source/class.wdttools.php:877
 #, fuzzy
 msgid "Insert column right"
 msgstr "Nastavite barvo stolpca"
 
-#: source/class.wdttools.php:776
+#: source/class.wdttools.php:878
 #: templates/admin/table-settings/table_preview_block.inc.php:38
 msgid "Remove column"
 msgstr "Odstrani stolpec"
 
-#: source/class.wdttools.php:777
+#: source/class.wdttools.php:879
 #, fuzzy
 msgid "Alignment"
 msgstr "Align"
 
-#: source/class.wdttools.php:778
+#: source/class.wdttools.php:880
 msgid "Cut"
 msgstr ""
 
-#: source/class.wdttools.php:779
+#: source/class.wdttools.php:881
 #, fuzzy
 msgid "Insert custom"
 msgstr "Vstavi po"
 
 #: backend/src/Plugin/TabellaHooks.php:240
-#: source/class.wdttools.php:780
+#: source/class.wdttools.php:882
 #: templates/admin/table-settings/simple_table_settings_block.inc.php:92
 msgid "Undo"
 msgstr ""
 
-#: source/class.wdttools.php:781
+#: source/class.wdttools.php:883
 #: templates/admin/table-settings/simple_table_settings_block.inc.php:96
 msgid "Redo"
 msgstr ""
 
-#: source/class.wdttools.php:782
+#: source/class.wdttools.php:884
 #: templates/admin/table-settings/simple_table_settings_block.inc.php:254
 msgid "Text wrapping"
 msgstr ""
 
-#: source/class.wdttools.php:783
+#: source/class.wdttools.php:885
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:184
 #: templates/admin/table-settings/simple_table_settings_block.inc.php:321
 msgid "Merge cells"
 msgstr ""
 
-#: source/class.wdttools.php:784
+#: source/class.wdttools.php:886
 #, fuzzy
 msgid "First page"
 msgstr "Prvi"
 
-#: source/class.wdttools.php:785
+#: source/class.wdttools.php:887
 #, fuzzy
 msgid "Last page"
 msgstr "Zadnji"
 
-#: source/class.wdttools.php:786
+#: source/class.wdttools.php:888
 #, fuzzy
 msgid "Next page"
 msgstr "Naslednji"
 
-#: source/class.wdttools.php:787
+#: source/class.wdttools.php:889
 #, fuzzy
 msgid "Previous page"
 msgstr "Prejšnje"
 
-#: source/class.wdttools.php:788
+#: source/class.wdttools.php:890
 #, fuzzy
 msgid "wpDataTable Page "
 msgstr "wpDataTable"
 
-#: source/class.wdttools.php:789
+#: source/class.wdttools.php:891
 msgid "Spacer"
 msgstr ""
 
-#: source/class.wdttools.php:790
+#: source/class.wdttools.php:892
 #, fuzzy
 msgid "Print table"
 msgstr "Tiskaj"
 
-#: source/class.wdttools.php:791
+#: source/class.wdttools.php:893
 #, fuzzy
 msgid "Export table"
 msgstr "Izvozi grafikon"
 
-#: source/class.wdttools.php:792
+#: source/class.wdttools.php:894
 #: templates/admin/table-settings/table_settings_block.inc.php:1115
 msgid "Clear filters"
 msgstr "Počistite filtre"
 
-#: source/class.wdttools.php:793
+#: source/class.wdttools.php:895
 #, fuzzy
 msgid "Column visibility"
 msgstr "Vidnost stolpcev"
 
-#: source/class.wdttools.php:794
+#: source/class.wdttools.php:896
 msgid "Invalid response from server"
 msgstr ""
 
-#: source/class.wdttools.php:795
+#: source/class.wdttools.php:897
 msgid "Failed to load form fields"
 msgstr ""
 
-#: source/class.wdttools.php:808
+#: source/class.wdttools.php:910
 msgid "QUICK FEEDBACK"
 msgstr ""
 
-#: source/class.wdttools.php:809
+#: source/class.wdttools.php:911
 msgid "If you have a moment, please let us know why you are deactivating the wpDataTables plugin:"
 msgstr ""
 
-#: source/class.wdttools.php:810
+#: source/class.wdttools.php:912
 #, fuzzy
 msgid "Please select one option from the following list: "
 msgstr "Izberite wpDataTable s spustnega menija."
 
-#: source/class.wdttools.php:908
+#: source/class.wdttools.php:1010
 #: templates/admin/common/premium_modal.inc.php:17
 msgid "This is a premium feature"
 msgstr ""
 
-#: source/class.wdttools.php:909
+#: source/class.wdttools.php:1011
 #: templates/admin/common/premium_modal.inc.php:26
 #: templates/admin/table-settings/table_settings_block.inc.php:1579
 msgid "This feature is available only in premium version of wpDataTables"
 msgstr ""
 
-#: source/class.wdttools.php:910
+#: source/class.wdttools.php:1012
 #: templates/admin/getting-started/getting_started.inc.php:135
 #: templates/admin/getting-started/getting_started.inc.php:147
 #: templates/admin/getting-started/getting_started.inc.php:159
@@ -2038,408 +2038,408 @@ msgstr ""
 msgid "Compare and View Pricing"
 msgstr ""
 
-#: source/class.wdttools.php:955
+#: source/class.wdttools.php:1057
 msgid "Field cannot be empty!"
 msgstr ""
 
-#: source/class.wdttools.php:956
+#: source/class.wdttools.php:1058
 msgid "Please choose chart type."
 msgstr ""
 
-#: source/class.wdttools.php:957
+#: source/class.wdttools.php:1059
 msgid "Please select wpDataTable from dropdown."
 msgstr ""
 
-#: source/class.wdttools.php:958
+#: source/class.wdttools.php:1060
 msgid "Columns field cannot be empty"
 msgstr ""
 
-#: source/class.wdttools.php:960
+#: source/class.wdttools.php:1062
 msgid "Tutorial is not canceled,  closed or end properly. Please cancel it by clicking on Cancel button."
 msgstr ""
 
-#: source/class.wdttools.php:961
+#: source/class.wdttools.php:1063
 msgid "Finish Tutorial"
 msgstr "Dokončaj vadnico"
 
-#: source/class.wdttools.php:962
+#: source/class.wdttools.php:1064
 msgid "Continue"
 msgstr "Nadaljuj"
 
-#: source/class.wdttools.php:963
+#: source/class.wdttools.php:1065
 msgid "Start"
 msgstr "Začetek"
 
-#: source/class.wdttools.php:964
+#: source/class.wdttools.php:1066
 msgid "Skip Tutorial"
 msgstr "Preskoči vadnico"
 
-#: source/class.wdttools.php:967
-#: source/class.wdttools.php:1033
-#: source/class.wdttools.php:1075
+#: source/class.wdttools.php:1069
+#: source/class.wdttools.php:1135
+#: source/class.wdttools.php:1177
 msgid "Welcome to the tutorial!"
 msgstr "Dobrodošli na vadnici!"
 
-#: source/class.wdttools.php:968
-#: source/class.wdttools.php:1034
-#: source/class.wdttools.php:1076
+#: source/class.wdttools.php:1070
+#: source/class.wdttools.php:1136
+#: source/class.wdttools.php:1178
 msgid "Hello "
 msgstr "Pozdravljeni "
 
-#: source/class.wdttools.php:968
+#: source/class.wdttools.php:1070
 msgid ", in this tutorial, we will show you how to create a simple table from scratch by choosing a custom number of columns and rows. How to customize each cell, merge cells and a lot more."
 msgstr ""
 
-#: source/class.wdttools.php:971
+#: source/class.wdttools.php:1073
 msgid " Let's create a new wpDataTable from scratch!"
 msgstr ""
 
-#: source/class.wdttools.php:972
-#: source/class.wdttools.php:1038
+#: source/class.wdttools.php:1074
+#: source/class.wdttools.php:1140
 msgid "Click on 'Create a Table' to access the wpDataTables Table Wizard."
 msgstr "Kliknite »Ustvari tabelo« za dostop do čarovnika tabele wpDataTables."
 
-#: source/class.wdttools.php:975
+#: source/class.wdttools.php:1077
 msgid "Choose this option"
 msgstr "Izberite to možnost"
 
-#: source/class.wdttools.php:976
+#: source/class.wdttools.php:1078
 msgid "Please select 'Create a simple table from scratch'."
 msgstr ""
 
-#: source/class.wdttools.php:979
-#: source/class.wdttools.php:1045
+#: source/class.wdttools.php:1081
+#: source/class.wdttools.php:1147
 msgid "Click Next"
 msgstr "Kliknite Naprej"
 
-#: source/class.wdttools.php:980
-#: source/class.wdttools.php:1046
+#: source/class.wdttools.php:1082
+#: source/class.wdttools.php:1148
 msgid "Please click the 'Next' button to continue."
 msgstr "Za nadaljevanje kliknite gumb »Naprej«."
 
-#: source/class.wdttools.php:983
+#: source/class.wdttools.php:1085
 msgid "Welcome to the Simple table wizard!"
 msgstr ""
 
-#: source/class.wdttools.php:984
+#: source/class.wdttools.php:1086
 msgid "Please click 'Continue' button to move on."
 msgstr ""
 
-#: source/class.wdttools.php:987
+#: source/class.wdttools.php:1089
 msgid "Choose a name for your table"
 msgstr "Izberite ime za mizo"
 
-#: source/class.wdttools.php:988
+#: source/class.wdttools.php:1090
 msgid "After inserting table name, click 'Continue' to move on."
 msgstr ""
 
-#: source/class.wdttools.php:991
+#: source/class.wdttools.php:1093
 msgid "Choose the number of columns for your table"
 msgstr ""
 
-#: source/class.wdttools.php:992
+#: source/class.wdttools.php:1094
 msgid "Please choose how many columns it will have. Remember that you can always add or reduce the number of columns later. Click 'Continue' when you finish."
 msgstr ""
 
-#: source/class.wdttools.php:995
+#: source/class.wdttools.php:1097
 msgid "Choose the number of rows for your table."
 msgstr ""
 
-#: source/class.wdttools.php:996
+#: source/class.wdttools.php:1098
 msgid "Please choose how many rows it will have. Remember that you can always add or reduce the number of rows later. Click 'Continue' when you finish."
 msgstr ""
 
-#: source/class.wdttools.php:999
+#: source/class.wdttools.php:1101
 msgid "Click on the 'Generate Table' button"
 msgstr ""
 
-#: source/class.wdttools.php:1000
+#: source/class.wdttools.php:1102
 msgid "When you click on the button, the empty table will be ready for you. "
 msgstr ""
 
-#: source/class.wdttools.php:1003
+#: source/class.wdttools.php:1105
 msgid "We are generating the table..."
 msgstr ""
 
-#: source/class.wdttools.php:1004
+#: source/class.wdttools.php:1106
 msgid "Please, when you see the table, click 'Continue' to move on."
 msgstr ""
 
-#: source/class.wdttools.php:1007
+#: source/class.wdttools.php:1109
 msgid "Nice job! You just configured your table and it is ready to fill it with data."
 msgstr ""
 
-#: source/class.wdttools.php:1008
+#: source/class.wdttools.php:1110
 msgid "Now we will guide you on how to insert data and check table layout throw Simple table editor, table toolbar and table preview. Please click 'Continue' to move on."
 msgstr ""
 
-#: source/class.wdttools.php:1011
+#: source/class.wdttools.php:1113
 msgid "This is Simple table editor"
 msgstr ""
 
-#: source/class.wdttools.php:1012
+#: source/class.wdttools.php:1114
 msgid "Here you can populate your table with data. <br><br>You can move around the cells using keyboard arrows and the Tab button. <br><br>Rearrange columns or rows by drag and drop column or row headers. Easily resize column width and row height by dragging the right corner of the column header, or the bottom line of the row header. Click 'Continue' to move on."
 msgstr ""
 
-#: source/class.wdttools.php:1015
+#: source/class.wdttools.php:1117
 msgid "Check out the Simple table toolbar"
 msgstr ""
 
-#: source/class.wdttools.php:1016
+#: source/class.wdttools.php:1118
 msgid "Here you can style and insert custom data for each cell or range of cells. You can add or delete columns and rows, merge cells, customize sections by colors, background, alignment, insert custom links, media, shortcodes, star ratings or custom HTML code."
 msgstr ""
 
-#: source/class.wdttools.php:1019
+#: source/class.wdttools.php:1121
 msgid "Responsive table views"
 msgstr ""
 
-#: source/class.wdttools.php:1020
+#: source/class.wdttools.php:1122
 msgid "You can switch between Desktop, Tablet or Mobile devices by clicking on the tab that you need, so you can make sure your table looks excellent across all devices. "
 msgstr ""
 
-#: source/class.wdttools.php:1023
+#: source/class.wdttools.php:1125
 msgid "Real-time preview"
 msgstr ""
 
-#: source/class.wdttools.php:1024
+#: source/class.wdttools.php:1126
 msgid "Here you will see how your table will look like on the page. Please click 'Continue' to move on."
 msgstr ""
 
-#: source/class.wdttools.php:1027
+#: source/class.wdttools.php:1129
 msgid "Congrats! Your table is ready."
 msgstr ""
 
-#: source/class.wdttools.php:1028
+#: source/class.wdttools.php:1130
 msgid "Now you can copy the shortcode for this table, and check out how it looks on your website when you paste it to a post or page. You can always come back and edit the table as you like."
 msgstr ""
 
-#: source/class.wdttools.php:1034
+#: source/class.wdttools.php:1136
 msgid ", in this tutorial we will show you how to create a wpDataTable linked to an existing data source. \"Linked\" in this context means that if you create a table, for example, based on an Excel file, it will read the data from this file every time it loads, making sure all table values changes are instantly reflected in the table."
 msgstr ", v tej vadnici vam bomo pokazali, kako ustvariti wpDataTable, povezan z obstoječim virom podatkov. \"Povezano\" v tem kontekstu pomeni, da če ustvarite tabelo, na primer na podlagi datoteke Excel, bo prebral podatke iz te datoteke vsakič, ko se naloži, in tako poskrbel, da se vse spremembe vrednosti tabele takoj odražajo v tabeli."
 
-#: source/class.wdttools.php:1037
+#: source/class.wdttools.php:1139
 msgid "Let's create a new wpDataTable!"
 msgstr "Ustvarimo novo wpDataTable!"
 
-#: source/class.wdttools.php:1041
+#: source/class.wdttools.php:1143
 msgid "Choose this option."
 msgstr "Izberite to možnost."
 
-#: source/class.wdttools.php:1042
+#: source/class.wdttools.php:1144
 msgid "Please select 'Create a table linked to an existing data source'."
 msgstr "Izberite „Ustvari tabelo, povezano z obstoječim virom podatkov“."
 
-#: source/class.wdttools.php:1049
+#: source/class.wdttools.php:1151
 #: templates/admin/table-settings/table_settings_block.inc.php:117
 msgid "Input data source type"
 msgstr "Vrsta vhodnih podatkovnih podatkov"
 
-#: source/class.wdttools.php:1050
+#: source/class.wdttools.php:1152
 msgid "Please select a data source type that you need."
 msgstr "Izberite vrsto vira podatkov, ki jo potrebujete."
 
-#: source/class.wdttools.php:1053
+#: source/class.wdttools.php:1155
 msgid "Select Data source type"
 msgstr "Izberite Vrsta vira podatkov"
 
-#: source/class.wdttools.php:1054
+#: source/class.wdttools.php:1156
 msgid "Please choose the data source that you need ( Excel, CSV, JSON, XML or PHP array) and then click 'Continue' button.<br><br>(SQL and Google Spreadsheet are available in Premium version)"
 msgstr ""
 
-#: source/class.wdttools.php:1057
+#: source/class.wdttools.php:1159
 #: templates/admin/table-settings/table_settings_block.inc.php:170
 msgid "Input file path or URL"
 msgstr "Pot ali URL vhodne datoteke"
 
-#: source/class.wdttools.php:1058
+#: source/class.wdttools.php:1160
 msgid "Upload your file or provide the full URL here. When you finish click 'Continue' button."
 msgstr "Naložite datoteko ali navedite celoten URL tukaj. Ko končate, kliknite gumb »Nadaljuj«."
 
-#: source/class.wdttools.php:1061
+#: source/class.wdttools.php:1163
 msgid "Click Save Changes"
 msgstr "Kliknite Shrani spremembe"
 
-#: source/class.wdttools.php:1062
+#: source/class.wdttools.php:1164
 msgid "Please click on the 'Save Changes' button to create a table.<br><br> If you get an error message after button click and you are not able to solve it, please contact us on our support platform and provide us this data source that you use for creating this table and copy error message as well and click Skip tutorial."
 msgstr "Za ustvarjanje tabele kliknite na gumb 'Shrani spremembe'. <br><br> Če po pritisku gumba dobite sporočilo o napaki in ga ne morete rešiti, nam pišite na naši podporni platformi in nam posredujte ta vir podatkov, ki ga uporabljate za izdelavo te tabele, in kopirajte sporočilo o napaki in kliknite Preskoči vadnico."
 
-#: source/class.wdttools.php:1065
+#: source/class.wdttools.php:1167
 msgid "The table is creating..."
 msgstr "Tabela ustvarja ..."
 
-#: source/class.wdttools.php:1066
+#: source/class.wdttools.php:1168
 msgid "Now the table is creating. Wait until you see it in the background and then click 'Continue'."
 msgstr "Zdaj tabela ustvarja. Počakajte, da ga vidite v ozadju in kliknite »Nadaljuj«."
 
-#: source/class.wdttools.php:1069
+#: source/class.wdttools.php:1171
 msgid "Nice job! You just created your first wpDataTable!"
 msgstr "Dobro opravljeno! Pravkar ste ustvarili svoj prvi wpDataTable!"
 
-#: source/class.wdttools.php:1070
+#: source/class.wdttools.php:1172
 msgid "Now you can copy the shortcode for this table, and check out how it looks on your website when you paste it to a post or page."
 msgstr "Zdaj lahko kopirate bližnjico za to tabelo in preverite, kako je videti na vašem spletnem mestu, ko jo prilepite v objavo ali stran."
 
-#: source/class.wdttools.php:1076
+#: source/class.wdttools.php:1178
 msgid ", in this tutorial we will show you how to create a chart in wpDataTables plugin."
 msgstr ", v tej vadnici vam bomo pokazali, kako ustvariti grafikon v vtičniku wpDataTables."
 
-#: source/class.wdttools.php:1079
+#: source/class.wdttools.php:1181
 msgid "Let's create a new wpDataTables Chart!"
 msgstr "Ustvarimo novo shemo wpDataTables!"
 
-#: source/class.wdttools.php:1080
+#: source/class.wdttools.php:1182
 msgid "Click on 'Create a Chart' to access the wpDataTables Chart Wizard."
 msgstr "Kliknite »Ustvari grafikon« za dostop do čarovnika za grafikone wpDataTables."
 
-#: source/class.wdttools.php:1083
+#: source/class.wdttools.php:1185
 msgid "Welcome to the Chart Wizard!"
 msgstr "Dobrodošli v Čarovniku za grafikone!"
 
-#: source/class.wdttools.php:1084
+#: source/class.wdttools.php:1186
 msgid "You are at the first step now; we will introduce you the wpDataTables Chart Wizard section by section.<br><br> Click 'Continue' button to move forward."
 msgstr "Zdaj ste na prvem koraku; vam bomo predstavili poglavje čarovnika za grafikone wpDataTables. <br><br> Za premik naprej kliknite gumb »Nadaljuj«."
 
-#: source/class.wdttools.php:1087
+#: source/class.wdttools.php:1189
 msgid "Follow the steps in the Chart Wizard"
 msgstr "Sledite korakom v čarovniku Chart"
 
-#: source/class.wdttools.php:1088
+#: source/class.wdttools.php:1190
 msgid "By following these steps, you will finish building your chart in the Chart Wizard. The current step will always be highlighted in blue.<br><br> Click 'Continue' button to move forward."
 msgstr "Če sledite tem korakom, boste dokončali gradnjo grafikona v Čarovniku za grafikone. Trenutni korak bo vedno označen z modro barvo. <br><br> Za premik naprej kliknite gumb »Nadaljuj«."
 
-#: source/class.wdttools.php:1091
+#: source/class.wdttools.php:1193
 msgid "Choose a name for your Chart"
 msgstr "Izberite ime za grafikon"
 
-#: source/class.wdttools.php:1092
+#: source/class.wdttools.php:1194
 msgid "Click 'Continue' button when you’re ready to move forward."
 msgstr "Ko ste pripravljeni za premik naprej, kliknite gumb »Nadaljuj«."
 
-#: source/class.wdttools.php:1095
+#: source/class.wdttools.php:1197
 msgid "In wpDataTables you can find several charts render engines."
 msgstr "V wpDataTables lahko najdete več grafikonov."
 
-#: source/class.wdttools.php:1096
+#: source/class.wdttools.php:1198
 msgid "Click on the dropdown, and you will see several options that you can choose from.(Google charts nad Chart.js are only available) <br><br>To continue, click on the dropdown."
 msgstr ""
 
-#: source/class.wdttools.php:1099
+#: source/class.wdttools.php:1201
 msgid "Choose chart engine."
 msgstr ""
 
-#: source/class.wdttools.php:1100
+#: source/class.wdttools.php:1202
 msgid "By clicking on chart engine options, you will choose the engine that will render your chart.<br><br> When you finish, please click 'Continue' button to move forward."
 msgstr ""
 
-#: source/class.wdttools.php:1103
+#: source/class.wdttools.php:1205
 msgid "Different charts types. "
 msgstr ""
 
-#: source/class.wdttools.php:1104
+#: source/class.wdttools.php:1206
 msgid "Here you can choose a chart type. Please, click on the chart type that you prefer.<br><br> When you finish, please click 'Continue' button to move forward."
 msgstr "Tu lahko izberete vrsto grafikona. Prosimo, kliknite želeno vrsto grafikona. <br><br> Ko končate, kliknite »Nadaljuj«, da se premaknete naprej."
 
-#: source/class.wdttools.php:1107
+#: source/class.wdttools.php:1209
 msgid "The first step is finished!"
 msgstr "Prvi korak je končan!"
 
-#: source/class.wdttools.php:1108
+#: source/class.wdttools.php:1210
 msgid "Let's move on. Please, click 'Next' to continue."
 msgstr "Gremo naprej. Za nadaljevanje kliknite »Naprej«."
 
-#: source/class.wdttools.php:1111
+#: source/class.wdttools.php:1213
 msgid "Now you need to choose a wpDataTable based on which we will build a chart for you"
 msgstr "Zdaj morate izbrati wpDataTable, na podlagi katerega bomo izdelali grafikon za vas"
 
-#: source/class.wdttools.php:1112
+#: source/class.wdttools.php:1214
 msgid "Click on the dropdown, and all your tables will be listed. The columns of the table that you choose will be used for creating the chart.<br><br>If you didn't create a wpDataTable yet, then please click on the 'Skip Tutorial' button and create wpDataTable that would contain the data to visualize first."
 msgstr "Kliknite spustni meni in vse vaše tabele bodo navedene. Stolpci izbrane tabele bodo uporabljeni za ustvarjanje grafikona. <br><br> Če še niste ustvarili wpDataTable, kliknite gumb 'Skip Tutorial' in ustvarite wpDataTable, ki bi vseboval podatke, ki jih želite najprej vizualizirati."
 
-#: source/class.wdttools.php:1115
+#: source/class.wdttools.php:1217
 msgid "Pick your wpDataTable"
 msgstr "Izberite svoj wpDataTable"
 
-#: source/class.wdttools.php:1116
+#: source/class.wdttools.php:1218
 msgid "Pick a wpDataTable from which you want to render a chart and when you finish, please click 'Continue' to move on."
 msgstr "Izberite wpDataTable, iz katerega želite upodobiti grafikon, in ko končate, za nadaljevanje kliknite »Nadaljuj«."
 
-#: source/class.wdttools.php:1119
+#: source/class.wdttools.php:1221
 msgid "The second step is finished!"
 msgstr "Drugi korak je končan!"
 
-#: source/class.wdttools.php:1120
+#: source/class.wdttools.php:1222
 msgid "Let's see what is coming up next. <br><br> Please, click 'Next' to continue."
 msgstr "Poglejmo, kaj sledi. <br><br> Za nadaljevanje kliknite »Naprej«."
 
-#: source/class.wdttools.php:1123
+#: source/class.wdttools.php:1225
 msgid "Just a heads up!"
 msgstr "Samo glave navzgor!"
 
-#: source/class.wdttools.php:1124
+#: source/class.wdttools.php:1226
 msgid "Here you will choose from which columns you will create a chart.<br><br> Please click 'Continue' button to move forward."
 msgstr "Tu boste izbrali, iz katerih stolpcev boste ustvarili grafikon. <br><br> Za premik naprej kliknite gumb 'Nadaljuj'."
 
-#: source/class.wdttools.php:1127
+#: source/class.wdttools.php:1229
 msgid "Meet the wpDataTable Column Blocks"
 msgstr "Spoznajte stolpne bloke wpDataTable"
 
-#: source/class.wdttools.php:1128
+#: source/class.wdttools.php:1230
 msgid "Here you will choose columns you want to use in the chart. Drag and drop it, or click on the arrow to move the desired column to the 'Columns used in the chart' section.<br><br> When you finish please, click 'Continue.'"
 msgstr ""
 
-#: source/class.wdttools.php:1131
+#: source/class.wdttools.php:1233
 msgid "Well done!"
 msgstr "Dobro opravljeno!"
 
-#: source/class.wdttools.php:1132
+#: source/class.wdttools.php:1234
 msgid "Just two more steps to go. Please click 'Next' to continue."
 msgstr "Samo še dva koraka. Za nadaljevanje kliknite »Naprej«."
 
-#: source/class.wdttools.php:1135
+#: source/class.wdttools.php:1237
 msgid "Chart settings and chart preview."
 msgstr "Nastavitve grafikona in predogled grafikona."
 
-#: source/class.wdttools.php:1136
+#: source/class.wdttools.php:1238
 msgid "Here you can adjust chart settings, different parameters are grouped in section; adjusting the parameters will be reflected in the preview of your chart in real-time on the right-hand side.<br><br> Please click 'Continue' button to move forward."
 msgstr "Tu lahko prilagodite nastavitve grafikona, v razdelku so razvrščeni različni parametri; prilagoditev parametrov se bo odražala v predogledu grafikona v realnem času na desni strani. <br><br> Za premik naprej kliknite gumb 'Nadaljuj'."
 
-#: source/class.wdttools.php:1139
+#: source/class.wdttools.php:1241
 msgid "In this sidebar, you can find the chart settings section."
 msgstr "Na tej stranski vrstici najdete razdelek z nastavitvami grafikona."
 
-#: source/class.wdttools.php:1140
+#: source/class.wdttools.php:1242
 msgid "By clicking on each section, you can set your desired parameters per section.<br><br> Please click 'Continue' button to move on."
 msgstr "S klikom na posamezen razdelek lahko nastavite želene parametre na odsek. <br><br> Za nadaljevanje kliknite gumb 'Nadaljuj'."
 
-#: source/class.wdttools.php:1143
+#: source/class.wdttools.php:1245
 msgid "Here are the available chart options"
 msgstr "Tu so na voljo možnosti grafikona"
 
-#: source/class.wdttools.php:1144
+#: source/class.wdttools.php:1246
 msgid "Set different chart options for the chosen section to get your desired chart look.<br><br> Please click 'Continue' button to move on."
 msgstr "Nastavite različne možnosti grafikona za izbrani razdelek, da dobite želeni videz grafikona. <br><br> Za nadaljevanje kliknite gumb 'Nadaljuj'."
 
-#: source/class.wdttools.php:1147
+#: source/class.wdttools.php:1249
 msgid "How your chart will look like on the page of your website"
 msgstr "Kako bo izgledal vaš grafikon na strani vašega spletnega mesta"
 
-#: source/class.wdttools.php:1148
+#: source/class.wdttools.php:1250
 msgid "Here you can see a preview of your chart based on the settings you have chosen.<br><br> Please click 'Continue' button to move on."
 msgstr "Tu lahko vidite predogled grafikona glede na izbrane nastavitve. <br><br> Za nadaljevanje kliknite gumb 'Nadaljuj'."
 
-#: source/class.wdttools.php:1151
+#: source/class.wdttools.php:1253
 msgid "You can save your chart now"
 msgstr "Zdaj lahko shranite svoj grafikon"
 
-#: source/class.wdttools.php:1152
+#: source/class.wdttools.php:1254
 msgid "If you are satisfied with your chart appearance, click on the 'Save chart' button and all your settings for this chart will be saved in the database."
 msgstr "Če ste zadovoljni z izgledom grafikona, kliknite gumb 'Shrani grafikon' in vse vaše nastavitve tega grafikona bodo shranjene v bazi podatkov."
 
-#: source/class.wdttools.php:1155
+#: source/class.wdttools.php:1257
 msgid "Congrats! Your first chart is ready!"
 msgstr "Čestitke! Vaš prvi grafikon je pripravljen!"
 
-#: source/class.wdttools.php:1156
+#: source/class.wdttools.php:1258
 msgid "Now you can copy the shortcode for this chart and paste it in any WP post or page. <br><br>You may now finish this tutorial. "
 msgstr "Zdaj lahko kopirate kratko kodo tega grafikona in jo prilepite v katero koli objavo ali stran WP. <br><br> Zdaj lahko končate to vadnico."
 
@@ -2451,45 +2451,45 @@ msgstr "Samo en stolpec je lahko vrste String"
 msgid "You are mixing data types (several date axes and several number)"
 msgstr "Mešate podatkovne vrste (več datumskih osi in več številk)"
 
-#: source/class.wpdatatable.php:1710
+#: source/class.wpdatatable.php:1709
 msgid "You are trying to load a table of an unknown type. Probably you did not activate the addon which is required to use this table type."
 msgstr "Poskušate naložiti tabelo neznanega tipa. Verjetno niste aktivirali dodatka, ki je potreben za uporabo te vrste tabel."
 
-#: source/class.wpdatatable.php:1801
+#: source/class.wpdatatable.php:1800
 #, fuzzy
 msgid "Excel file not found!"
 msgstr "Excelova datoteka"
 
-#: source/class.wpdatatable.php:1888
+#: source/class.wpdatatable.php:1879
 msgid "There is no data in your source file. Please check your source file and try again."
 msgstr ""
 
 #: backend/src/Services/Tabella/AppliedChangeSummary.php:297
-#: source/class.wpdatatable.php:2809
+#: source/class.wpdatatable.php:2896
 #: templates/admin/table-settings/table_settings_block.inc.php:1415
 msgid "Print"
 msgstr "Tiskaj"
 
-#: source/class.wpdatatable.php:2811
+#: source/class.wpdatatable.php:2898
 msgid "Export"
 msgstr "Izvozi"
 
-#: source/class.wpdatatable.php:2814
+#: source/class.wpdatatable.php:2901
 #: templates/admin/table-settings/columns_list_modal.inc.php:12
 msgid "Columns"
 msgstr "Stolpci"
 
-#: source/class.wpdatatable.php:2889
-#: source/class.wpdatatable.php:2977
+#: source/class.wpdatatable.php:2976
+#: source/class.wpdatatable.php:3064
 #: templates/admin/table-settings/table_settings_block.inc.php:1419
 msgid "PDF"
 msgstr "PDF"
 
-#: source/class.wpdatatable.php:2990
+#: source/class.wpdatatable.php:3077
 msgid "Search table"
 msgstr "Tabela iskanja"
 
-#: source/class.wpdatatable.php:2991
+#: source/class.wpdatatable.php:3078
 msgid "Showing _MENU_ Entries"
 msgstr "Prikazovanje vnosov _MENU_"
 
@@ -2504,7 +2504,7 @@ msgid "NEW"
 msgstr "NOVO"
 
 #: templates/admin/addons/addons.inc.php:56
-#: templates/admin/dashboard/dashboard.inc.php:696
+#: templates/admin/dashboard/dashboard.inc.php:697
 msgid "Forminator Forms integration for wpDataTables"
 msgstr ""
 
@@ -2513,7 +2513,7 @@ msgid "A powerful tool that adds “Forminator Form” as a new table type in wp
 msgstr ""
 
 #: templates/admin/addons/addons.inc.php:64
-#: templates/admin/dashboard/dashboard.inc.php:884
+#: templates/admin/dashboard/dashboard.inc.php:885
 msgid "Free Download"
 msgstr ""
 
@@ -2528,7 +2528,7 @@ msgid "Learn more"
 msgstr "Preberi več"
 
 #: templates/admin/addons/addons.inc.php:81
-#: templates/admin/dashboard/dashboard.inc.php:716
+#: templates/admin/dashboard/dashboard.inc.php:717
 #: templates/admin/system-info/system_info.inc.php:272
 #: templates/admin/system-info/system_info.inc.php:293
 #: templates/admin/system-info/system_info.inc.php:311
@@ -2538,7 +2538,7 @@ msgid "Installed"
 msgstr "Nameščeno"
 
 #: templates/admin/addons/addons.inc.php:96
-#: templates/admin/dashboard/dashboard.inc.php:733
+#: templates/admin/dashboard/dashboard.inc.php:734
 msgid "Master Detail Tables for wpDataTables"
 msgstr "Glavne podrobne tabele za wpDataTables"
 
@@ -2547,7 +2547,7 @@ msgid "A wpDataTables addon which allows showing additional details for a specif
 msgstr "Dodatek wpDataTables, ki omogoča prikazovanje dodatnih podrobnosti za določeno vrstico v pojavnem oknu ali na ločeni strani ali objavi. Priročno, kadar bi želeli ohraniti manj stolpcev v tabeli, hkrati pa uporabniku omogočiti dostop do vseh podrobnosti o določenih vnosih."
 
 #: templates/admin/addons/addons.inc.php:123
-#: templates/admin/dashboard/dashboard.inc.php:760
+#: templates/admin/dashboard/dashboard.inc.php:761
 msgid "Powerful Filters for wpDataTables"
 msgstr "Zmogljivi filtri za wpDataTables"
 
@@ -2556,32 +2556,32 @@ msgid "An add-on for wpDataTables that provides powerful filtering features: cas
 msgstr "Dodatek za wpDataTables, ki omogoča zmogljive funkcije filtriranja: kaskadno filtriranje, uporabo filtrov na kliku gumba, prikazovanje filtra samo brez tabele, preden uporabnik določi iskalne vrednosti."
 
 #: templates/admin/addons/addons.inc.php:150
-#: templates/admin/dashboard/dashboard.inc.php:786
+#: templates/admin/dashboard/dashboard.inc.php:787
 msgid "Report Builder"
 msgstr "Graditelj poročil"
 
 #: templates/admin/addons/addons.inc.php:153
-#: templates/admin/dashboard/dashboard.inc.php:790
+#: templates/admin/dashboard/dashboard.inc.php:791
 msgid "A unique tool that allows you to generate almost any Word DOCX and Excel XLSX documents filled in with actual data from your database."
 msgstr "Edinstveno orodje, ki vam omogoča ustvarjanje skoraj vseh dokumentov Word DOCX in Excel XLSX, napolnjenih z dejanskimi podatki iz vaše baze podatkov."
 
 #: templates/admin/addons/addons.inc.php:174
-#: templates/admin/dashboard/dashboard.inc.php:813
+#: templates/admin/dashboard/dashboard.inc.php:814
 msgid "Formidable Forms integration for wpDataTables"
 msgstr "Zapletena oblika integracije za wpDataTables"
 
 #: templates/admin/addons/addons.inc.php:177
-#: templates/admin/dashboard/dashboard.inc.php:817
+#: templates/admin/dashboard/dashboard.inc.php:818
 msgid "Tool that adds \"Formidable Form\" as a new table type and allows you to create wpDataTables from Formidable Forms entries data."
 msgstr "Orodje, ki doda novo obliko tabele \"Formidable Form\" in vam omogoča ustvarjanje wpDataTables iz podatkov vnosov v Formidable Forms."
 
 #: templates/admin/addons/addons.inc.php:196
-#: templates/admin/dashboard/dashboard.inc.php:839
+#: templates/admin/dashboard/dashboard.inc.php:840
 msgid "Gravity Forms integration for wpDataTables"
 msgstr "Gravity Forms integracija za wpDataTables"
 
 #: templates/admin/addons/addons.inc.php:199
-#: templates/admin/dashboard/dashboard.inc.php:843
+#: templates/admin/dashboard/dashboard.inc.php:844
 msgid "Tool that adds \"Gravity Form\" as a new table type and allows you to create wpDataTables from Gravity Forms entries data."
 msgstr "Orodje, ki doda novo obliko tabele \"Gravity Form\" in vam omogoča ustvarjanje wpDataTables iz podatkov vnosa Gravity Forms."
 
@@ -4117,213 +4117,213 @@ msgstr "Trenutno uporabljate"
 msgid "Version "
 msgstr "Različica"
 
-#: templates/admin/dashboard/dashboard.inc.php:458
+#: templates/admin/dashboard/dashboard.inc.php:459
 msgid "Go Premium!"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:464
+#: templates/admin/dashboard/dashboard.inc.php:465
 msgid "View Comparison"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:472
+#: templates/admin/dashboard/dashboard.inc.php:473
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:50
 msgid "Get the most out of wpDataTables by upgrading to Premium and unlocking all of the powerful features."
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:482
+#: templates/admin/dashboard/dashboard.inc.php:483
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:2154
 msgid "Custom Fields Integration for WP Posts Builder"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:485
+#: templates/admin/dashboard/dashboard.inc.php:486
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:2180
 msgid "Custom Fields Integration for WooCommerce"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:488
+#: templates/admin/dashboard/dashboard.inc.php:489
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:2128
 #, fuzzy
 msgid "WooCommerce Integration"
 msgstr "Integer"
 
-#: templates/admin/dashboard/dashboard.inc.php:491
+#: templates/admin/dashboard/dashboard.inc.php:492
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:2102
 #, fuzzy
 msgid "WP Post Builder"
 msgstr "Graditelj poročil"
 
-#: templates/admin/dashboard/dashboard.inc.php:494
+#: templates/admin/dashboard/dashboard.inc.php:495
 #, fuzzy
 msgid "Fixed headers"
 msgstr "Prikazana glava"
 
 #: backend/src/Services/Tabella/AppliedChangeSummary.php:370
-#: templates/admin/dashboard/dashboard.inc.php:497
+#: templates/admin/dashboard/dashboard.inc.php:498
 #, fuzzy
 msgid "Fixed columns"
 msgstr "Dodaj stolpec"
 
-#: templates/admin/dashboard/dashboard.inc.php:500
+#: templates/admin/dashboard/dashboard.inc.php:501
 #: templates/admin/table-settings/column_settings_panel.inc.php:68
 #, fuzzy
 msgid "Transform value"
 msgstr "Če je vrednost celice"
 
-#: templates/admin/dashboard/dashboard.inc.php:503
+#: templates/admin/dashboard/dashboard.inc.php:504
 #, fuzzy
 msgid "Highcharts Stock"
 msgstr "Highcharts"
 
-#: templates/admin/dashboard/dashboard.inc.php:506
+#: templates/admin/dashboard/dashboard.inc.php:507
 msgid "Folders/Categories for tables"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:509
+#: templates/admin/dashboard/dashboard.inc.php:510
 msgid "Folders/Categories for charts"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:512
+#: templates/admin/dashboard/dashboard.inc.php:513
 #, fuzzy
 msgid "GeoCharts"
 msgstr "Grafikoni"
 
-#: templates/admin/dashboard/dashboard.inc.php:515
+#: templates/admin/dashboard/dashboard.inc.php:516
 msgid "Hidden (dynamic) columns"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:518
+#: templates/admin/dashboard/dashboard.inc.php:519
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:2538
 #, fuzzy
 msgid "Index column"
 msgstr "Nastavite barvo stolpca"
 
-#: templates/admin/dashboard/dashboard.inc.php:521
+#: templates/admin/dashboard/dashboard.inc.php:522
 msgid "Create a table manually"
 msgstr "Ročno ustvarite tabelo"
 
-#: templates/admin/dashboard/dashboard.inc.php:524
+#: templates/admin/dashboard/dashboard.inc.php:525
 #, fuzzy
 msgid "Update manual tables"
 msgstr "Skrij se v tabletah"
 
-#: templates/admin/dashboard/dashboard.inc.php:527
+#: templates/admin/dashboard/dashboard.inc.php:528
 msgid "Creating tables from Google Spreadsheet"
 msgstr "Ustvarjanje tabel iz Google Spreadsheet-a"
 
-#: templates/admin/dashboard/dashboard.inc.php:530
+#: templates/admin/dashboard/dashboard.inc.php:531
 msgid "Creating tables via Google Sheet API"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:533
+#: templates/admin/dashboard/dashboard.inc.php:534
 msgid "Creating tables from Private Google Spreadsheet"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:536
+#: templates/admin/dashboard/dashboard.inc.php:537
 msgid "Creating MySQL-based tables from database"
 msgstr "Ustvarjanje tabel, ki temeljijo na MySQL, iz baze podatkov"
 
-#: templates/admin/dashboard/dashboard.inc.php:539
+#: templates/admin/dashboard/dashboard.inc.php:540
 msgid "Creating MySQL-based tables from Wordpress post types"
 msgstr "Ustvarjanje tabel, ki temeljijo na MySQL, iz vrst objav Wordpress"
 
-#: templates/admin/dashboard/dashboard.inc.php:542
+#: templates/admin/dashboard/dashboard.inc.php:543
 msgid "Creating tables where users can see and edit own data"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:545
+#: templates/admin/dashboard/dashboard.inc.php:546
 msgid "Creating table relations (Foreign key)"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:548
+#: templates/admin/dashboard/dashboard.inc.php:549
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:1790
 msgid "Advanced filtering"
 msgstr "Napredno filtriranje"
 
-#: templates/admin/dashboard/dashboard.inc.php:551
+#: templates/admin/dashboard/dashboard.inc.php:552
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:1816
 msgid "Pre-filtering tables through URL"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:554
+#: templates/admin/dashboard/dashboard.inc.php:555
 msgid "Table Customization"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:557
+#: templates/admin/dashboard/dashboard.inc.php:558
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:1764
 #: templates/admin/table-settings/table_settings_block.inc.php:216
 msgid "Server-side processing"
 msgstr "Obdelava na strani strežnika"
 
-#: templates/admin/dashboard/dashboard.inc.php:560
+#: templates/admin/dashboard/dashboard.inc.php:561
 msgid "Multiple databases support (MySQL,MS SQL and PostgreSQL)"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:563
+#: templates/admin/dashboard/dashboard.inc.php:564
 msgid "Front-end table editing"
 msgstr "Urejanje mize v sprednjem delu"
 
-#: templates/admin/dashboard/dashboard.inc.php:566
+#: templates/admin/dashboard/dashboard.inc.php:567
 msgid "Excel-like editing"
 msgstr "Urejanje v Excelu"
 
-#: templates/admin/dashboard/dashboard.inc.php:569
+#: templates/admin/dashboard/dashboard.inc.php:570
 msgid "Creating charts with ApexCharts"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:572
+#: templates/admin/dashboard/dashboard.inc.php:573
 msgid "Creating charts with Highcharts"
 msgstr "Ustvarjanje grafikonov z Highchartsi"
 
-#: templates/admin/dashboard/dashboard.inc.php:575
+#: templates/admin/dashboard/dashboard.inc.php:576
 msgid "Export Highcharts data to CSV and XLS files"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:578
+#: templates/admin/dashboard/dashboard.inc.php:579
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:2748
 msgid "Follow table filtering in charts"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:581
+#: templates/admin/dashboard/dashboard.inc.php:582
 #: templates/admin/table-settings/column_settings_panel.inc.php:62
 msgid "Conditional formatting"
 msgstr "Pogojno oblikovanje"
 
-#: templates/admin/dashboard/dashboard.inc.php:584
+#: templates/admin/dashboard/dashboard.inc.php:585
 msgid "Calculating Tools"
 msgstr "Orodja za izračun"
 
-#: templates/admin/dashboard/dashboard.inc.php:587
+#: templates/admin/dashboard/dashboard.inc.php:588
 msgid "Formula columns"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:590
+#: templates/admin/dashboard/dashboard.inc.php:591
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:1946
 #, fuzzy
 msgid "Rotate column headers"
 msgstr "Glava stolpca"
 
-#: templates/admin/dashboard/dashboard.inc.php:593
+#: templates/admin/dashboard/dashboard.inc.php:594
 #: templates/admin/table-settings/table_settings_block.inc.php:89
 msgid "Placeholders"
 msgstr "Imetniki mest"
 
-#: templates/admin/dashboard/dashboard.inc.php:596
+#: templates/admin/dashboard/dashboard.inc.php:597
 msgid "Premium support"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:600
+#: templates/admin/dashboard/dashboard.inc.php:601
 msgid "Get Premium Today"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:607
+#: templates/admin/dashboard/dashboard.inc.php:608
 msgid "News Blog"
 msgstr "Blog novic"
 
-#: templates/admin/dashboard/dashboard.inc.php:612
+#: templates/admin/dashboard/dashboard.inc.php:613
 msgid "Checkout useful articles from wpdatatables.com"
 msgstr "Oglejte si uporabne članke s spletnega mesta wpdatatables.com"
 
-#: templates/admin/dashboard/dashboard.inc.php:659
+#: templates/admin/dashboard/dashboard.inc.php:660
 msgid ""
 "Never miss notifications about new cool features, promotions,\n"
 "                                    giveaways or freebies – subscribe to our newsletter! Join 3000+ subscribers. We send\n"
@@ -4333,66 +4333,66 @@ msgstr ""
 "                                    darila ali zastonj - naročite se na naše novice! Pridružite se več kot 3000 naročnikom. Pošljemo\n"
 "                                    približno 1 sporočilo na mesec in nikoli neželeno!"
 
-#: templates/admin/dashboard/dashboard.inc.php:675
+#: templates/admin/dashboard/dashboard.inc.php:676
 msgid "wpDataTables Addons"
 msgstr "wpDataTables Addons"
 
-#: templates/admin/dashboard/dashboard.inc.php:676
+#: templates/admin/dashboard/dashboard.inc.php:677
 msgid "Premium "
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:679
+#: templates/admin/dashboard/dashboard.inc.php:680
 msgid "While wpDataTables itself provides quite a large amount of features and unlimited customisation, flexibility, you can achieve even more with our premium addons."
 msgstr "Čeprav sam wpDataTables ponuja precej veliko funkcij in neomejeno prilagajanje, prilagodljivost, lahko z našimi premium dodatki dosežete še več."
 
-#: templates/admin/dashboard/dashboard.inc.php:681
+#: templates/admin/dashboard/dashboard.inc.php:682
 msgid "(except Forminator Forms integration which is free and can be used with Lite version as well, all others requires wpDataTables Premium version)"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:689
+#: templates/admin/dashboard/dashboard.inc.php:690
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:76
 msgid "Free"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:700
+#: templates/admin/dashboard/dashboard.inc.php:701
 msgid "Tool that adds \"Forminator Form\" as a new table type and allows you to create wpDataTables from Forminator Forms submissions."
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:707
-#: templates/admin/dashboard/dashboard.inc.php:743
-#: templates/admin/dashboard/dashboard.inc.php:770
-#: templates/admin/dashboard/dashboard.inc.php:796
-#: templates/admin/dashboard/dashboard.inc.php:823
-#: templates/admin/dashboard/dashboard.inc.php:849
-#: templates/admin/dashboard/dashboard.inc.php:888
+#: templates/admin/dashboard/dashboard.inc.php:708
+#: templates/admin/dashboard/dashboard.inc.php:744
+#: templates/admin/dashboard/dashboard.inc.php:771
+#: templates/admin/dashboard/dashboard.inc.php:797
+#: templates/admin/dashboard/dashboard.inc.php:824
+#: templates/admin/dashboard/dashboard.inc.php:850
+#: templates/admin/dashboard/dashboard.inc.php:889
 msgid "Learn More"
 msgstr "Preberi več"
 
-#: templates/admin/dashboard/dashboard.inc.php:737
+#: templates/admin/dashboard/dashboard.inc.php:738
 msgid "A wpDataTables addon which allows showing additional details for a specific row in a popup or a separate page or post."
 msgstr "Dodatek wpDataTables, ki omogoča prikazovanje dodatnih podrobnosti za določeno vrstico v pojavnem oknu ali na ločeni strani ali objavi."
 
-#: templates/admin/dashboard/dashboard.inc.php:764
+#: templates/admin/dashboard/dashboard.inc.php:765
 msgid "An add-on for wpDataTables that provides powerful filtering features: cascade filtering, applying filters on button click, hide table before filtering."
 msgstr "Dodatek za wpDataTables, ki omogoča zmogljive funkcije filtriranja: kaskadno filtriranje, nanašanje filtrov na klik gumba, skrivanje tabele pred filtriranjem."
 
-#: templates/admin/dashboard/dashboard.inc.php:861
-#: templates/admin/dashboard/dashboard.inc.php:868
+#: templates/admin/dashboard/dashboard.inc.php:862
+#: templates/admin/dashboard/dashboard.inc.php:869
 #, fuzzy
 msgid "Need a free booking plugin?"
 msgstr "Potrebujete vtičnik za rezervacije?"
 
-#: templates/admin/dashboard/dashboard.inc.php:875
+#: templates/admin/dashboard/dashboard.inc.php:876
 msgid "Appointments and Events WordPress Booking Plugin"
 msgstr "Sestanki in dogodki WordPress Vtičnik za rezervacijo"
 
-#: templates/admin/dashboard/dashboard.inc.php:878
+#: templates/admin/dashboard/dashboard.inc.php:879
 #, fuzzy,php-format
 msgid "Amelia Lite is a free appointment and event WordPress booking plugin that allows to set up a fully-featured automated booking system on your WordPress website and is a handy tool for small businesses and individuals that depend on stable appointment booking processes and for premium %s businesses from healthcare, beauty, sports, automotive, educational, creative, HR and other industries use Amelia to flawlessly manage %s appointments and events worldwide each month."
 msgstr "Amelia je preprost, a močan avtomatiziran strokovnjak za rezervacije, ki deluje 24 ur na dan in tako zagotavlja, da lahko vaše stranke rezervirajo sestanke ali dogodke in plačajo prek spleta tudi med spanjem! 15.000+ podjetij iz zdravstvene, lepotne, športne, avtomobilske, izobraževalne, kreativne, kadrovske in druge industrije uporablja Amelijo za brezhibno upravljanje 160.000+ sestankov in dogodkov po vsem svetu vsak mesec."
 
 #: templates/admin/dashboard/dashboard.inc.php:49
-#: templates/admin/dashboard/dashboard.inc.php:907
+#: templates/admin/dashboard/dashboard.inc.php:908
 #: templates/admin/getting-started/getting_started.inc.php:194
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:3146
 #: templates/admin/support/support.inc.php:47
@@ -4579,8 +4579,8 @@ msgstr "Omejeno"
 msgid "Response time is slow and can be up to 3 business days."
 msgstr "Odzivni čas je počasen in lahko traja do 3 delovne dni."
 
-#: templates/admin/dashboard/dashboard.inc.php:476
-#: templates/admin/dashboard/dashboard.inc.php:479
+#: templates/admin/dashboard/dashboard.inc.php:477
+#: templates/admin/dashboard/dashboard.inc.php:480
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:1527
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:1554
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:1581
@@ -8445,7 +8445,7 @@ msgstr ""
 msgid "MCP integration is unavailable because required components are missing: %s. Try reinstalling or updating wpDataTables."
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:476
+#: templates/admin/dashboard/dashboard.inc.php:477
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:1580
 msgid "Public REST API"
 msgstr ""
@@ -8470,7 +8470,7 @@ msgstr ""
 msgid "AI chart suggestions"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:479
+#: templates/admin/dashboard/dashboard.inc.php:480
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:1607
 msgid "Webhooks"
 msgstr ""
@@ -9059,32 +9059,32 @@ msgstr ""
 msgid "You cannot access the source table."
 msgstr ""
 
-#: source/class.wdttools.php:201
-#: source/class.wdttools.php:205
-#: source/class.wdttools.php:215
-#: source/class.wdttools.php:250
+#: source/class.wdttools.php:207
+#: source/class.wdttools.php:211
+#: source/class.wdttools.php:221
+#: source/class.wdttools.php:256
 msgid "Remote sources must be public HTTP(S) URLs."
 msgstr ""
 
-#: source/class.wdttools.php:210
-#: source/class.wdttools.php:220
-#: source/class.wdttools.php:225
+#: source/class.wdttools.php:216
+#: source/class.wdttools.php:226
+#: source/class.wdttools.php:231
 msgid "Remote sources must not target internal or local addresses."
 msgstr ""
 
-#: source/class.wdttools.php:256
+#: source/class.wdttools.php:262
 msgid "Remote sources require the cURL transport."
 msgstr ""
 
-#: source/class.wdttools.php:296
 #: source/class.wdttools.php:302
-#: source/class.wdttools.php:307
-#: source/class.wdttools.php:317
+#: source/class.wdttools.php:308
+#: source/class.wdttools.php:313
 #: source/class.wdttools.php:323
+#: source/class.wdttools.php:329
 msgid "The file must be a Media Library file inside the uploads directory."
 msgstr ""
 
-#: source/class.wdttools.php:427
+#: source/class.wdttools.php:435
 msgid "Remote source redirected too many times."
 msgstr ""
 
@@ -9305,10 +9305,12 @@ msgid "Review chart creation"
 msgstr ""
 
 #: backend/src/Plugin/TabellaHooks.php:143
+#: backend/src/Services/Tabella/ConversationService.php:140
 msgid "Create reviewed chart and data source"
 msgstr ""
 
 #: backend/src/Plugin/TabellaHooks.php:144
+#: backend/src/Services/Tabella/ConversationService.php:140
 msgid "Create reviewed chart"
 msgstr ""
 
@@ -9929,7 +9931,7 @@ msgid "That editor snapshot is too large."
 msgstr ""
 
 #: backend/src/Routes/Tabella/Setup.php:43
-#: backend/src/Routes/Tabella/Setup.php:131
+#: backend/src/Routes/Tabella/Setup.php:133
 msgid "That change is not available with Tabella AI in this edition. Nothing was changed."
 msgstr ""
 
@@ -9939,7 +9941,7 @@ msgid "Invalid row review."
 msgstr ""
 
 #: backend/src/Routes/Tabella/Setup.php:71
-#: backend/src/Routes/Tabella/Setup.php:111
+#: backend/src/Routes/Tabella/Setup.php:113
 msgid "Invalid draft revision."
 msgstr ""
 
@@ -9947,11 +9949,11 @@ msgstr ""
 msgid "Invalid model selection."
 msgstr ""
 
-#: backend/src/Routes/Tabella/Setup.php:119
+#: backend/src/Routes/Tabella/Setup.php:121
 msgid "That draft is too large."
 msgstr ""
 
-#: backend/src/Routes/Tabella/Setup.php:141
+#: backend/src/Routes/Tabella/Setup.php:143
 msgid "That request is too large."
 msgstr ""
 
@@ -10632,39 +10634,39 @@ msgstr ""
 msgid "I couldn’t read the WordPress connection status. Try again, or check Settings → Connectors."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConnectionService.php:75
+#: backend/src/Services/Tabella/ConnectionService.php:85
 msgid "I need the WordPress AI client to connect to a model. Ask your administrator to update to a supported WordPress version; your manual tools still work."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConnectionService.php:76
+#: backend/src/Services/Tabella/ConnectionService.php:86
 msgid "WordPress AI is currently disabled. Open the settings below to enable it, then come back and I’ll check again."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConnectionService.php:77
+#: backend/src/Services/Tabella/ConnectionService.php:87
 msgid "Let’s connect your provider. In WordPress Settings → Connectors, install a supported connector if needed and enter your provider’s API key. Then return here; I’ll keep your idea ready."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConnectionService.php:86
+#: backend/src/Services/Tabella/ConnectionService.php:96
 msgid "That model is no longer available. Refresh the connection status."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConnectionService.php:89
+#: backend/src/Services/Tabella/ConnectionService.php:99
 msgid "Please wait a moment before sending another test greeting."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConnectionService.php:95
+#: backend/src/Services/Tabella/ConnectionService.php:105
 msgid "The provider responded, but the structured reply was not valid. Try another text model or check its connector."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConnectionService.php:98
+#: backend/src/Services/Tabella/ConnectionService.php:108
 msgid "Hello back! Your provider answered my test greeting. We can now discuss your idea and build a plan together."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConnectionService.php:104
+#: backend/src/Services/Tabella/ConnectionService.php:114
 msgid "The provider is busy or its usage allowance needs attention. Check your provider account, then try again."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConnectionService.php:105
+#: backend/src/Services/Tabella/ConnectionService.php:115
 msgid "The test greeting did not complete. Check the provider credentials and model access in WordPress, then try again."
 msgstr ""
 
@@ -10673,7 +10675,7 @@ msgid "This plan step cannot continue yet. Review the latest draft or describe t
 msgstr ""
 
 #: backend/src/Services/Tabella/ConversationService.php:19
-#: backend/src/Services/Tabella/ConversationService.php:72
+#: backend/src/Services/Tabella/ConversationService.php:74
 msgid "Your account does not have access to Tabella AI."
 msgstr ""
 
@@ -10686,75 +10688,75 @@ msgstr ""
 msgid "Continue the next planned step for review."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:62
+#: backend/src/Services/Tabella/ConversationService.php:64
 msgid "The next step could not be prepared. Your previous result is still available; try again or describe the change in chat."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:67
+#: backend/src/Services/Tabella/ConversationService.php:69
 msgid "Your saved draft limit has been reached. Clear an older conversation or use a smaller data sample, then try again."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:90
+#: backend/src/Services/Tabella/ConversationService.php:92
 msgid "This editor item is unavailable or your permissions changed."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:102
+#: backend/src/Services/Tabella/ConversationService.php:104
 msgid "Please wait a few seconds before sending another message."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:167
+#: backend/src/Services/Tabella/ConversationService.php:169
 msgid "Please narrow this request to a few tables or charts. Nothing was changed."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:193
+#: backend/src/Services/Tabella/ConversationService.php:195
 msgid "That change is not available with Tabella AI for this account or edition. Nothing was changed."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:218
+#: backend/src/Services/Tabella/ConversationService.php:220
 msgid "Finish or discard the current draft before preparing a bulk change."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:223
+#: backend/src/Services/Tabella/ConversationService.php:225
 msgid "Finish or discard the current data review before starting another task."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:225
+#: backend/src/Services/Tabella/ConversationService.php:227
 msgid "Finish or discard the current table draft before preparing an existing-table change."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:232
+#: backend/src/Services/Tabella/ConversationService.php:234
 msgid "The source did not provide a complete dataset. Provide a source URL or file to continue."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:239
+#: backend/src/Services/Tabella/ConversationService.php:241
 msgid "Finish or discard the current draft before creating a chart."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:246
+#: backend/src/Services/Tabella/ConversationService.php:248
 msgid "Finish or discard the chart review before starting another task."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:249
+#: backend/src/Services/Tabella/ConversationService.php:251
 msgid "Start a new conversation before preparing another table. Your settings review is still available."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:250
+#: backend/src/Services/Tabella/ConversationService.php:252
 msgid "This table is already created. Open its editor to make changes, or start a new conversation for another table."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:251
+#: backend/src/Services/Tabella/ConversationService.php:253
 msgid "Check Browse Tables and start a new conversation before preparing another table. The earlier creation needs review."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:297
+#: backend/src/Services/Tabella/ConversationService.php:300
 msgid "I couldn’t get a reply from your provider. Check its connection and usage allowance, then try again. Your message is still here."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:309
+#: backend/src/Services/Tabella/ConversationService.php:312
 msgid "That conversation is too long or invalid. Start a new conversation or shorten your message."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:310
+#: backend/src/Services/Tabella/ConversationService.php:313
 msgid "The provider returned an incomplete reply. Please try again."
 msgstr ""
 
@@ -10762,23 +10764,53 @@ msgstr ""
 msgid "A count of posts is prepared together with its chart. Ask for the chart you want, for example posts per category as a column chart."
 msgstr ""
 
-#: backend/src/Services/Tabella/DraftService.php:227
+#: backend/src/Services/Tabella/DraftService.php:235
 msgid "Your draft changed in another window. Reload to review the latest version."
 msgstr ""
 
-#: backend/src/Services/Tabella/DraftService.php:228
+#: backend/src/Services/Tabella/DraftService.php:236
 msgid "This kind of table cannot be created with Tabella AI in this edition. Nothing was changed."
 msgstr ""
 
-#: backend/src/Services/Tabella/DraftService.php:229
+#: backend/src/Services/Tabella/DraftService.php:237
 msgid "Use a title, 1–12 text or numeric columns and up to 20 short rows. Please revise the sample."
 msgstr ""
 
-#: backend/src/Services/Tabella/DraftService.php:277
+#. translators: %d: column number
+#: backend/src/Services/Tabella/DraftService.php:128
+#, php-format
+msgid "Column %d needs its own name of up to 100 characters."
+msgstr ""
+
+#. translators: 1: column name, 2: row number
+#: backend/src/Services/Tabella/DraftService.php:139
+#, php-format
+msgid "\"%1$s\" in row %2$d is longer than 250 characters."
+msgstr ""
+
+#. translators: 1: column name, 2: row number
+#: backend/src/Services/Tabella/DraftService.php:143
+#, php-format
+msgid "\"%1$s\" in row %2$d must be a whole number."
+msgstr ""
+
+#. translators: 1: column name, 2: row number
+#: backend/src/Services/Tabella/DraftService.php:145
+#, php-format
+msgid "\"%1$s\" in row %2$d must be a number with up to 2 decimal places, written with a decimal point."
+msgstr ""
+
+#. translators: 1: column name, 2: row number
+#: backend/src/Services/Tabella/DraftService.php:148
+#, php-format
+msgid "\"%1$s\" in row %2$d cannot start with =, +, - or @."
+msgstr ""
+
+#: backend/src/Services/Tabella/DraftService.php:286
 msgid "Manual table creation is not available for this account or edition."
 msgstr ""
 
-#: backend/src/Services/Tabella/DraftService.php:297
+#: backend/src/Services/Tabella/DraftService.php:306
 msgid "Creation did not finish cleanly. Check Browse Tables before trying again; a partial table may exist."
 msgstr ""
 
@@ -10894,15 +10926,15 @@ msgstr ""
 msgid "Table preview is unavailable for this account or edition."
 msgstr ""
 
-#: backend/src/Services/Tabella/EditorService.php:69
+#: backend/src/Services/Tabella/EditorService.php:78
 msgid "Search:"
 msgstr ""
 
-#: backend/src/Services/Tabella/EditorService.php:69
+#: backend/src/Services/Tabella/EditorService.php:78
 msgid "No sample rows yet. Describe your data to Tabella AI."
 msgstr ""
 
-#: backend/src/Services/Tabella/EditorService.php:73
+#: backend/src/Services/Tabella/EditorService.php:82
 msgid "The table preview could not be rendered. Your draft is safe; please try again."
 msgstr ""
 
@@ -10919,7 +10951,7 @@ msgid "This form or selection is unavailable. Check the active integration, perm
 msgstr ""
 
 #. translators: %s: current user's first name or display name.
-#: backend/src/Services/Tabella/Identity.php:27
+#: backend/src/Services/Tabella/Identity.php:29
 #, php-format
 msgid "Hi %s, I’m Tabella AI and I’m excited to meet you! I’ll help you find your next step in the world of data with wpDataTables — let’s get your AI connection ready first, for the magic to happen."
 msgstr ""
@@ -10980,58 +11012,58 @@ msgid "Found a sourced dataset. Matching it to your columns for review."
 msgstr ""
 
 #. translators: 1: rows updated, 2: rows added, 3: rows deleted
-#: backend/src/Services/Tabella/LiveAppearanceService.php:658
+#: backend/src/Services/Tabella/LiveAppearanceService.php:661
 #, php-format
 msgid "Review the sourced data below: %1$d rows updated, %2$d added, %3$d deleted. Kept rows keep their IDs; formulas and table settings stay unchanged. Nothing has been applied yet."
 msgstr ""
 
-#: backend/src/Services/Tabella/LiveAppearanceService.php:668
+#: backend/src/Services/Tabella/LiveAppearanceService.php:671
 msgid "That change points at a row that was not read first, so it was not prepared. Nothing has changed. Ask again and say which rows you mean."
 msgstr ""
 
-#: backend/src/Services/Tabella/LiveAppearanceService.php:737
+#: backend/src/Services/Tabella/LiveAppearanceService.php:740
 msgid "Nothing was changed."
 msgstr ""
 
 #. translators: 1: column label, 2: new column type
-#: backend/src/Services/Tabella/LiveAppearanceService.php:740
+#: backend/src/Services/Tabella/LiveAppearanceService.php:743
 #, php-format
 msgid "Changing “%1$s” to %2$s is not possible here: native Save converts the database column, and some current values (or the table size or connection) would not convert without loss. Change it in the column settings if you accept that. Nothing was changed."
 msgstr ""
 
 #. translators: 1: column label, 2: new column type, 3: number of rows
-#: backend/src/Services/Tabella/LiveAppearanceService.php:747
+#: backend/src/Services/Tabella/LiveAppearanceService.php:750
 #, php-format
 msgid "Save will convert the “%1$s” database column to %2$s; all %3$d current rows were checked and convert without loss."
 msgstr ""
 
-#: backend/src/Services/Tabella/LiveAppearanceService.php:785
+#: backend/src/Services/Tabella/LiveAppearanceService.php:788
 msgid "Foreign keys can only point to tables on the same connection that you can edit. Nothing was changed."
 msgstr ""
 
 #. translators: 1: column label, 2: foreign key description
-#: backend/src/Services/Tabella/LiveAppearanceService.php:789
+#: backend/src/Services/Tabella/LiveAppearanceService.php:792
 #, php-format
 msgid "Column \"%1$s\": foreign key: %2$s"
 msgstr ""
 
 #. translators: %s: column label
-#: backend/src/Services/Tabella/LiveAppearanceService.php:792
+#: backend/src/Services/Tabella/LiveAppearanceService.php:795
 #, php-format
 msgid "Column \"%s\": editor input set to not editable, as native does for foreign keys (only a select box is allowed)"
 msgstr ""
 
 #. translators: 1: column display name, 2: list of settings
-#: backend/src/Services/Tabella/LiveAppearanceService.php:824
+#: backend/src/Services/Tabella/LiveAppearanceService.php:827
 #, php-format
 msgid "The “%1$s” column settings panel has edits that are not applied yet, and applying it would overwrite: %2$s. Apply or cancel the panel first, then ask again. Nothing was changed."
 msgstr ""
 
-#: backend/src/Services/Tabella/LiveAppearanceService.php:836
+#: backend/src/Services/Tabella/LiveAppearanceService.php:839
 msgid "The editor already matches this request, so nothing was changed."
 msgstr ""
 
-#: backend/src/Services/Tabella/LiveAppearanceService.php:837
+#: backend/src/Services/Tabella/LiveAppearanceService.php:840
 msgid "Here is what I changed:"
 msgstr ""
 
@@ -11064,42 +11096,42 @@ msgid "Cleared the content, formatting, custom sizes and merged cells of the who
 msgstr ""
 
 #. translators: %s: cell name such as B2
-#: backend/src/Services/Tabella/LiveSimpleService.php:124
+#: backend/src/Services/Tabella/LiveSimpleService.php:125
 #, php-format
 msgid "Edited %s"
 msgstr ""
 
 #. translators: %s: cell names such as B2, C3
-#: backend/src/Services/Tabella/LiveSimpleService.php:126
+#: backend/src/Services/Tabella/LiveSimpleService.php:127
 #, php-format
 msgid "The replaced text in %s ran across differently formatted parts and now uses the formatting of its first part"
 msgstr ""
 
 #. translators: %d: number of edited cells
-#: backend/src/Services/Tabella/LiveSimpleService.php:128
+#: backend/src/Services/Tabella/LiveSimpleService.php:129
 #, php-format
 msgid "Edited %d cells"
 msgstr ""
 
 #. translators: %s: cell name such as B2
-#: backend/src/Services/Tabella/LiveSimpleService.php:139
+#: backend/src/Services/Tabella/LiveSimpleService.php:140
 #, php-format
 msgid "Inserted link in %s"
 msgstr ""
 
 #. translators: %s: cell name such as B2
-#: backend/src/Services/Tabella/LiveSimpleService.php:139
+#: backend/src/Services/Tabella/LiveSimpleService.php:140
 #, php-format
 msgid "Inserted star rating in %s"
 msgstr ""
 
 #. translators: %s: cell name such as B2
-#: backend/src/Services/Tabella/LiveSimpleService.php:144
+#: backend/src/Services/Tabella/LiveSimpleService.php:145
 #, php-format
 msgid "Moved the old inline colors of %s to cell formatting"
 msgstr ""
 
-#: backend/src/Services/Tabella/LiveSimpleService.php:157
+#: backend/src/Services/Tabella/LiveSimpleService.php:158
 msgid "You cannot edit this table."
 msgstr ""
 
@@ -11108,7 +11140,7 @@ msgid "The proposed checklist is invalid. Your current draft is still available.
 msgstr ""
 
 #: backend/src/Services/Tabella/ReadTools.php:68
-#: backend/src/Services/Tabella/ReadTools.php:100
+#: backend/src/Services/Tabella/ReadTools.php:110
 msgid "You do not have access to these items."
 msgstr ""
 
@@ -11117,41 +11149,41 @@ msgid "Enter a short name or description to find."
 msgstr ""
 
 #: backend/src/Services/Tabella/ReadTools.php:70
-#: backend/src/Services/Tabella/ReadTools.php:103
+#: backend/src/Services/Tabella/ReadTools.php:113
 msgid "Invalid page."
 msgstr ""
 
-#: backend/src/Services/Tabella/ReadTools.php:89
+#: backend/src/Services/Tabella/ReadTools.php:99
 msgid "Metadata matches only; table rows were not searched. If several candidates fit, ask which one to open."
 msgstr ""
 
-#: backend/src/Services/Tabella/ReadTools.php:92
-#: backend/src/Services/Tabella/ReadTools.php:93
+#: backend/src/Services/Tabella/ReadTools.php:102
+#: backend/src/Services/Tabella/ReadTools.php:103
 msgid "That operation is not available."
 msgstr ""
 
-#: backend/src/Services/Tabella/ReadTools.php:96
+#: backend/src/Services/Tabella/ReadTools.php:106
 msgid "Invalid operation input."
 msgstr ""
 
-#: backend/src/Services/Tabella/ReadTools.php:101
+#: backend/src/Services/Tabella/ReadTools.php:111
 msgid "Invalid search."
 msgstr ""
 
-#: backend/src/Services/Tabella/ReadTools.php:119
+#: backend/src/Services/Tabella/ReadTools.php:129
 msgid "This item is unavailable or you do not have permission to inspect it."
 msgstr ""
 
-#: backend/src/Services/Tabella/ReadTools.php:122
-#: backend/src/Services/Tabella/ReadTools.php:139
+#: backend/src/Services/Tabella/ReadTools.php:132
+#: backend/src/Services/Tabella/ReadTools.php:149
 msgid "Item not found."
 msgstr ""
 
-#: backend/src/Services/Tabella/ReadTools.php:134
+#: backend/src/Services/Tabella/ReadTools.php:144
 msgid "This table is linked to a form integration. Use its existing editor for source changes and its form plugin for submission changes. Tabella can inspect table metadata; do not promise form-entry editing without a supported reviewed operation. New IvyForms/Forminator tables can use Add data, select a form and fields, preview, then explicitly create a linked table."
 msgstr ""
 
-#: backend/src/Services/Tabella/ReadTools.php:152
+#: backend/src/Services/Tabella/ReadTools.php:162
 msgid "I couldn’t inspect this item. Try opening its existing editor."
 msgstr ""
 
@@ -11532,19 +11564,19 @@ msgstr ""
 msgid "Click a column to add or remove it. Drag chosen columns to reorder them."
 msgstr ""
 
-#: source/class.wdttools.php:691
+#: source/class.wdttools.php:793
 msgid "Navigate to First page"
 msgstr ""
 
-#: source/class.wdttools.php:692
+#: source/class.wdttools.php:794
 msgid "Navigate to Last page"
 msgstr ""
 
-#: source/class.wdttools.php:693
+#: source/class.wdttools.php:795
 msgid "Navigate to Next page"
 msgstr ""
 
-#: source/class.wdttools.php:694
+#: source/class.wdttools.php:796
 msgid "Navigate to Previous page"
 msgstr ""
 
@@ -11936,11 +11968,11 @@ msgstr ""
 msgid "Bug fixes"
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:61
+#: backend/src/Services/Tabella/ConversationService.php:63
 msgid "Your provider is busy or the usage allowance on its account has run out. Check your credit and limits with the provider, then try again. Your previous result is still available."
 msgstr ""
 
-#: backend/src/Services/Tabella/ConversationService.php:296
+#: backend/src/Services/Tabella/ConversationService.php:299
 msgid "Your provider is busy or the usage allowance on its account has run out. Check your credit and limits with the provider, then try again. Your message is still here."
 msgstr ""
 
@@ -11948,7 +11980,7 @@ msgstr ""
 msgid "Tabella AI could not prepare this adjustment. Try again; if it keeps failing, check your provider connection."
 msgstr ""
 
-#: backend/src/Services/Tabella/LiveSimpleService.php:216
+#: backend/src/Services/Tabella/LiveSimpleService.php:219
 msgid "Your provider is busy or the usage allowance on its account has run out. Check your credit and limits with the provider, then try again."
 msgstr ""
 
@@ -12065,7 +12097,7 @@ msgstr ""
 msgid "Show Tabella AI"
 msgstr ""
 
-#: templates/admin/dashboard/dashboard.inc.php:899
+#: templates/admin/dashboard/dashboard.inc.php:900
 #: templates/admin/getting-started/getting_started.inc.php:186
 #: templates/admin/lite-vs-premium/lite_vs_premium.inc.php:3134
 #: templates/admin/support/support.inc.php:80
@@ -12084,4 +12116,10 @@ msgstr ""
 
 #: templates/admin/welcome_page/welcome_page.inc.php:191
 msgid "Create WooCommerce product table"
+msgstr ""
+
+#. translators: %s: spreadsheet format, e.g. XLSX
+#: source/class.wpdatatable.php:2089
+#, php-format
+msgid "File from provided URL is not a valid %s file."
 msgstr ""

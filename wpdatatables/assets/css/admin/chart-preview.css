@@ -81,3 +81,5 @@ body.wpdt-c .wdt-editor-refresh .wdt-chart-wizard-chart-selecter-block .wdt-char
 @media(prefers-reduced-motion:reduce){body.wpdt-c .wdt-editor-refresh .wdt-chart-wizard-chart-selecter-block .card {transition:none;transform:none!important;}}
 /* Documentation stays left; Previous / Next / Save sit together on the right */
 body.wpdt-c .wdt-editor-refresh .wdt-chart-navigation .btn.wdt-documentation {margin-right:auto!important;}
+/* The shared documentation button resets its margin on hover; without this Next jumps next to it. */
+body.wpdt-c .wdt-datatables-admin-wrap.wdt-browse-refresh.wdt-editor-refresh .wdt-chart-navigation .wdt-documentation.btn:is(:hover,:focus,:active) {margin-right:auto!important;}

@@ -615,6 +615,12 @@ html.wdt-preview-document body.wpdt-c .wdt-browse-refresh .wdt-header-tools butt
     font: 500 12px/1.4 Geist, Inter, sans-serif;
     cursor: pointer;
 }
+/* The link variant (Browse pages) keeps its own colours but takes the height of the neighbouring pills. */
+html.wdt-preview-document body.wpdt-c .wdt-datatables-admin-wrap.wdt-browse-refresh .wdt-header-tools a.wdt-documentation.btn,
+html.wdt-preview-document body.wpdt-c .wdt-datatables-admin-wrap.wdt-browse-refresh .wdt-header-tools a.wdt-documentation.btn:is(:hover, :focus, :active) {
+    min-height: 36px;
+    padding: 8px 14px !important;
+}
 html.wdt-preview-document body.wpdt-c .wdt-browse-refresh .wdt-header-tools button.wdt-documentation:hover {
     border-color: var(--wdt-color-action);
     color: var(--wdt-color-action);

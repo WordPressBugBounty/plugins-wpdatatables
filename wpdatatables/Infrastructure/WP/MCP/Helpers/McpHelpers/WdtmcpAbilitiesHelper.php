@@ -478,7 +478,7 @@ class WdtmcpAbilitiesHelper
 
         try {
             $reader      = \WPDataTable::createObjectReader($localPath);
-            $spreadsheet = $reader->load($localPath);
+            $spreadsheet = \WPDataTable::loadObjectReader($reader, $localPath);
             $sheet       = $spreadsheet->getActiveSheet();
             $highestRow  = (int) $sheet->getHighestRow();
 
@@ -503,12 +503,21 @@ class WdtmcpAbilitiesHelper
                 false
             );
 
-            $normalized = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
-            $normalized->getActiveSheet()->fromArray($data, null, 'A1');
-
             $ext = strtolower((string) pathinfo($localPath, PATHINFO_EXTENSION));
             if (! in_array($ext, array('csv', 'xls', 'xlsx', 'ods'), true)) {
                 $ext = 'xlsx';
+            }
+
+            // The default binder would write CSV text such as "5.000" back as 5.
+            $normalized     = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
+            $previousBinder = \PhpOffice\PhpSpreadsheet\Cell\Cell::getValueBinder();
+            if ('csv' === $ext) {
+                \PhpOffice\PhpSpreadsheet\Cell\Cell::setValueBinder(new \PhpOffice\PhpSpreadsheet\Cell\StringValueBinder());
+            }
+            try {
+                $normalized->getActiveSheet()->fromArray($data, null, 'A1');
+            } finally {
+                \PhpOffice\PhpSpreadsheet\Cell\Cell::setValueBinder($previousBinder);
             }
 
             require_once ABSPATH . 'wp-admin/includes/file.php';

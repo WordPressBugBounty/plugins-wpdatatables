@@ -1,5 +1,7 @@
 <?php
 
+use PhpOffice\PhpSpreadsheet\Cell\Cell;
+use PhpOffice\PhpSpreadsheet\Cell\StringValueBinder;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 use PhpOffice\PhpSpreadsheet\Reader\Xls;
 use PhpOffice\PhpSpreadsheet\Reader\Ods;
@@ -1404,23 +1406,20 @@ class WPDataTable
 
         if (!in_array($wdtParameters['tableType'], array('mysql', 'manual')) && count(array_intersect(array('float', 'int'), $wdtColumnTypes))) {
             $numberFormat = get_option('wdtNumberFormat') ? get_option('wdtNumberFormat') : 1;
+            // These sources give text in the site number format. A float from them is a cache stored
+            // with JSON_NUMERIC_CHECK by an older version ("1.234" as 1.234); read it as text, as before.
+            $textSource = in_array($wdtParameters['tableType'], array('csv', 'xls', 'google_spreadsheet', 'xml'), true);
             foreach ($wdtColumnTypes as $key => $columnType) {
                 if ($columnType === 'float') {
                     foreach ($this->_dataRows as &$dataRow) {
-                        if ($numberFormat == 1) {
-                            $dataRow[$key] = str_replace(',', '.', str_replace('.', '', $dataRow[$key]));
-                        } else {
-                            $dataRow[$key] = str_replace(',', '', $dataRow[$key]);
-                        }
+                        $value = $textSource && is_float($dataRow[$key]) ? (string) $dataRow[$key] : $dataRow[$key];
+                        $dataRow[$key] = WDTTools::normalizeImportedNumber($value, $numberFormat, true);
                     }
                 }
                 if ($columnType === 'int') {
                     foreach ($this->_dataRows as &$dataRow) {
-                        if ($numberFormat == 1) {
-                            $dataRow[$key] = str_replace('.', '', $dataRow[$key]);
-                        } else {
-                            $dataRow[$key] = str_replace(',', '', $dataRow[$key]);
-                        }
+                        $value = $textSource && is_float($dataRow[$key]) ? (string) $dataRow[$key] : $dataRow[$key];
+                        $dataRow[$key] = WDTTools::normalizeImportedNumber($value, $numberFormat, false);
                     }
                 }
                 if ($columnType === 'string') {
@@ -1828,7 +1827,7 @@ class WPDataTable
                     throw new WDTException(esc_html__("File from provided URL is empty."));
                 $objPHPExcel = self::loadSpreadsheetFromData($data, $format);
             } else {
-                $objPHPExcel = $objReader->load($xls_url);
+                $objPHPExcel = self::loadObjectReader($objReader, $xls_url);
             }
             $objWorksheet = $objPHPExcel->getActiveSheet();
             $objWorksheet = apply_filters('wpdatatables_before_get_excel_headers', $objWorksheet, $this->getWpId(), $xls_url);
@@ -2036,6 +2035,35 @@ class WPDataTable
 	}
 
 	/**
+	 * Loads a file with a reader from createObjectReader().
+	 * CSV cells stay as text. The default binder casts numeric-looking strings
+	 * to floats, so "5.000" becomes 5 and "4.500" becomes 4.5. A later pass
+	 * that treats "." as a thousands separator (number format 1.234,56) then
+	 * stores 5 and 45. The previous binder is restored after the load so
+	 * Excel/ODS readers in the same request keep numeric cells.
+	 * @param Csv|Ods|Xls|Xlsx $objReader
+	 * @param string $file
+	 * @return \PhpOffice\PhpSpreadsheet\Spreadsheet
+	 * @throws \PhpOffice\PhpSpreadsheet\Reader\Exception
+	 */
+	public static function loadObjectReader($objReader, $file) {
+		$previousBinder = Cell::getValueBinder();
+		if ($objReader instanceof Csv) {
+			$binder = new StringValueBinder();
+			// Keep real booleans and formulas; only stop numeric strings from being cast.
+			$binder->setBooleanConversion(false);
+			$binder->setFormulaConversion(false);
+			Cell::setValueBinder($binder);
+		}
+
+		try {
+			return $objReader->load($file);
+		} finally {
+			Cell::setValueBinder($previousBinder);
+		}
+	}
+
+	/**
 	 * Loads a spreadsheet from a file body downloaded from a URL.
 	 * The body is written to a randomly named file in the WordPress temp directory
 	 * with the extension of $format, never one taken from the URL, and the file is
@@ -2067,7 +2095,7 @@ class WPDataTable
 				throw new WDTException(esc_html__("File from provided URL is empty."));
 			}
 
-			return self::createObjectReaderForFormat($format, $tempFileName)->load($tempFileName);
+			return self::loadObjectReader(self::createObjectReaderForFormat($format, $tempFileName), $tempFileName);
 		} finally {
 			// Also removes a partial file left by a failed write
 			if (file_exists($tempFileName)) {

@@ -433,16 +433,17 @@ $wdtRoleCharacter = static function ($role) {
                                  </span>
                         </p>
                         <p class="wpdt-text wpdt-font m-b-18">
-                            New update with features and bug fixes:
+                            New update with bug fixes:
                         </p>
                         <div class="alert alert-info m-b-0" role="alert">
                             <i class="wpdt-icon-info-circle-full"></i>
                             <ul>
-                                <li><strong>Feature:</strong> Tabella AI, an assistant in the redesigned admin: Simple tables, linked CSV, Excel and JSON files, IvyForms entries, Chart.js and Google charts, table settings and live table configuration, always saved only after your approval.</li>
-                                <li><strong>Feature:</strong> Redesigned admin interface on all plugin pages, used by default. The classic design stays available through the Switch to classic link.</li>
-                                <li><strong>Feature:</strong> New table skins Prism, Aurora and Editorial.</li>
-                                <li><strong>Security:</strong> Hardened IvyForms entry metadata output, popovers and tooltips, table initialisation from shortcodes and loading of Excel and CSV files from a URL.</li>
-                                <li><strong>BugFix:</strong> The edit chart ability for AI assistants no longer fails on every call.</li>
+                                <li><strong>BugFix:</strong> CSV import keeps thousands separators, so a value such as 5.000 is no longer stored as 5 when the number format uses a dot as the thousands separator.</li>
+                                <li><strong>BugFix:</strong> Expanding numbers written in exponent form keeps all significant digits.</li>
+                                <li><strong>BugFix:</strong> Removed PHP 8.4 and 8.5 deprecation notices in exceptions, cURL and CSV reading.</li>
+                                <li><strong>BugFix:</strong> Fixed alignment in the redesigned admin for the chart wizard, table data source, column selection, browse pages and the table editor heading.</li>
+                                <li><strong>BugFix:</strong> Tabella AI table preview shows icons and keeps the length, search and pagination controls aligned.</li>
+                                <li><strong>BugFix:</strong> Tabella AI names the column and row when a sample cell is invalid, opens the chat on the latest message, and clears the verified state when the provider is unavailable.</li>
                                 <li>Other small bug fixes and stability improvements.</li>
                             </ul>
                         </div>

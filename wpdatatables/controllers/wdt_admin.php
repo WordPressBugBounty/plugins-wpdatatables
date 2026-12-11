@@ -927,6 +927,11 @@ function wdtChartWizard()
 
     $chartEngine = isset($_GET['engine']) ? sanitize_text_field($_GET['engine']) : '';
     if (!empty($chartId)) {
+        if (!WPDataChart::getChartDataById($chartId)) {
+            echo WDTTools::wdtShowError(__('wpDataChart with provided ID not found!', 'wpdatatables'));
+
+            return;
+        }
         try {
             $chartData = [
                     'id' => $chartId,

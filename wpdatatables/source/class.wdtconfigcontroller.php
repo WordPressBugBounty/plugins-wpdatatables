@@ -92,9 +92,16 @@ class WDTConfigController {
      * @return stdClass Object with the wpDataTable HTML and config
      */
     public static function loadTableConfig($tableId, $tableView = null) {
+        global $wpdb;
+
         $res = new stdClass();
 
         try {
+            // Checked without loadTableFromDB(), which would run wpdatatables_filter_table_metadata once more before the table loads
+            if (!$wpdb->get_var($wpdb->prepare('SELECT id FROM ' . $wpdb->prefix . 'wpdatatables WHERE id = %d', $tableId))) {
+                throw new Exception(__('wpDataTable with provided ID not found!', 'wpdatatables'));
+            }
+
             $wpDataTable = WPDataTable::loadWpDataTable($tableId, $tableView);
             $tableData = self::loadTableFromDB($tableId);
 

@@ -173,7 +173,7 @@ body.wpdt-c .wdt-editor-refresh .wdt-simple-setup-card > .row > .col-sm-3 {flex:
 body.wpdt-c .wdt-editor-refresh .wdt-simple-setup-card .form-group {margin-bottom:0;}
 body.wpdt-c .wdt-editor-refresh .wdt-simple-setup-card h4 {margin:0 0 8px!important;}
 body.wpdt-c .wdt-editor-refresh .wdt-simple-setup-card textarea {height:88px;min-height:88px;border-radius:12px;padding:12px!important;}
-body.wpdt-c .wdt-editor-refresh .wdt-simple-setup-card > .row:last-child {align-items:end;justify-content:flex-end;}
+body.wpdt-c .wdt-editor-refresh .wdt-simple-setup-card > .row:last-child {align-items:end;align-content:end;justify-content:flex-end;}
 body.wpdt-c .wdt-editor-refresh .wdt-template-tabs {display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px;}
 body.wpdt-c .wdt-editor-refresh .wdt-template-tabs button {background:var(--wdt-color-field);color:var(--wdt-color-muted);border:0;border-radius:999px;padding:10px 15px;font:500 13px/1.4 Geist,sans-serif;cursor:pointer;}
 body.wpdt-c .wdt-editor-refresh .wdt-template-tabs button[aria-selected=true] {background:var(--wdt-color-action);color:var(--wdt-color-surface);}
@@ -278,6 +278,13 @@ body.wpdt-c .wdt-editor-refresh .bootstrap-select:not(:where(#wpdt-view-containe
 body.wpdt-c .wdt-editor-refresh #wdt-columns-list-modal :is(.wdt-column-block,.alert-info) { background:var(--wdt-color-field) !important; color:var(--wdt-color-text) !important; border:0; border-radius:12px; }
 body.wpdt-c .wdt-editor-refresh #wdt-columns-list-modal :is(.wdt-alert-title,.wdt-alert-subtitle,#wdt-show-all,.wdt-column-block-icon) { color:var(--wdt-color-muted) !important; }
 body.wpdt-c .wdt-editor-refresh #wdt-columns-list-modal input[type=checkbox] { accent-color:var(--wdt-color-action); }
+/* Data source row: the fields of all columns start on one line; the path field and Browse sit level, the hint under them. */
+body.wpdt-c .wdt-editor-refresh .wdt-table-settings .wdt-input-data-source-type ~ [class*="col-sm-"] { padding-top:18px; }
+body.wpdt-c .wdt-editor-refresh .wdt-table-settings .input-path-block .form-group { display:flex; align-items:center; gap:12px; margin-bottom:0; }
+body.wpdt-c .wdt-editor-refresh .wdt-table-settings .input-path-block .form-group > .fg-line { flex:1 1 0; min-width:0; float:none; }
+body.wpdt-c .wdt-editor-refresh .wdt-table-settings .input-path-block .form-group > .col-sm-3 { flex:none; width:auto; padding:0; float:none; }
+body.wpdt-c .wdt-editor-refresh .wdt-table-settings .input-path-block :is(#wdt-browse-button,#wdt-input-url) { margin:0; }
+body.wpdt-c .wdt-editor-refresh .wdt-constructor-step :is(.select-all-columns,.deselect-all-columns) { text-align:center !important; }
 body.wpdt-c .wdt-editor-refresh .wdt-source-next { font:400 13px/1.5 Geist,sans-serif; color:var(--wdt-color-action); padding:10px 14px; margin:10px 0; border-radius:10px; background:#6c9df014; }
 body.wpdt-c .wdt-editor-refresh .wdt-editor-ai:has(.wdt-source-panel:not([hidden])) .wdt-chat-form { position:static; }
 body.wpdt-c .wdt-editor-refresh .wdt-editor-ai .wdt-tabella-conversation > header { margin:12px 0; padding:0; }

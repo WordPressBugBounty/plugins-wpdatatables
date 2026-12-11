@@ -44,7 +44,7 @@ class WPDataTableCache
 			$wpdb->update(
 				$wpdb->prefix . "wpdatatables_cache",
 				array(
-					'data'         => json_encode($sourceData, JSON_NUMERIC_CHECK),
+					'data'         => self::encodeData($sourceData),
 					'updated_time' => current_time('mysql'),
 				),
 				array('table_id' => $tableID)
@@ -73,12 +73,28 @@ class WPDataTableCache
 			$sourceData = [];
 			foreach ($tempSourceData as $index => $tempData) {
 				foreach ($tempData as $key => $data) {
-                    $sourceData[$index][wp_kses_post($key)] = is_null($data) ? sanitize_text_field($data) : wp_kses_post($data);
+					if (is_int($data) || is_float($data)) {
+						// A number has no markup, and as text number format 1 would read its "." as a thousands separator.
+						$sourceData[$index][wp_kses_post($key)] = $data;
+					} else {
+						$sourceData[$index][wp_kses_post($key)] = is_null($data) ? sanitize_text_field($data) : wp_kses_post($data);
+					}
 				}
 			}
 			return $sourceData;
 		}
 		return $sourceData;
+	}
+
+	/**
+	 * Encode rows for the cache with the types the source returned. JSON_NUMERIC_CHECK
+	 * would store CSV text such as "5.000" (5000 in number format 1.234,56) as 5.
+	 * @param array $sourceData
+	 * @return string|false
+	 */
+	private static function encodeData($sourceData)
+	{
+		return json_encode($sourceData);
 	}
 
 	public static function maybeSaveData($tableID, $tableType, $tableContent, $autoUpdate, $sourceData, $isCache)
@@ -94,7 +110,7 @@ class WPDataTableCache
 						'table_type'    => $tableType,
 						'table_content' => $tableContent,
 						'auto_update'   => $autoUpdate,
-						'data'          => json_encode($sourceData, JSON_NUMERIC_CHECK)
+						'data'          => self::encodeData($sourceData)
 					)
 				);
 				if ($wpdb->last_error !== '')
@@ -275,7 +291,8 @@ class WPDataTableCache
 					continue;
 				}
 
-				if ($cacheTable['data'] === json_encode($result['data'], JSON_NUMERIC_CHECK)) continue;
+				// A cache stored with JSON_NUMERIC_CHECK by an older version differs once and is rewritten.
+				if ($cacheTable['data'] === self::encodeData($result['data'])) continue;
 
 				self::updateData($cacheTable['table_id'], $result['data']);
 			}
@@ -354,7 +371,7 @@ class WPDataTableCache
                     }
                     $objPHPExcel = WPDataTable::loadSpreadsheetFromData($file, $format);
                 } else {
-                    $objPHPExcel = WPDataTable::createObjectReader($source)->load($source);
+                    $objPHPExcel = WPDataTable::loadObjectReader(WPDataTable::createObjectReader($source), $source);
                 }
 					$objWorksheet = $objPHPExcel->getActiveSheet();
 					$highestRow = $objWorksheet->getHighestRow();
